@@ -1,0 +1,107 @@
+limites aes 0
+limites mvs ram 0
+bilan aes 0
+bilan mvs 0
+tenues aes 0
+tenues mvs 0
+classes aes 0
+classes mvs ram 0
+dose aes 0
+dose mvs 0
+chasse aes 0
+chasse mvs 0
+provisions aes 0
+provisions mvs 0
+forge aes 0
+upgrade mvs 0
+titre aes 0
+titre mvs arcade ram 0
+cartographie aes 0
+cartographie mvs 0
+repas aes 0
+repas mvs 0
+faim aes 0
+m7 mvs arcade 0
+obstacle aes 0
+obstacle mvs 0
+diagonale aes 0
+diagonale mvs 0
+lancer aes 0
+lancer mvs 0
+racine aes 1 0
+racine mvs 2 0
+terre aes 1 0
+terre mvs 2 0
+plantes83 aes 1 0
+plantes83 mvs 2 0
+plantes aes 0
+appat mvs 0
+jardin aes 1 0
+jardin mvs 2 0
+sac aes 0
+memoire aes 0
+memoire mvs arcade ram 0
+guide aes 0
+guide mvs arcade ram 0
+legende aes 0
+dernier aes 0
+dernier mvs 0
+carnet aes 0
+carnet mvs 0
+effets aes 0
+effets mvs 0
+rosee aes 0
+rosee mvs 0
+potions aes 0
+parchemins mvs 0
+herbe aes 0
+pieges mvs 0
+raccourcis aes 0
+raccourcis mvs 3 0
+journal aes 0
+equipement mvs 0
+armure aes 0
+bond aes 0
+fusion mvs 0
+fumee aes 0
+lames mvs 0
+garde aes 0
+garde mvs 0
+frappe aes 0 0
+frappe mvs 1 0
+frappe aes 2 0
+frappe mvs 3 0
+projectile mvs 0
+interruption mvs 0
+scorpion aes 0
+validite aes 0
+validite mvs 0
+compat aes 0
+compat mvs 0
+anciens aes 0
+reprise aes 0
+reprise mvs 0
+persistence aes 0
+cold aes 0
+persistence mvs 0
+cold mvs 0
+checks aes duel 0
+royale92 aes 0
+royale92 mvs 0
+royaume aes 0 0
+royaume mvs 1 0
+royaume aes 2 0
+royaume mvs 3 arcade ram 0
+expedition aes detours film48 0
+expedition mvs detours maille 0
+checks aes 0
+pad aes 0
+checks mvs 0
+pad mvs 0
+options mvs arcade 0
+options mvs arcade mute 0
+borne mvs arcade ram 0
+balance aes 2 1 0 0
+balance mvs 3 2 0 0
+balance aes 4 3 0 0
+balance mvs 1 0 1 0

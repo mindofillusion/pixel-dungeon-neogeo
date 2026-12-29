@@ -1,0 +1,135 @@
+; M17. Durees en actions du joueur, communes aux quatre adversaires.
+disarm17 equ campaign+116
+charm17 equ campaign+118
+delay17 equ campaign+120
+validate17:
+ cmpi.w #2,116(a0)
+ bhi.s .bad
+ cmpi.w #2,118(a0)
+ bhi.s .bad
+ cmpi.w #8,120(a0)
+ bhi.s .bad
+ move.w 116(a0),d0
+ beq.s .charm
+ tst.w 118(a0)
+ bne.s .bad
+.charm:
+ or.w 118(a0),d0
+ beq.s .ok
+ addq.w #6,d0
+ cmp.w 120(a0),d0
+ bne.s .bad
+.ok:
+ moveq #0,d0
+ rts
+.bad:
+ moveq #1,d0
+ rts
+tick17:
+ lea disarm17,a0
+ moveq #2,d0
+.loop:
+ tst.w (a0)
+ beq.s .next
+ subq.w #1,(a0)
+.next:
+ addq.l #2,a0
+ dbra d0,.loop
+ rts
+
+; Deux pas uniquement si la seconde case rapproche encore le crabe.
+crab17:
+ move.w d2,(a4)
+ cmpi.w #4,depth
+ bne.s .end
+ tst.w d7
+ bne.s .move
+ tst.w mimic23
+ bne.s .end
+.move:
+ move.w d2,d5
+ sub.w d3,d5
+ move.w d2,d0
+ bsr dist12
+ cmpi.w #1,d0
+ bls.s .end
+ move.w (a4),d3
+ move.w player,d1
+ eor.w d3,d1
+ cmpi.w #1,d5
+ beq.s .x
+ cmpi.w #-1,d5
+ beq.s .x
+ and.w #$ffe0,d1
+ bra.s .go
+.x:
+ and.w #31,d1
+.go:
+ beq.s .end
+ move.w d5,d2
+ bsr canwalk
+ bne.s .end
+ move.w d2,(a4)
+ move.w #188,msg
+ move.w #45,timer
+.end:
+ rts
+
+; Le masque courant n'est archive qu'apres la riposte.
+burst17:
+ cmpi.w #1,region5
+ bne.s .end
+ move.b 4(a0),d0
+ and.w #15,d0
+ cmp.w dead,d0
+ beq.s .end
+ tst.w mimic23
+ beq.s .near
+ move.w dead,d0
+ btst #3,d0
+ beq.s .near
+ btst #3,4(a0)
+ beq.s .end
+.near:
+ move.w S+56,d0
+ bsr dist12
+ cmpi.w #1,d0
+ bhi.s .end
+ subq.w #2,hp
+ move.w #9,hurt
+ move.w #189,msg
+ move.w #60,timer
+.end:
+ rts
+
+; d0 porte les degats apres armure. Une seule entrave par groupe.
+bite17:
+ cmpi.w #2,region5
+ blo.s .end
+ bhi.s .spell
+ cmpi.w #12,8(a4)
+ bhs.s .end
+ add.w d0,8(a4)
+ cmpi.w #12,8(a4)
+ bls.s .heal
+ move.w #12,8(a4)
+.heal:
+ move.w #190,msg
+ bra.s .show
+.spell:
+ tst.w delay17
+ bne.s .end
+ move.w #8,delay17
+ cmpi.w #3,region5
+ bne.s .succubus
+ move.w #2,disarm17
+ move.w #191,msg
+ bra.s .show
+.succubus:
+ move.w #2,charm17
+ move.w #192,msg
+.show:
+ move.w #65,timer
+.end:
+ rts
+
