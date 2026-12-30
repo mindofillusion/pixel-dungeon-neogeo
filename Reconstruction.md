@@ -1,5 +1,9 @@
 # Reconstruire M93 et reproduire les essais
 
+[Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
+
+**English overview.** The Linux build requires IR68 and the external dependencies listed below. Run the build in a fresh copy of Sources. Geolith integration tests require the instrumented core and your own BIOS files. Only use disposable copies of memory cards.
+
 ## Construction dans IR68-PC
 
 Travailler sous Linux dans une copie neuve de Sources. Le script écrit ses intermédiaires dans le répertoire courant. Le kit installé dans l’atelier reste nécessaire. La livraison ne comprend ni le SDK IR68 ni les BIOS.

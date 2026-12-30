@@ -1,5 +1,7 @@
 # Pixel Dungeon M93 • Guide de la manette Neo Geo
 
+[Accueil](README.md) · **Français** · [English player guide](Playing.md) · [Cartes de test](Cartes/README.md)
+
 Descends les 26 étages, combats les cinq gardiens, prends l’Amulette et remonte jusqu’à l’escalier des égouts. Cherche les coffres avant de descendre.
 
 ![Choix du héros dans Geolith](Validation/aes-titre-0.png)
@@ -116,7 +118,7 @@ Le héros porte du tissu au départ. Chaque parchemin affecté à l’armure cha
 
 ### Aide à la manette
 
-Maintiens **B** jusqu’aux raccourcis et appuie sur **C**. Le volet de droite affiche une fiche sur la commande sélectionnée. Parcours les quatorze fiches avec le stick. Les quatre dernières présentent les jardins, les bibliothèques, les torches et le journal. **B** ou **C** revient aux raccourcis. Le bouton **A** reste inactif pendant la lecture du guide.
+Maintiens **B** jusqu’aux raccourcis et appuie sur **C**. Le volet de droite affiche une fiche sur la commande sélectionnée. Parcours les 18 fiches avec le stick. Les quatre dernières présentent l’armure royale, les techniques, les effets et le rappel. **B** ou **C** revient aux raccourcis. Le bouton **A** reste inactif pendant la lecture du guide.
 
 ![Commandes de sauvegarde](Validation/aes-guide-page8.png)
 
@@ -169,7 +171,7 @@ La RAM disparaît au reset ou à la fermeture. Dans Finale, elle contient initia
 
 Le dossier **Cartes** contient quatre points de reprise M5 issus des essais historiques. **Cite.mcr** correspond à la sortie du 20, **Yog.mcr** à l’entrée du 25, **Amulette.mcr** au piédestal après la prise et **Surface.mcr** à la dernière case avant la victoire.
 
-Pour essayer l’un d’eux, ferme Geolith. Copie la ROM principale sous un nom libre comme **Essai-PD92.neo** et place une copie de la carte choisie dans le dossier de sauvegarde Geolith, sous le nom **Essai-PD92.mcr**. Préserve toutes tes cartes personnelles. Ouvre cette copie avec la carte activée, puis appuie sur B au menu. Les anciens formats M3 et M4 ne sont pas compatibles.
+Pour essayer l’un d’eux, ferme Geolith. Copie la ROM principale sous un nom libre comme **Essai-PD93.neo** et place une copie de la carte choisie dans le dossier de sauvegarde Geolith, sous le nom **Essai-PD93.mcr**. Préserve toutes tes cartes personnelles. Ouvre cette copie avec la carte activée, puis appuie sur B au menu. Les anciens formats M3 et M4 ne sont pas compatibles.
 
 ### Jeu libre • C au menu ou après une mort
 
@@ -443,7 +445,7 @@ Maintiens **B**, appuie sur **D** puis incline le stick. Tu passes des missions 
 
 ## Survie et consommables
 
-### Manger ou attendre
+
 ### Jardins et racines
 
 Chaque nouveau jardin récolté donne trois graines de soleil et une graine de racine. Le sac indique **SOL** pour le soleil, **FEU** pour le feu et **RA** pour la racine. La racine peut être plantée ou lancée.
@@ -471,6 +473,8 @@ Maintiens **B**, relâche, puis presse **D**, **C**, **A**, **A**. L’herbier i
 ### Viser pendant une partie
 
 Trouve le jardin du niveau 3. Garde sa racine pour le niveau suivant. Depuis l’entrée du niveau 4 en graine 1, ouvre la plantation avec **B**, **C**, **↑**, **D**, puis presse **←** pour la racine. Vise avec **C** et **↑**. Confirme avec **A** puis avance sur la plante. Tant que tu restes sur place, les coups du crabe entament la protection avant tes PV.
+
+### Manger ou attendre
 
 Les boutons se pressent successivement. **B puis C** ouvre les provisions. **A** mange une ration, **C** dépose ou reprend une potion sur ta case, **B** revient au sac. Le soin rapide reste sur C en exploration.
 

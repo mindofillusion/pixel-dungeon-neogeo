@@ -1,5 +1,7 @@
 # Pixel Dungeon sur Neo Geo · M93
 
+**Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
+
 **M93 est une version de développement jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
 **Pour commencer, télécharge [Pixel-Dungeon-M93.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Les archives « Source code » servent à la construction du jeu.
@@ -68,6 +70,10 @@ Dans les [issues du projet](https://github.com/mindofillusion/pixel-dungeon-neog
 ## Validation
 
 Le cœur Geolith instrumenté sur SER5 a exécuté 107 scénarios distincts pour cette version. Le [bilan brut](Validation/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Les [empreintes des trois ROM](Validation/ROM-SHA256.txt) correspondent à celles du banc. Le confort sur manette physique et le matériel Neo Geo réel restent à vérifier.
+
+## Explorer le dépôt
+
+[Code du jeu](Sources/README.md) · [Ressources](Sources/assets/README.md) · [Cartes de test](Cartes/README.md) · [Captures et résultats](Validation/README.md)
 
 ## Sources et attribution
 

@@ -1,5 +1,9 @@
 # M93 — Quatre héros, une expédition complète
 
+[Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
+
+**English overview.** M93 is playable from the sewers to the surface. This report covers class abilities, the 832-byte save format and the 107 Geolith scenarios. Real hardware testing is still pending.
+
 ## À essayer en premier
 
 Charge **Pixel-Dungeon-M93.neo** avec ton BIOS. Garde la graine 00001, choisis le guerrier et valide avec A. Le premier coffre des égouts donne de quoi améliorer une pièce d’équipement. Presse B, C, → puis A pour renforcer l’armure. Observe la tenue avant et après le changement. B maintenu puis C donne accès aux 18 pages d’aide.

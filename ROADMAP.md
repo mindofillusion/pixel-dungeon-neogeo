@@ -1,5 +1,9 @@
 # Pixel Dungeon Neo Geo • Vers les règles de la version 1.9.1
 
+[Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
+
+**English overview.** This is the development history and milestone plan from M7 to M93. The acceptance criteria describe intended behaviour. See the [M93 results](Validation/README.md) for what has been tested.
+
 La version de référence est M7. Les fichiers de jeu et les images de carte existants sont conservés. Les tests de chaque incrément passent par le cœur Geolith sur le SER5, avec un profil AES et un profil MVS. Les étapes ci-dessous indiquent les objectifs et leurs critères de sortie. Le journal des essais distingue les résultats obtenus des objectifs.
 
 | Étape | Fonctions de l’original à retrouver | Critère de jeu et de sauvegarde |
