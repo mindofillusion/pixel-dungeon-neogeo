@@ -1,5 +1,6 @@
 ; M21. Le fantome attend a gauche de l'entree du deuxieme etage.
 ; 0 non rencontre, 1 mission, 2 rose, 3 arme, 4 armure.
+; 5 chasse au rat fetide, 6 et 7 recompense correspondante.
 quest21 equ campaign+127
 validate21:
  moveq #0,d0
@@ -8,7 +9,7 @@ validate21:
  cmpi.b #2,61(a0)
  blo.s .bad
  cmpi.b #4,d0
- bhi.s .bad
+ bhi.w ratcheck150
  cmpi.b #1,d0
  beq.s .ok
  btst #0,35(a0)
@@ -40,8 +41,11 @@ ghost21:
  cmpi.w #2,depth
  bne.s .end
  move.b #1,terrain+824
+ cmpi.b #5,quest21
+ beq.s .present
  cmpi.b #3,quest21
  bhs.s .end
+.present:
  move.b #3,terrain+824
  cmpi.b #1,quest21
  bne.s .end
@@ -56,8 +60,23 @@ talk21:
  tst.b quest21
  bne.s .repeat
  move.b #1,quest21
+ move.w seed,d0
+ and.w #3,d0
+ bne.s .ordinary
+ tst.w mobs+2
+ beq.s .ordinary
+ move.b #5,quest21
+ addq.w #7,life+2
+.ordinary:
  bsr ghost21
 .repeat:
+ cmpi.b #5,quest21
+ bne.s .classic
+ btst #1,dead+1
+ bne.s .reward
+ move.w #545,d0
+ bra.w say21
+.classic:
  btst #0,seed+1
  beq.s .rats
  cmpi.b #2,quest21
@@ -94,7 +113,12 @@ reward21:
 .grant:
  addq.w #1,(a0)
  sub.w #17,d0
- move.b d0,quest21
+ move.w d0,d1
+ cmpi.b #5,quest21
+ bne.s .store
+ addq.w #3,d1
+.store:
+ move.b d1,quest21
  move.b #1,terrain+824
  add.w #165,d0
 spend21:
@@ -121,3 +145,68 @@ overlay21:
 .end:
  rts
 
+
+ratcheck150:
+ cmpi.b #7,d0
+ bhi.s .bad
+ move.w 34(a0),d1
+ and.w #3,d1
+ bne.s .bad
+ btst #1,304(a0)
+ bne.s .killed
+ cmpi.b #5,d0
+ bne.s .bad
+ tst.w 310(a0)
+ beq.s .bad
+ tst.b 317(a0)
+ beq.s .bad
+ cmpi.b #15,317(a0)
+ bhi.s .bad
+ bra.s .ok
+.killed:
+ tst.w 310(a0)
+ bne.s .bad
+ tst.b 317(a0)
+ bne.s .bad
+ cmpi.b #5,d0
+ beq.s .ok
+ cmpi.b #6,d0
+ bne.s .mail
+ tst.w 102(a0)
+ beq.s .bad
+ bra.s .ok
+.mail:
+ tst.w 104(a0)
+ beq.s .bad
+.ok:
+ moveq #0,d0
+ rts
+.bad:
+ moveq #1,d0
+ rts
+
+; M151. Une seule bouffée au franchissement de la moitié de vie.
+; Un tir ne déclenche pas l'immobilisation du héros.
+gas151:
+ cmpi.w #7,event4
+ bne.s .no
+ cmpi.w #2,depth
+ bne.s .no
+ cmpi.b #5,quest21
+ bne.s .no
+ tst.w pure16
+ bne.s .no
+ move.w mobs+2,d0
+ beq.s .no
+ cmp.w S+56,d0
+ bne.s .no
+ cmpi.b #8,campaign+317
+ blo.s .no
+ cmpi.w #7,life+2
+ bhi.s .no
+ move.w #1,extra9
+ moveq #1,d0
+ rts
+.no:
+ moveq #0,d0
+ rts

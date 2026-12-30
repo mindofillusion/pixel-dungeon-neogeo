@@ -16,6 +16,27 @@ hint24:
  tst.w failcard
  bne.w .end
  move.w msg,d1
+ cmpi.w #2,depth
+ bhi.s .other133
+ cmpi.w #4,d1
+ beq.s .gear133
+ cmpi.w #46,d1
+ beq.s .gear133
+ cmpi.w #59,d1
+ bne.s .other133
+.gear133:
+ move.w #513,d0
+ cmpi.w #1,depth
+ beq.s .chest133
+ addq.w #2,d0
+.chest133:
+ move.w player,d2
+ cmp.w chests,d2
+ beq.w .show
+ addq.w #1,d0
+ cmp.w chests+2,d2
+ beq.w .show
+.other133:
  cmpi.w #46,d1
  beq.s .rank
  cmpi.w #171,d1

@@ -1,6 +1,8 @@
 ; M18. Sept lignes FIX dans le volet libre du sac. Calcul hors VBlank.
 inventory18 equ $104900
 bag18:
+ cmpi.w #200,S+116
+ bhs.w .normal38
  cmpi.w #180,S+116
  bhs.w botany83
  cmpi.w #160,S+116
@@ -8,7 +10,7 @@ bag18:
  cmpi.w #140,S+116
  bhs.w status75
  cmpi.w #130,S+116
- bhs.s .normal38
+ bhs.w .normal38
  cmpi.w #80,S+116
  bhs.w armor67
  move.w S+116,d0
@@ -28,6 +30,10 @@ bag18:
 .help65:
  mulu.w #224,d0
  lea help38.l,a0
+ tst.w english170
+ beq.s .help174
+ lea $78000.l,a0
+.help174:
  adda.w d0,a0
  lea inventory18,a1
  moveq #55,d0
@@ -38,10 +44,16 @@ bag18:
 .normal38:
  lea inventory18,a1
  lea labels18(pc),a0
+ tst.w english170
+ beq.s .bag175
+ lea $74000.l,a0
+.bag175:
  moveq #55,d0
 .copy:
  move.l (a0)+,(a1)+
  dbra d0,.copy
+ lea inventory18,a1
+ jsr label131.l
  move.w weapon15,d0
  add.w d0,inventory18+12
  move.w armor15,d0
@@ -106,6 +118,10 @@ bag18:
  add.w d0,inventory18+222
  move.w disarm17,d0
  lea labels18+224(pc),a0
+ tst.w english170
+ beq.s .effect175
+ lea $740e0.l,a0
+.effect175:
  tst.w d0
  bne.s .effect
  move.w charm17,d0
@@ -120,7 +136,7 @@ bag18:
  add.w d0,inventory18+222
 .end:
  bra.w show19
-help38 equ $51000
+help38 equ $76000
 labels18: incbin "sac.bin"
 
 ; L'increment 32 est deja selectionne par drawmap.

@@ -1,8 +1,44 @@
-# Pixel Dungeon Neo Geo • Vers les règles de la version 1.9.1
+# Pixel Dungeon Neo Geo · Feuille de route et historique
 
-[Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
+[Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Résultats · Results](Validation/README.md)
 
-**English overview.** This is the development history and milestone plan from M7 to M93. The acceptance criteria describe intended behaviour. See the [M93 results](Validation/README.md) for what has been tested.
+## M200 · Candidate pour la version 1.0
+
+La troisième feuille de route couvre les changements depuis [M93](Rapport-M93.md). Les numéros regroupent des travaux liés. Certains jalons de mesure ou d’essai utilisent la ROM du jalon précédent. Le [rapport M200](Rapport-M200.md) résume les résultats et le [carnet](Journal-M200.md) détaille les essais intermédiaires.
+
+The third roadmap covers changes since M93. Numbers group related work. Some test milestones use the previous ROM. See the [English report](Report-M200.md) for measurements and limitations. The older French planning notes below describe earlier targets.
+
+| Jalons | Résultat dans la candidate | Included in the candidate |
+|---|---|---|
+| M94–99 | Mesure des commandes, arrêt après blessure, ouverture du sac en fin de pas | Input timing, movement stops on damage, buffered bag access |
+| M100–109 | Couloirs coudés, formes de salles, boucles régionales, réserves secrètes | Angled corridors, room shapes, regional loops, secret vaults |
+| M110–119 | Passerelles, pièges, eau, tir et prévision des dégâts | Bridges, traps, water interactions and shot previews |
+| M120–129 | Déplacements des ennemis, butin, entraves et inspection | Enemy movement, loot, status effects and inspection |
+| M130–139 | Arsenal, choix d’arme et d’armure, comparaison | Equipment selection and comparisons |
+| M140–149 | Gravures, runes, cartographie, fioles et alchimie | Engravings, runes, mapping, flasks and brewing |
+| M150–159 | Rat fétide, gardes, Tengu, poings de Yog et immunités | Fetid rat, guards, Tengu, Yog’s fists and immunities |
+| M160–169 | Éclairage de torche, impacts et projectiles | Torch lighting, impact feedback and projectiles |
+| M170–179 | Interface, fiches, inventaire et journal en français et anglais | French and English interface, help, inventory and journal |
+| M180–189 | 29 bruitages, démonstrations, crédits, saisie de la graine | 29 effects, four demos, credit prompts and seed editor |
+| M190–199 | Mesures de difficulté, poursuite, cartes partagées et commandes | Difficulty measurements, pursuit, shared cards and controls |
+| M200 | Trois variantes, 281 scénarios et reconstruction indépendante | Three variants, 281 scenarios and an independent rebuild |
+
+## Avant la version stable · Before a stable release
+
+1. **Manette et lisibilité.** Vérifier les diagonales, la durée de maintien de B et D, le cadrage du texte et les contrastes sur une borne. Tester aussi le frontal Windows de Geolith.
+   **Controls and readability.** Check diagonals, B and D hold times, text margins and contrast on a cabinet. Test the Windows Geolith frontend.
+2. **Matériel.** Essayer les variantes AES et MVS sur de vraies machines, avec et sans lecteur. Contrôler les crédits, l’audio et la reprise sur une carte de test après extinction.
+   **Hardware.** Verify AES and MVS machines with and without a reader, credit handling, audio and cold starts from a disposable card.
+3. **Équilibrage.** Comparer les retours des quatre classes sur plusieurs graines avec des joueurs qui ne connaissent pas les cartes. Examiner en priorité la difficulté de la remontée.
+   **Balance.** Collect blind playthroughs across heroes and seeds, especially on the way back to the surface.
+4. **Compatibilité.** Conserver une copie des 34 cartes témoins et vérifier les reprises à chaque évolution du format ou de la géométrie.
+   **Compatibility.** Keep the 34 sample cards and repeat the import tests after changes to the save format or map generator.
+
+La musique reste hors de cette candidate. Les règles et le contenu du jeu Android ne sont pas tous reproduits. Les limites actuelles incluent la grille de 32 × 32 et quatre emplacements d’adversaires par étage.
+
+Music is outside the scope of this candidate. The adaptation retains a 32 × 32 grid and four enemy slots per floor and covers a subset of the Android game’s rules and content.
+
+## Historique M7 à M93 · Earlier plans
 
 La version de référence est M7. Les fichiers de jeu et les images de carte existants sont conservés. Les tests de chaque incrément passent par le cœur Geolith sur le SER5, avec un profil AES et un profil MVS. Les étapes ci-dessous indiquent les objectifs et leurs critères de sortie. Le journal des essais distingue les résultats obtenus des objectifs.
 

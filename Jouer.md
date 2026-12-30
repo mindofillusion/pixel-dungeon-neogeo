@@ -1,4 +1,4 @@
-# Pixel Dungeon M93 • Guide de la manette Neo Geo
+# Pixel Dungeon M200 • Guide de la manette Neo Geo
 
 [Accueil](README.md) · **Français** · [English player guide](Playing.md) · [Cartes de test](Cartes/README.md)
 
@@ -12,7 +12,7 @@ Descends les 26 étages, combats les cinq gardiens, prends l’Amulette et remon
 
 ### Première partie sous Geolith
 
-Charge **Pixel-Dungeon-M93.neo** et presse **A**. Commence avec le guerrier en graine 1. Pour tester une borne, charge **Pixel-Dungeon-M93-Arcade.neo** en mode MVS, insère un crédit et démarre. La variante **Finale** commence devant Yog.
+Charge **Pixel-Dungeon-M200.neo** et presse **A**. Commence avec le guerrier en graine 1. Pour tester une borne, charge **Pixel-Dungeon-M200-Arcade.neo** en mode MVS, insère un crédit et démarre. La variante **Finale** commence devant Yog.
 
 | Objectif | Entrées successives |
 |---|---|
@@ -30,7 +30,25 @@ Charge **Pixel-Dungeon-M93.neo** et presse **A**. Commence avec le guerrier en g
 
 | B ouvre le sac | B maintenu puis C ouvre le guide |
 |---|---|
-| ![Équipement et provisions au niveau 22](Validation/aes-detours-equipement.png) | ![Première des 18 pages du guide](Validation/aes-guide-page0.png) |
+| ![Équipement et provisions au niveau 22](Validation/aes-detours-equipement.png) | ![Première des 20 pages du guide](Validation/aes-guide-page0.png) |
+
+### Langue, démonstrations et crédits
+
+Au titre, maintiens D seul environ une demi-seconde pour passer en anglais ou revenir en français. Relâche avant de choisir le personnage. Une pression courte change la difficulté. La langue reste sélectionnée jusqu’à une nouvelle bascule ou au redémarrage de la machine. Elle ne modifie pas les sauvegardes.
+
+Laisse le titre affiché une douzaine de secondes pour voir jouer un héros. Les démonstrations alternent entre les quatre classes. Une commande interrompt la démonstration et revient au titre. Relâche la commande avant de jouer.
+
+Pendant la démonstration, lis les commandes en bas de l’écran. Elles changent avec les actions du héros.
+
+En mode borne payante, après environ 80 secondes sans commande, un compte à rebours signale la fin du crédit. Appuie sur START avant la fin des dix secondes pour rester en jeu sans dépenser de tour. Si le décompte expire, la borne efface la partie en mémoire et revient au titre. La carte reste intacte.
+
+### Choisir son donjon
+
+Pour saisir une graine de 00000 à 65535, appuie simultanément sur D et haut au titre. Gauche multiplie le pas par dix, droite le divise par dix. Haut ajoute le pas et bas le retranche. Les valeurs bouclent aux deux extrémités. A valide, B annule. Relâche puis appuie de nouveau sur A pour jouer. La saisie ne coûte aucun crédit. Après douze secondes sans action, le jeu reprend la graine précédente.
+
+Pour essayer un premier étage long, choisis 53584. Le chemin direct de 94 cases se réduit à 46 en ouvrant le passage secret. Avec 00641, toutes les liaisons sont déjà présentes.
+
+![Réglage de la graine 54321](Validation/aes-guide-lang170-digits187-edit.png)
 
 ### Raccourcis en partie
 
@@ -41,7 +59,7 @@ Charge **Pixel-Dungeon-M93.neo** et presse **A**. Commence avec le guerrier en g
 | Voir les effets en tours | B maintenu, D, C. Le rouge signale les malus actifs. |
 | Identifier les couleurs et les runes déjà utilisées | B maintenu, D, C, A. La force est connue du guerrier dès le départ. |
 | Revenir au volet précédent | B dans le carnet, les effets ou la fiche de classe. |
-| Consulter les dernières pages du guide | B maintenu, C, puis ← pour la page 18, et encore ← pour la page 17. |
+| Consulter les dernières pages du guide | B maintenu, C, puis ← pour la page 20, et encore ← pour la page 19. |
 
 Le rappel avec ↑ concerne la rosée bue volontairement, les fioles de couleur et les deux runes. Avant leur première utilisation, le haut fait défiler les raccourcis comme la gauche. Le stick horizontal reste disponible. La sauvegarde sur carte actualise également le point de session. Pour comparer deux instants de la partie, écris la carte puis, plus tard, uniquement la RAM.
 
@@ -66,21 +84,21 @@ Commence avec le guerrier, graine **00001**. Au premier étage, frappe en diagon
 
 Au niveau 2, cherche le fantôme à gauche du départ. Au niveau 4, approche le coffre fermé de la salle centrale. Cherche la clé au sud-ouest. L’anneau de troc sera utile après Goo. Au niveau 7, parle au fabricant à gauche de l’arrivée. Pour essayer les gardiens directement, utilise les cartes de test sur une copie de la ROM ou choisis la variante Finale pour Yog.
 
-![Menu de la campagne](Validation/aes-depart.png)
+![Premier étage des égouts](Validation/aes-niveau1.png)
 
 ### Choisir une ROM dans Geolith
 
 Pour essayer la version libre, ouvre la ROM principale. Attends environ 12 secondes au menu pour voir une partie automatique. Le premier appui réveille le menu. Relâche le bouton avant de jouer. Les indications du héros apparaissent en bas, la graine complète et le défi en haut. La bannière temporaire au changement d’étage ne demande aucune validation.
 
-**Pixel-Dungeon-M93.neo** propose toute l’expédition. Au premier lancement, appuie sur **A** pour partir avec le guerrier, graine 00001, sans défi. Le trajet complet a été vérifié avec ces réglages.
+**Pixel-Dungeon-M200.neo** propose toute l’expédition. Au premier lancement, appuie sur **A** pour partir avec le guerrier, graine 00001, sans défi. Le trajet complet a été vérifié avec ces réglages.
 
-**Pixel-Dungeon-M93-Finale.neo** démarre devant Yog-Dzewa à l’étage 25. Elle est autonome et fonctionne sans carte. Le personnage provient de la traversée du SER5. Il possède 30 PV, quatre clés, 248 pièces, 36 potions et le talisman. Le cinquième boss est encore vivant. Cette variante utilise les mêmes règles et permet de remonter les 26 étages.
+**Pixel-Dungeon-M200-Finale.neo** démarre devant Yog-Dzewa à l’étage 25. Elle est autonome et fonctionne sans carte. Le personnage provient de la traversée du SER5. Il possède 30 PV, quatre clés, 248 pièces, 36 potions et le talisman. Le cinquième boss est encore vivant. Cette variante utilise les mêmes règles et permet de remonter les 26 étages.
 
 ![Menu](Validation/aes-depart.png)
 
-**Pixel-Dungeon-M93-Arcade.neo** active les crédits en mode MVS. En AES, elle reste en jeu libre. Pour le mode payant, affecte Coin 1 et Start 1 dans Geolith. Insère une pièce puis presse Start ou A. B au menu coûte aussi un crédit si le chargement de carte réussit. La carte reste facultative. Une pièce pendant la démonstration réveille le menu en conservant le crédit.
+**Pixel-Dungeon-M200-Arcade.neo** active les crédits en mode MVS. En AES, elle reste en jeu libre. Pour le mode payant, affecte Coin 1 et Start 1 dans Geolith. Insère une pièce puis presse Start ou A. B au menu coûte aussi un crédit si le chargement de carte réussit. La carte reste facultative. Une pièce pendant la démonstration réveille le menu en conservant le crédit.
 
-**Attention en mode payant.** B puis D puis A termine le crédit et efface les points RAM. C au menu est désactivé. À la mort, tu disposes d’environ dix secondes pour continuer avec un crédit et Start ou C. B termine immédiatement. Après environ 90 secondes sans action sur le stick ni les quatre boutons en jeu ou dans le sac, la partie est effacée. Un avertissement apparaît cinq secondes avant. Les sauvegardes sur carte restent disponibles. Les indications de reprise libre et de nouvelle partie après la mort dans ce guide concernent le jeu libre.
+**Attention en mode payant.** B puis D puis A termine le crédit et efface les points RAM. C au menu est désactivé. À la mort, tu disposes d’environ dix secondes pour continuer avec un crédit et Start ou C. B termine immédiatement. Après environ 90 secondes sans action sur le stick ni les quatre boutons en jeu ou dans le sac, la partie est effacée. Appuie sur Start pendant les dix dernières secondes pour rester en jeu. Les sauvegardes sur carte restent disponibles. Les indications de reprise libre et de nouvelle partie après la mort dans ce guide concernent le jeu libre.
 
 ### Tout se joue avec le stick et quatre boutons
 
@@ -99,13 +117,13 @@ Le stick se répète quand il est maintenu. Relâche-le pendant les combats pour
 - Gauche et droite sélectionnent le héros. Le nom et le bonus apparaissent au bas de l’écran.
 - Haut et bas changent la graine. Le menu indique sa valeur complète de 00000 à 65535.
 - D active ou désactive le défi. La faim progresse deux fois plus vite et les boss frappent plus fort.
-- A ou Start lance le donjon. B charge la carte M5 à M93. C reprend le point automatique en RAM.
+- A ou Start lance le donjon. B charge la partie sur carte. C reprend le point automatique en RAM.
 
 ### Choisir une classe
 
-Déplace le cadre doré avec **←** ou **→**. **↑** et **↓** règlent la graine. **D** alterne le défi. **A** lance la partie. Les portraits montrent les tenues de classe. La tenue en exploration évolue avec les améliorations. Consulte le sac pour connaître leur valeur.
+Déplace le cadre doré avec **←** ou **→**. **↑** et **↓** règlent la graine. Une pression courte sur **D** change la difficulté. **A** lance la partie. Les portraits montrent les tenues de classe. La tenue en exploration évolue avec les améliorations. Consulte le sac pour connaître leur valeur.
 
-| Héros | Bonus M93 |
+| Héros | Bonus M200 |
 |---|---|
 | Guerrier | Un point de dégâts supplémentaire contre les ennemis ordinaires. Un repas rend jusqu’à cinq PV |
 | Mage | Trois points de dégâts supplémentaires contre les boss. Un repas restaure une charge dépensée de la baguette |
@@ -118,9 +136,15 @@ Le héros porte du tissu au départ. Chaque parchemin affecté à l’armure cha
 
 ### Aide à la manette
 
-Maintiens **B** jusqu’aux raccourcis et appuie sur **C**. Le volet de droite affiche une fiche sur la commande sélectionnée. Parcours les 18 fiches avec le stick. Les quatre dernières présentent l’armure royale, les techniques, les effets et le rappel. **B** ou **C** revient aux raccourcis. Le bouton **A** reste inactif pendant la lecture du guide.
+Maintiens **B** jusqu’aux raccourcis et appuie sur **C**. Le volet de droite affiche une fiche sur la commande sélectionnée. Parcours les 20 fiches avec le stick. Les pages 15 à 18 présentent l’armure royale, les techniques, les effets et le rappel. **B** ou **C** revient aux raccourcis. Le bouton **A** reste inactif pendant la lecture du guide.
 
 ![Commandes de sauvegarde](Validation/aes-guide-page8.png)
+
+### Aide en jeu
+
+Maintiens B, relâche puis presse C. Le stick fait défiler vingt fiches sans dépenser de tour. Depuis la première, va à gauche pour lire la page 20 sur les pièges, encore à gauche pour l’équipement, puis une troisième fois pour le rappel. B ou C ramène aux raccourcis.
+
+![Aide sur les pièges, page 20](Validation/aes-guide-page19.png)
 
 ### Retrouver une commande en maintenant B
 
@@ -177,7 +201,7 @@ Pour essayer l’un d’eux, ferme Geolith. Copie la ROM principale sous un nom 
 
 Le jeu garde automatiquement en RAM la situation au début de la partie, à l’arrivée sur un étage et après un chargement réussi. Appuie sur **C au menu ou après la mort** pour la rétablir. En cours de jeu, fais **B puis D puis A** pour revenir au menu, puis C. Lancer une nouvelle expédition avec A remplace le point automatique. Dans le donjon, C reste le bouton de soin.
 
-Le point manuel B ← A reste disponible séparément. Ni le point auto ni le point manuel ne survivent à la fermeture de la ROM. Pour revenir après extinction, utilise la carte. Les sauvegardes M5 à M93 sont acceptées. Pour conserver un ancien fichier, copie-le sous un nom distinct avant de l’utiliser.
+Le point manuel B ← A reste disponible séparément. Ni le point auto ni le point manuel ne survivent à la fermeture de la ROM. Pour revenir après extinction, utilise la carte. La ROM conserve le format PD68 M5 et la version de plan des anciennes parties. Pour conserver un ancien fichier, copie-le sous un nom distinct avant de l’utiliser.
 
 ### Comprendre un refus de sauvegarde
 
@@ -187,15 +211,21 @@ Après **B ↑ A**, attends le message **CARTE VERIFIEE / RAM OK** avant de quit
 |---|---|
 | RAM VIDE | Utilise une carte existante ou crée un point manuel avec B ← A en jeu. |
 | CARTE ABSENTE | Pour jouer sans lecteur, utilise la RAM. Pour conserver la partie après extinction, vérifie le lecteur avant de quitter. |
-| CARTE PLEINE ou CARTE PROTEGEE | Utilise une carte inscriptible avec au moins 13 blocs disponibles pour une nouvelle partie. |
+| CARTE PLEINE ou CARTE PROTEGEE | Utilise une carte inscriptible avec au moins 13 blocs disponibles pour chaque écriture. |
 | CARTE NON FORMATEE ou AUCUNE PARTIE SUR CARTE | Vérifie que le profil Geolith a chargé le bon fichier .mcr. Préserve l’original avant toute manipulation. |
 | DONNEES INVALIDES, ERREUR CARTE ou ECHEC DE VERIFICATION | Conserve la carte à part. Si la partie en cours est celle que tu veux garder, sauvegarde-la sur une autre carte. |
 
 Sur une borne partagée, le point de session est temporaire. En mode payant, la fin du crédit peut effacer les points RAM même si la machine reste allumée.
 
+### Carte partagée
+
+Une partie occupe 832 octets. L’écriture demande treize blocs libres de 64 octets, même pour remplacer une partie. Ils peuvent être dispersés. Si la carte est pleine, garde la machine sous tension et utilise le point en mémoire. Sur borne payante, surveille le décompte d’inactivité. Si la carte est incohérente, conserve une copie du fichier avant toute intervention.
+
+Au titre, utilise un seul bouton parmi A, B et C. Dans le sac, choisis la carte ou la RAM avec une direction simple. Si le jeu demande de relâcher les commandes, recentre le stick et relâche les boutons. Les diagonales restent disponibles pour te déplacer et combattre.
+
 ### Identifier une carte hors du jeu
 
-Depuis le dossier du jeu, exécute `python3 Sources/lire_carte.py Cartes/Surface.mcr` pour lire le héros, l’étage, la graine et les ressources sans ouvrir Geolith. Le lecteur ne modifie aucun fichier. Il reconnaît les images Geolith de ce banc dont la première entrée est PD68 M5 et les blocs bruts de 832 octets. Il contrôle le CRC et quelques champs. Le jeu effectue les contrôles complets à la reprise.
+Depuis le dossier du jeu, exécute `python3 Sources/lire_carte.py Cartes/Surface.mcr` pour lire le héros, l’étage, la graine et les ressources sans ouvrir Geolith. Le lecteur ne modifie aucun fichier. Il reconnaît les cartes Geolith de 2 Kio avec une entrée PD68 M5, même si les blocs sont dispersés, et les images brutes de 832 octets. Il contrôle le répertoire, les deux tables d’allocation et leurs sommes, le CRC et quelques champs. Le jeu effectue les contrôles complets à la reprise.
 
 ### Cinq cartes pour entrer en plein combat
 
@@ -229,9 +259,21 @@ Un Z dans le coin d’un monstre signale son sommeil. À deux cases, même en di
 
 Contre une créature qui porte encore le Z, le premier coup inflige deux dégâts supplémentaires. Le bonus vaut au contact et au tir. Le voleur peut désormais avancer jusqu’à la case voisine sans réveiller la cible. Attendre à côté d’elle la réveille.
 
+### Ennemis des profondeurs
+
+Le scorpion des étages 22 à 24 peut reculer au contact. Profite de son tour de recharge pour le suivre ou te mettre à couvert. S’il te tient déjà en joue, change de case. Les chauves-souris des cavernes peuvent te rattraper en diagonale.
+Elles passent au-dessus des dalles et des plantes. Une dalle révélée reste dangereuse après leur passage.
+
+Un gnoll peut contourner un escalier. Pour examiner une cible, ouvre le sac avec **B**, vise avec **A** puis appuie sur **C**. Le stick change de cible. Tu peux vérifier si tu risques les éclats du squelette, si le scorpion recharge ou si le moine ou la succube peut à nouveau t’entraver. **B** revient au sac. L’examen ne coûte aucun tour.
+Même si une dalle ou une plante tue le squelette, ses éclats te coûtent deux PV à une case, diagonales comprises.
+Certaines chauves-souris donnent une potion de soin à leur mort. Le gain est automatique si le stock est inférieur à 99.
+Certains crabes et moines donnent une ration si tu en portes moins de cinq. Recharger la partie ne change pas le butin.
+
+**DESARME** suspend les bonus d’arme au contact. **CHARME** bloque le tir et fait manquer un coup au contact. Se déplacer ou attendre avec D fait avancer le décompte. Un tir refusé ne dépense ni tour ni projectile.
+
 ### Scorpion des profondeurs
 
-Du 22e au 24e étage, un scorpion occupe la salle centrale. De deux à cinq cases, il te met en joue. **Change de case au tour suivant** ou quitte sa vue. À une case il ne tire plus. Consulter le sac ou sauvegarder ne lève pas la menace.
+Du 22e au 24e étage, un scorpion occupe la salle centrale. De deux à cinq cases, il te met en joue. **Change de case au tour suivant** ou quitte sa vue. À une case il tente de reculer pour reprendre sa visée. Consulter le sac ou sauvegarder ne lève pas la menace.
 
 ### Interrompre le tir
 
@@ -256,7 +298,13 @@ Depuis le donjon, presse **B puis A**. Le jeu reste en pause. Un X doré repère
 | Voleur | Dards | 5 | 7 points, 8 unités |
 | Chasseuse | Boomerang | 7 | 4 points, seulement 2 sur une case voisine. Réutilisable |
 
-Les dégâts indiqués précèdent les protections et soins du gardien. La portée est la plus grande des distances horizontale et verticale. La visibilité du donjon limite également la visée. Les fléchettes dépensées restent consommées durant toute la campagne M93. Au premier étage, un rat près de l’entrée permet de tester immédiatement le tir. Essaie aussi le mage pour voir la recharge.
+Les dégâts de base du tableau précèdent les protections. La visée tient compte des protections du gardien, avant ses soins éventuels. La portée est la plus grande des distances horizontale et verticale. La visibilité du donjon limite également la visée. Les fléchettes dépensées restent consommées durant toute la campagne M200. Au premier étage, un rat près de l’entrée permet de tester immédiatement le tir. Essaie aussi le mage pour voir la recharge.
+
+### Tir et terrain
+
+Avec **B puis A**, la ligne **DEGATS** affiche la puissance du tir sur un ennemi ordinaire. Le bonus **EAU +2** est déjà compris dans le total quand le mage vise une cible dans l’eau. B annule la visée sans tirer. La prévision tient compte des protections des gardiens.
+
+Quand Goo combat dans l’eau, il récupère un PV par tour jusqu’à son maximum. Attire-le hors du bassin. L’alerte de charge passe avant le conseil de rinçage.
 
 ### Trajet du tir
 
@@ -288,13 +336,25 @@ Chaque adversaire principal ou monstre ordinaire vaincu rapporte de l’expérie
 
 **Ouvre le sac avec B** pour lire le niveau, les points accumulés et le seuil du prochain niveau. En exploration, NV indique le niveau hors des combats de gardiens. À chaque montée de niveau, la capacité et la vie courante augmentent ensemble de 5 PV jusqu’à une capacité maximale de 95. Un changement d’étage ne donne aucun soin de niveau.
 
-Une ancienne carte est compatible en lecture. Le niveau du héros se déduit des ennemis déjà vaincus. Ses PV courants restent ceux de la carte. Pour rejouer avec une ROM antérieure, garde une copie de ta carte avant de sauvegarder dans M93. Les ROM M5 à M10 refusent les personnages dont les PV dépassent 30. Les versions antérieures à M12 ne gèrent pas les renforts des gardiens.
+Une ancienne carte est compatible en lecture. Le niveau du héros se déduit des ennemis déjà vaincus. Ses PV courants restent ceux de la carte. Pour rejouer avec une ROM antérieure, garde une copie de ta carte avant de sauvegarder dans M200. Les ROM M5 à M10 refusent les personnages dont les PV dépassent 30. Les versions antérieures à M12 ne gèrent pas les renforts des gardiens.
 
 ### Améliorer son équipement
 
 Ouvre le premier coffre des étages 1, 6, 11, 16 et 21. Chacun fournit un parchemin d’amélioration. Presse **B puis C**, puis **gauche pour l’arme** ou **droite pour l’armure**. Le stick change la sélection. **A** dépense un parchemin et un tour. **B** revient aux provisions. Le menu indique le rang actuel et le stock. Si le stock est vide ou le rang maximal atteint, tu conserves ton tour.
 
 Chaque rang ajoute un dégât au contact ou retire un dégât à un coup direct reçu. Le plafond est de trois rangs par équipement. Les cinq parchemins complètent le cadeau facultatif du fantôme pour atteindre les six rangs. Garde des soins contre le gaz et les pièges. Une amélioration ne renforce pas le tir.
+
+### Changer d’équipement
+
+Les deux coffres ordinaires du premier étage débloquent la dague à l’entrée et la masse au centre. Au deuxième, ils donnent le cuir et la plaque. La découverte conserve ton équipement actuel.
+
+- Pour une arme, appuie sur **B**, **C**, **gauche**, puis **C**. Pour une armure, remplace gauche par **droite**.
+- Parcours les objets au stick. **A** équipe le choix et coûte un tour. **B** revient sans changement. Les grades des parchemins restent acquis quand tu changes de pièce.
+- Contre un adversaire ordinaire au contact, la dague donne +2 si la cible a encore 1 à 6 PV. La masse donne +2 à partir de 7 PV. Dans l’autre cas, l’arme retire un point de dégâts. L’arme initiale garde sa puissance habituelle.
+- Face aux coups ordinaires et aux dards, le cuir réduit d’un point un coup de 1 à 3 et la plaque réduit d’un point un coup de 4 ou plus. Chacune augmente d’un point les autres coups concernés. L’armure initiale reste neutre.
+Dans la fiche d’un ennemi, le bonus ou malus au contact s’affiche quand aucun avertissement spécifique ne le remplace.
+Quand le scorpion te vise, **DARD** estime les PV que le tir te coûtera avec tes protections actuelles si tu restes sur place. Déplace-toi pour l’éviter.
+Dans l’arsenal, C passe de l’arme à l’armure et inversement. Le curseur revient sur la pièce portée. Le grade affiché reste le même pour tous les choix de sa catégorie.
 
 ### Choisir une spécialisation
 
@@ -321,7 +381,7 @@ Le courant se voit sur l’eau découverte dans les cinq régions. Ces cases per
 
 ### Lire les nouveaux repères
 
-Dans le sac, **J** signale un jardin, **L** un livre et **T** une torche. Les repères apparaissent après avoir vu l’objet et disparaissent après utilisation. Ton propre marqueur reste prioritaire lorsque tu occupes la même cellule du plan. Maintiens **B** puis appuie sur **C** pour consulter les dix-huit pages d’aide. Depuis la première, incline le stick à gauche pour atteindre les nouvelles pages.
+Dans le sac, **J** signale un jardin, **L** un livre et **T** une torche. Les repères apparaissent après avoir vu l’objet et disparaissent après utilisation. Ton propre marqueur reste prioritaire lorsque tu occupes la même cellule du plan. Maintiens **B** puis appuie sur **C** pour consulter les vingt pages d’aide. Depuis la première, incline le stick à gauche pour atteindre les nouvelles pages.
 
 ### Lire les nouveaux repères du plan
 
@@ -345,6 +405,27 @@ Aux étages 22 à 24 des nouvelles parties, **OMBRE** indique que ta vue est ré
 
 Commencez une nouvelle partie pour essayer les nouveaux plans. Cherchez les bassins des égouts, les doubles piles de la prison, les herbes entre les rochers des grottes, les colonnades de la cité et les blocs entourant l’eau des profondeurs. Les piliers coupent la vue. Les passages centraux restent libres. Une ancienne partie conserve son plan d’origine.
 
+### Marcher, ouvrir le sac et fouiller
+
+Une blessure interrompt la marche au stick maintenu. Relâche le stick puis pousse-le à nouveau pour repartir. Le retour guidé avec D s’interrompt aussi en cas de coup. Tu peux presser brièvement B seul pendant un pas pour ouvrir le sac dès la fin du mouvement. Une autre direction ou un autre bouton avant la fin du pas annule cette demande. Maintiens B pour accéder aux raccourcis.
+
+Les nouvelles parties ont des couloirs coudés et des salles latérales de formes différentes. Tu rencontreras souvent plusieurs chemins dans les grottes et la cité. Dans les enfers, cherche les passages cachés pour éviter les détours.
+
+Quand **COURANT D AIR** apparaît, relâche le stick et presse **D**. La fouille coûte un tour. Suis le passage jusqu’à l’embranchement, puis explore le petit couloir perpendiculaire. Marche sur le coffre et presse **A**. Il contient quatre pièces d’or. Si tu reviens après une sauvegarde ou un changement d’étage, la salle reste accessible et le coffre vidé reste ouvert.
+
+Le message indique la direction à prendre **depuis le croisement**. L’indice revient à cet endroit tant que le coffre est fermé. Le plan du sac marque d’un **C** les coffres fermés dont tu as vu la case depuis ton arrivée ou la dernière reprise. L’icône du héros est prioritaire.
+
+| Aspect de la réserve | Contenu ou particularité |
+|---|---|
+| Sol ordinaire | Quatre pièces |
+| Angles en eau | Quatre pièces et un soin si tu peux le porter |
+| Angles murés | Quatre pièces et une ration si tu peux la porter |
+| Passerelle | Quatre pièces au bout des planches. Le vide bloque les pas. |
+
+Pour trouver une passerelle dès le premier étage, sélectionne la graine 11. Avec le guerrier, donne deux impulsions en diagonale haut-droite pour éliminer le rat, puis deux vers la droite et cherche le message **COURANT D AIR**. Après la fouille, prends la branche du bas.
+
+**Anciennes parties**. La graine détermine le donjon avec la version de génération enregistrée. Une ancienne partie garde donc son architecture, même aux étages encore inexplorés. Commence une nouvelle partie pour découvrir les nouvelles salles. Duplique d’abord ta carte si tu veux alterner entre deux versions de la ROM. Une ancienne ROM peut refuser une carte plus récente.
+
 ### Découvrir un passage secret
 
 Quand tu vois **COURANT D AIR**, appuie sur **D** pour fouiller. Une section de mur peut s’ouvrir vers la salle voisine. La fouille consomme un tour et les monstres réagissent. Les raccourcis ne sont jamais obligatoires. L’ouverture reste accessible au retour avec l’Amulette.
@@ -363,6 +444,18 @@ Pour un essai rapide, choisis la graine 4 au menu. Depuis l’entrée du premier
 
 Ouvre le sac pour voir les deux durées. Le repos est bloqué pendant ces effets. À la remontée, **D** reste affecté au trajet vers la sortie.
 
+### Pièges et terrain
+
+La marche au stick maintenu et le guidage avec D s’arrêtent avant un piège déjà révélé. Pour passer malgré le danger, relâche puis donne une nouvelle impulsion vers la dalle. Un piège encore caché ne provoque aucun arrêt préventif.
+
+Presse **D** sans direction pour fouiller à deux cases autour du héros. Une dalle révélée est marquée d’un **X rouge** sur le plan du sac. Tu peux ensuite la désarmer avec D ou attirer un monstre dessus. La foudre lui retire 4 PV, le venin 3 et les flammes 5. La dalle ne fonctionne qu’une fois.
+
+Si tu as une graine, ouvre son menu avec **B, C, haut, D**. Choisis la graine, presse **C** et vise une dalle déjà révélée à trois cases au plus. **A** la désarme et y fait pousser la plante en un tour. **B** annule la visée sans dépenser la graine.
+
+**Essai rapide**. Commence en graine 1. Presse D puis pousse le stick en diagonale bas-droite. Le rat te suit et perd quatre points de vie sur la dalle.
+
+En cas de brûlure ou d’acide, place-toi à côté de l’eau, sur un côté et non en diagonale. Lorsque le bandeau propose de te rincer, **D** consacre un tour à éteindre le feu et enlever l’acide sur place. La fouille attend la prochaine pression.
+
 ### Reconnaître une mimique
 
 Certains coffres secondaires cachent un monstre. En pressant **A**, tu réveilles la mimique dans une case voisine. Elle peut te mordre aussitôt. Frappe dans sa direction ou utilise une arme de jet. Le coffre reste verrouillé pendant le combat. Après la victoire, place-toi de nouveau sur le coffre et presse **A**. Tu reçois six pièces en plus du butin habituel.
@@ -375,9 +468,13 @@ Explore les salles latérales des étages 2, 7, 12, 17 et 22. Une fontaine doré
 
 ### Aider le fantôme
 
-À l’étage 2, avance d’une case à gauche depuis l’entrée et presse **A**. Pour une graine impaire, le fantôme te demande sa rose. Cherche-la dans la salle centrale et ramasse-la avec **A**. Pour une graine paire, il te demande de vaincre les quatre rats de l’étage. Les victoires obtenues avant la conversation comptent.
+À l’étage 2, avance d’une case à gauche depuis l’entrée et presse **A**. Pour une graine impaire, le fantôme te demande sa rose. Cherche-la dans la salle centrale et ramasse-la avec **A**. Si la graine est divisible par quatre et que le rat central est encore vivant, il te confie la chasse au rat fétide. Dans les autres cas de graine paire, il te demande de vaincre les quatre rats de l’étage. Les victoires obtenues avant la conversation comptent.
 
 Reviens auprès de lui et presse **A**. Le stick choisit entre un rang d’arme ou un rang d’armure. Confirme avec **A** ou diffère ton choix avec **B**. Le cadeau permet de compléter les deux équipements au rang 3 avec les cinq parchemins. Ce détour reste facultatif.
+
+### Le rat fétide
+
+Avec la graine 4, parle au fantôme du deuxième étage avant de traverser le centre. Cherche le rat aux bulles vertes. Si un coup au contact le fait passer de plus de sept PV à sept ou moins sans le tuer, le gaz te fait perdre un tour. Tire ou utilise la pureté pour éviter la paralysie. Rapporte la victoire au fantôme pour choisir ton amélioration.
 
 ### Le fabricant de baguettes
 
@@ -495,7 +592,7 @@ Choisis une zone à l’abri. Le jeu refuse le repos pendant un combat de gardie
 - Dans les quatre premiers étages, les coffres fournissent 10 pièces et une potion. Le premier coffre de chaque étage peut aussi donner une ration.
 - Ensuite, les coffres donnent 4 pièces. Pour trouver une potion, cherche le deuxième coffre. Les marchands et les gardiens sont les autres sources de soins.
 - Vaincre un gardien rend jusqu’à 12 PV et donne une potion ainsi qu’une ration, sous réserve de place. Une montée de niveau peut ajouter ses propres soins.
-- Les ennemis frappent plus fort à mesure que tu descends. Réserve si possible six fléchettes pour les poings de Yog. À cinq cases, trois fléchettes du guerrier suffisent à détruire un poing. La zone à quatre cases est déjà dangereuse.
+- Les ennemis frappent plus fort à mesure que tu descends. Réserve si possible six fléchettes pour les poings de Yog. À cinq cases, trois tirs consécutifs du guerrier peuvent détruire un poing. La zone à quatre cases est déjà dangereuse.
 
 ### Reconnaître les fioles
 
@@ -515,6 +612,16 @@ Le premier coffre des quatre étages ordinaires de chaque région donne successi
 Ouvre le deuxième coffre des étages 1, 6, 11, 16 et 21 pour trouver une rune **KA**, et celui des étages 2, 7, 12, 17 et 22 pour la rune **YR**. Pour lire un parchemin, presse **B puis C puis gauche ou droite puis D**. Le stick choisit la rune, **A** la lit et **B** revient à l’équipement.
 
 La graine du donjon détermine laquelle des deux runes révèle le plan et laquelle téléporte le héros. Le nom de l’effet apparaît après la première lecture réussie. Le voleur reconnaît le plan dès le départ. La carte ne désarme aucun piège. La téléportation cherche une case libre au centre d’une salle du même étage. Les arènes, le temple et la remontée avec l’Amulette interdisent la téléportation. Un refus ne coûte ni parchemin ni tour.
+
+### Graver une arme ou lire une rune
+
+Depuis le jeu, appuie sur **B**, **C**, **gauche**, puis **D**. Choisis KA ou YR au stick. **A** lit la rune. **C** montre la gravure proposée pour l’arme en main. Vérifie son nom et le stock. **A** confirme, **B** revient en arrière.
+
+Chaque arme accepte **une seule gravure définitive**. Elle coûte une rune et un tour. La ranger conserve sa gravure. KA rend jusqu’à 2 PV si un coup au contact tue un adversaire ordinaire. YR ajoute 2 dégâts au contact si la cible est dans l’eau. Les gravures sont suspendues pendant le désarmement. Elles ne s’appliquent ni aux tirs ni aux gardiens.
+
+Graver ne révèle pas l’effet de lecture, qui dépend de la graine. La cartographie magique révèle les dalles actives et le passage secret. Une téléportation identifiée et disponible marque son arrivée par **T** sur le plan. Pour les fioles de guérison identifiées, le chiffre indique le soin avant la riposte ennemie.
+
+Le chaudron accepte trois graines solaires pour une fiole de guérison ou trois graines de feu pour la pureté. Une seule préparation par chaudron. Le brassage identifie la couleur obtenue dans le sac et le carnet. Si seule la pureté est possible, elle est déjà sélectionnée. Face à DM-300, elle dissipe le gaz. **Le choc arrive quand même.**
 
 ### Récolter la rosée et les graines
 
@@ -571,19 +678,41 @@ Les marchands sont une case à gauche de l’entrée. Appuie sur A sur leur case
 - **!2** annonce la charge. Recule de deux cases si la voie est libre. À **!1**, il ne reste qu’une action. Mets au moins trois cases entre le héros et le boss au moment de la frappe. **X** signale l’acide. Rejoindre l’eau le dissipe.
 - Une fois le boss vaincu, rejoins la flèche dorée au nord de l’arène puis valide avec A. La clé est remise automatiquement.
 
+### Gardiens et derniers étages
+
+Au vingtième étage, surveille les deux gardes du roi. Quand tu les vois, ils avancent un tour sur deux. Recule pour gagner de la distance, mais garde une issue ouverte.
+
+Avec B puis A, vise un ennemi. C affiche sa fiche. Tengu bondit à 58 puis à 28 PV. La fiche annonce sa destination si tu frappes depuis ta colonne actuelle. Si tu traverses le milieu de la salle, la destination change de côté.
+
+La visée indique les dégâts du tir avant les soins éventuels. Le roi absorbe deux points sauf pendant la préparation de sa frappe. Chaque poing de Yog divise par deux les dégâts reçus par le corps. Un tir réussi inflige toujours au moins un point.
+
+Dans le bassin, le poing putréfié récupère un PV par tour si tu ne le touches pas. Concentre tes tirs sur lui pour empêcher sa régénération.
+
+Le poing de feu peut te brûler au contact pendant deux tours. Entre dans l’eau pour éteindre les flammes. Elle ne te protège pas des coups.
+
+Consulte les fiches pendant les combats. Elles signalent notamment si Goo est dans l’eau et si la pureté te protège du gaz de DM300. Même protégé, éloigne-toi pour éviter le choc.
+
+Aux étages 22 à 24, allume la torche près de l’entrée avec A. Pendant 60 tours, elle élargit la vue et donne une teinte chaude aux dalles proches.
+
 ### Affronter les cinq gardiens
 
-Pour aller directement au dernier combat, ouvre **Pixel-Dungeon-M93-Finale.neo**. Yog est au centre. Les deux poings apparaissent lors du premier tour. À ta première avancée, ouvre le sac avec B, vise avec A, puis utilise le stick avant de confirmer avec A. Le X et les PV indiquent la cible. Les poings ont chacun 14 PV. Un coup en diagonale est aussi possible au contact.
+Pour aller directement au dernier combat, ouvre **Pixel-Dungeon-M200-Finale.neo**. Yog est au centre. Les deux poings apparaissent lors du premier tour. À ta première avancée, ouvre le sac avec B, vise avec A, puis utilise le stick avant de confirmer avec A. Le X et les PV indiquent la cible. Les poings ont chacun 14 PV. Un coup en diagonale est aussi possible au contact.
 
 | Étage | Comportement | Décision utile |
 |---|---|---|
 | 5 • Goo | Regagne un PV par tour dans l’eau et prépare une attaque de zone | Attire-le au sec, puis sors du rayon de deux cases |
 | 10 • Tengu | Tire à quatre cases et bondit à deux reprises | Préserve quelques projectiles et utilise les piliers pour couper la ligne de vue |
 | 15 • DM-300 | La charge s’accompagne d’un gaz toxique pendant deux tours | Éloigne-toi de trois cases du centre. Le gaz peut encore coûter trois PV pendant la fuite |
-| 20 • Roi nain | À 60 PV ou moins, il invoque deux morts-vivants de 12 PV | Recule pour l’éloigner de sa garde fixe ou détruis les renforts |
+| 20 • Roi nain | À 60 PV ou moins, il invoque deux morts-vivants de 12 PV | Les gardes avancent un tour sur deux. Garde une issue ou élimine-les en premier |
 | 25 • Yog | Chaque poing vivant divise par deux les dégâts reçus par Yog, avec un minimum de un | Cible les poings en premier. Celui de feu frappe aussi à distance, l’autre inflige de l’acide au contact |
 
 Les renforts ne donnent ni expérience, ni clé. La victoire sur le gardien les fait disparaître. Une sauvegarde de combat conserve leurs positions et leurs PV. Les effets d’un combat restent au même stade après une reprise sur carte.
+
+### Remonter avec l’Amulette
+
+Dans une nouvelle partie en défi, l’Amulette réveille les survivants. Les ennemis mobiles cherchent l’escalier par lequel tu arrives. Les scorpions ont toujours besoin de te voir pour tirer. Le nombre d’ennemis en bas de l’écran inclut ceux qui restent hors de vue. Maintiens D pour suivre le chemin du retour et presse A sur l’escalier. La remontée des anciennes cartes et du mode normal reste inchangée.
+
+![Compteur de survivants pendant la remontée](Validation/aes-s36402-j0-h1-appelfr-pursuit.png)
 
 ### Revenir à la surface
 

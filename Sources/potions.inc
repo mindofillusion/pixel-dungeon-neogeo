@@ -114,6 +114,8 @@ drink16:
 .purity:
  move.w #6,pure16
  clr.w acid
+ clr.b gas12
+ clr.w center12
  bra.s .done
 .empty:
  clr.w mode
@@ -158,6 +160,35 @@ markers16:
 .end:
  rts
 
+; M147. Z si la couleur est identifiée, y compris par la recette.
+; d4 couleur, d2 effet. Ne modifie ni les lectures ni les consommations.
+known147:
+ lea used16,a1
+ tst.b (a1,d4.w)
+ bne.s .yes
+ tst.w d2
+ bne.s .purity
+ tst.b brews28
+ bne.s .yes
+ bra.s .no
+.purity:
+ cmpi.w #3,d2
+ bne.s .warrior
+ tst.b brews28+1
+ bne.s .yes
+ bra.s .no
+.warrior:
+ cmpi.w #1,d2
+ bne.s .no
+ tst.w job
+ rts
+.yes:
+ moveq #0,d1
+ rts
+.no:
+ moveq #1,d1
+ rts
+
 overlay16:
  cmpi.w #20,S+116
  bhs.w .end
@@ -176,18 +207,26 @@ overlay16:
  move.w #$2030,d1
  bsr decimal
  move.w #185,d0
- tst.w d3
- bne.s .known
- cmpi.w #1,d2
+ bsr known147
  bne.s .effect
- tst.w job
- bne.s .effect
-.known:
  move.w d2,d0
  add.w #176,d0
 .effect:
+ cmpi.w #176,d0
+ bne.s .standard145
+ move.w #539,d0
  lea panel+160,a1
  bsr line7
+ move.w maxhp11,d0
+ sub.w hp,d0
+ lea panel+182,a0
+ move.w #$2030,d1
+ bsr decimal
+ bra.s .buttons145
+.standard145:
+ lea panel+160,a1
+ bsr line7
+.buttons145:
  move.w #186,d0
  lea panel+240,a1
  bra.w line7

@@ -40,11 +40,19 @@ prepare:
  tst.w mode
  beq.s .world
  lea $24000.l,a0
+ tst.w english170
+ beq.s .panels175
+ lea $72000.l,a0
+.panels175:
  move.w mode,d0
  subq.w #1,d0
  cmpi.w #3,d0
  bne.s .old85
  lea $54000.l,a0
+ tst.w english170
+ beq.s .fr170
+ lea $56000.l,a0
+.fr170:
  move.w S+120,d0
  and.w #3,d0
 .old85:
@@ -59,7 +67,7 @@ prepare:
  beq.w footer73
  rts
 .world:
- bsr discover45
+ jsr discover45.l
  move.w player,d0
  bsr camera
  move.w d1,toX
@@ -249,6 +257,25 @@ prepare:
  add.w #144,d0
  bra.w .put5
 .plain27:
+ cmpi.w #12,d0
+ bne.s .plank110
+ cmpi.w #26,depth
+ beq.s .old110
+ move.w #3431,d0
+ bra.s .color110
+.plank110:
+ cmpi.w #44,d0
+ blo.s .old110
+ add.w #3388,d0
+.color110:
+ cmpi.w #32,d1
+ beq.s .lit110
+ move.w #$fd00,d1
+ bra.w .put5
+.lit110:
+ move.w #$fc00,d1
+ bra.w .put5
+.old110:
  cmpi.w #43,d0
  bne.s .regular64
  move.w #287,d0
@@ -307,7 +334,7 @@ prepare:
 .next28:
  cmpi.w #9,d0
  bne.s .dry44
- bsr collect44
+ jsr collect44.l
 .dry44:
  tst.w skin5
  beq.s .common
@@ -335,8 +362,9 @@ prepare:
  dbra d4,.row
  addq.w #1,d7
  dbra d6,.column
- bsr tint39
- bra.w locate43
+ jsr halo161.l
+ jsr tint39.l
+ jmp locate43.l
 
 mapping5: dc.b 0,1,2,8,4,5,6,0,0,9,0,0,12,13,14,0
  dc.b 1,2,4,15,16,17,13,13,1,0,14,18,19,1,3,7
@@ -401,10 +429,13 @@ pose52:
  mulu.w #10,d2
  add.w d2,d1
 .flash91:
- tst.w job
- bne.s .publish91
  tst.w hurt
  beq.s .publish91
+ tst.w job
+ beq.s .red160
+ moveq #102,d4
+ bra.s .publish91
+.red160:
  add.w #80,d4
 .publish91:
  move.w #1408,(a5)
@@ -418,6 +449,7 @@ outfit91:
  dc.w 0,120,128,136
  dc.w 3220,3270,3320,3370
 publish:
+ jsr flicker162.l
  lea $3c0000.l,a5
  move.w #1,4(a5)
  tst.w mode
@@ -545,6 +577,7 @@ missile32:
  move.w target32,d1
  and.w #31,d1
  sub.w d0,d1
+ move.w d1,d3
  muls.w d2,d1
  add.w heroX,d1
  lsl.w #7,d1
@@ -555,6 +588,7 @@ missile32:
  move.w target32,d1
  lsr.w #5,d1
  sub.w d0,d1
+ move.w d1,d4
  muls.w d2,d1
  add.w heroY,d1
  move.w #504,d0
@@ -563,12 +597,17 @@ missile32:
  or.w #1,d0
  move.w #$8217,(a5)
  move.w d0,2(a5)
- move.w job,d0
- add.w #160,d0
+ bsr angle164
+ bsr rotate166
  tst.w seed80
  beq.s .usual80
  move.w #289,d0
 .usual80:
+ cmpi.w #1,job
+ bne.s .impact165
+ tst.w seed80
+ beq.s .tile32
+.impact165:
  cmpi.w #2,flight32
  bhs.s .tile32
  move.w #164,d0
@@ -590,6 +629,60 @@ missile32:
  bra.w status
 colours32: dc.w $0100,$0300,$0200,$0400
 
+; M164. Signes des axes dominants, diagonale si le rapport est entre 1/2 et 2.
+angle164:
+ cmpi.w #1,job
+ bne.s .weapon
+ move.w flight32,d1
+ lsr.w #1,d1
+ move.w #3459,d0
+ sub.w d1,d0
+ rts
+.weapon:
+ move.w job,d0
+ mulu.w #9,d0
+ add.w #3446,d0
+ moveq #1,d1
+ tst.w d3
+ bpl.s .y
+ neg.w d3
+ neg.w d1
+.y:
+ moveq #3,d2
+ tst.w d4
+ bpl.s .axis
+ neg.w d4
+ neg.w d2
+.axis:
+ move.w d3,d5
+ add.w d5,d5
+ cmp.w d4,d5
+ bls.s .vertical
+ add.w d1,d0
+ add.w d4,d4
+ cmp.w d3,d4
+ bls.s .end
+.vertical:
+ add.w d2,d0
+.end:
+ rts
+
+; M166. Rotation du boomerang à partir de la direction initiale.
+rotate166:
+ cmpi.w #3,job
+ bne.s .end
+ sub.w #3469,d0
+ lea octants166(pc),a0
+ move.b (a0,d0.w),d0
+ move.w flight32,d1
+ lsr.w #1,d1
+ sub.w d1,d0
+ and.w #7,d0
+ add.w #3469,d0
+.end:
+ rts
+octants166: dc.b 5,6,7,4,0,0,3,2,1,0
+
 ; Deux chiffres décimaux. d0 <= 99. d1 = palette.
 decimal:
  and.l #65535,d0
@@ -601,14 +694,18 @@ decimal:
  move.w d0,(a0)+
  rts
 status:
- bsr animate43
- bsr stream44
+ jsr animate43.l
+ jsr stream44.l
  lea panel,a0
  lea labels(pc),a1
  moveq #39,d0
 .first:
  move.l (a1)+,(a0)+
  dbra d0,.first
+ tst.w english170
+ beq.s .hud177
+ move.w #$4053,panel+70
+.hud177:
  bsr gauge37
  bsr hud4
  bsr zone5
@@ -664,6 +761,9 @@ status:
  dbra d1,.find
  lea terrain,a0
  move.w player,d2
+ move.w #463,d0
+ cmpi.b #44,(a0,d2.w)
+ bhs.w .info
  move.w #381,d0
  cmpi.b #43,(a0,d2.w)
  beq.w .info
@@ -780,6 +880,10 @@ status:
 .regular:
  mulu.w #80,d0
  lea (messages).l,a1
+ tst.w english170
+ beq.s .frmsg170
+ lea $60000.l,a1
+.frmsg170:
  adda.l d0,a1
  lea panel+160,a0
  moveq #19,d0
@@ -804,6 +908,7 @@ status:
  tst.w amulet
  beq.s .bag5
  lea (messages+89*80).l,a1
+ bsr pursuit192
 .bag5:
  cmpi.w #1,mode
  bne.s .feedback
@@ -819,11 +924,24 @@ status:
  beq.s .lastline
  lea (messages+44*80).l,a1
 .lastline:
+ tst.w english170
+ beq.s .ready170
+ cmpa.l #messages,a1
+ blo.s .controls170
+ adda.l #$20000,a1
+ bra.s .ready170
+.controls170:
+ suba.l #controls,a1
+ adda.l #$58000,a1
+.ready170:
  moveq #19,d0
 .last:
  move.l (a1)+,(a0)+
  dbra d0,.last
+ tst.w demo7
+ bne.s .late185
  bsr overlay7
+.late185:
  bsr overlay8
  bsr overlay9
  bsr overlay10
@@ -834,7 +952,10 @@ status:
  bsr overlay21
  bsr overlay22
  bsr hint24
+ bsr help114
  bsr hint25
+ bsr hint128
+ bsr waterhint115
  bsr overlay27
  bsr overlay28
  bsr overlay29
@@ -842,15 +963,24 @@ status:
  bsr overlay33
  bsr overlay35
  bsr alert39
- bsr overlay51
+ jsr overlay51.l
  bsr overlay41
- bsr overlay46
- bsr overlay56
+ jsr overlay46.l
+ jsr overlay56.l
  bsr overlay63
  bsr overlay64
- bsr impact53
+ jsr impact53.l
  bsr hint79
+ jsr overlay130.l
  bsr recap89
+ tst.w demo7
+ beq.s .human186
+ bsr overlay7
+ bra.s .printed185
+.human186:
+ bsr warn198
+ bsr warning186
+.printed185:
  move.w #32,4(a5)
  lea panel,a0
  move.w #$7001,(a5)
@@ -864,7 +994,31 @@ status:
  bsr curtain7
  move.w #1,4(a5)
  rts
- ; M89. Les lignes du haut restent disponibles en fin de partie.
+ pursuit192:
+ tst.w hard
+ beq.s .end
+ cmpi.b #10,layout34
+ blo.s .end
+ tst.w boss5
+ bne.s .end
+ lea mobs,a2
+ moveq #0,d0
+ moveq #3,d1
+.count:
+ tst.w (a2)+
+ beq.s .absent
+ addq.w #1,d0
+.absent:
+ dbra d1,.count
+ tst.w d0
+ beq.s .end
+ mulu.w #80,d0
+ lea (messages+585*80).l,a1
+ adda.l d0,a1
+.end:
+ rts
+
+; M89. Les lignes du haut restent disponibles en fin de partie.
 recap89:
  tst.w demo7
  bne.w .end
@@ -942,6 +1096,10 @@ zone5:
 .zone:
  mulu.w #12,d0
  lea zones5(pc),a0
+ tst.w english170
+ beq.s .zones174
+ lea $71000.l,a0
+.zones174:
  adda.w d0,a0
  move.l (a0)+,panel+2
  move.l (a0)+,panel+6
@@ -952,6 +1110,9 @@ zone5:
  move.l #$0055004c,panel+86
  move.l #$00450054,panel+90
  move.l #$00540045,panel+94
+ tst.w english170
+ beq.s .done
+ move.l #$00200020,panel+94
 .done:
  rts
 zones5: incbin "zones.bin"
@@ -1023,6 +1184,8 @@ minimap:
  cmpi.b #4,d2
  beq.s .end
  cmpi.b #18,d2
+ beq.s .end
+ cmpi.b #12,d2
  beq.s .end
  bset d4,d0
  cmpi.b #7,d2

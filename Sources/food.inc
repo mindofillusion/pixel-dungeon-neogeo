@@ -175,6 +175,8 @@ eat9:
 
 ; Trois tours dont les ripostes. Arret immediat a la mort.
 actions9:
+ bsr gas151
+ move.w d0,-(sp)
  bsr chapterturn
 .again:
  tst.w mode
@@ -187,6 +189,13 @@ actions9:
  bra.s .again
 .end:
  clr.w extra9
+ move.w (sp)+,d0
+ beq.s .finish151
+ tst.w mode
+ bne.s .finish151
+ move.w #547,d0
+ bra.w notice4
+.finish151:
  rts
 
 state9:
@@ -211,11 +220,20 @@ hud9:
  move.w #$0030,d1
  move.l #$00460041,panel+102
  move.l #$0049004d,panel+106
+ tst.w english170
+ beq.s .starve177
+ move.l #$0048004e,panel+102
+ move.l #$00470052,panel+106
+.starve177:
  cmpi.w #36,d2
  blo.s .number
  move.w #$3030,d1
  move.l #$30463041,panel+102
  move.l #$304d3021,panel+106
+ tst.w english170
+ beq.s .number
+ move.l #$3048304e,panel+102
+ move.l #$30473021,panel+106
 .number:
  lea panel+110,a0
  bra.w decimal

@@ -1,10 +1,10 @@
-# Pixel Dungeon M93 · Neo Geo player guide
+# Pixel Dungeon M200 · Neo Geo player guide
 
-[Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M93](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M93)
+[Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)
 
-Your goal is to descend 26 floors, defeat five guardians, take the Amulet and return to the sewer entrance. The ROM uses French labels. **PV** means HP, **sac** means bag, **étage** means floor and **graine** means seed. Arrows below are stick directions. Read a sequence like **B ← A** as three separate inputs.
+Your goal is to descend 26 floors, defeat five guardians, take the Amulet and return to the sewer entrance. **Hold D alone for half a second on the title screen to switch to English.** Some screenshots show the French interface. **PV** means HP, **sac** means bag, **étage** means floor and **graine** means seed. Arrows below are stick directions. Read a sequence like **B ← A** as three separate inputs.
 
-![Hero selection](Validation/aes-titre-0.png)
+![Hero selection](Validation/aes-guide-lang170-1.png)
 
 [Getting started](#getting-started) · [Controls](#controls) · [Heroes](#heroes) · [Saves](#saving-and-resuming) · [Combat](#combat) · [Exploration](#exploration) · [Quests](#quests-and-equipment) · [Survival](#survival) · [Bosses and return route](#from-the-sewers-to-the-surface)
 
@@ -14,13 +14,31 @@ Your goal is to descend 26 floors, defeat five guardians, take the Amulet and re
 
 Use your own BIOS in Geolith. Map player 1’s eight-way stick and four buttons. The test keyboard profile maps A, B, C, D to A, Z, E, R respectively. Check your own mappings if the buttons differ.
 
-- **Pixel-Dungeon-M93.neo** starts the full campaign in free play. Press **A** to start with the Warrior, seed **00001**, normal mode. This setup has been tested all the way to the surface.
-- **Pixel-Dungeon-M93-Finale.neo** starts directly in front of Yog-Dzewa on floor 25. The hero from a SER5 test run has 30 HP, four keys, 248 gold, 36 potions and the talisman. Yog is alive. You can finish the game and climb all the way back. No card is required.
-- **Pixel-Dungeon-M93-Arcade.neo** uses credits on MVS and free play on AES. Map Coin 1 and Start 1. Insert a coin and press **Start** or **A**. A successful card load with **B** at the title also uses one credit. Inserting a coin during the demo restores the menu and retains the credit.
+- **Pixel-Dungeon-M200.neo** starts the full campaign in free play. Press **A** to start with the Warrior, seed **00001**, normal mode. This setup has been tested all the way to the surface.
+- **Pixel-Dungeon-M200-Finale.neo** starts directly in front of Yog-Dzewa on floor 25. The hero from a SER5 test run has 30 HP, four keys, 248 gold, 36 potions and the talisman. Yog is alive. You can finish the game and climb all the way back. No card is required.
+- **Pixel-Dungeon-M200-Arcade.neo** uses credits on MVS and free play on AES. Map Coin 1 and Start 1. Insert a coin and press **Start** or **A**. A successful card load with **B** at the title also uses one credit. Inserting a coin during the demo restores the menu and retains the credit.
 
 After roughly 12 seconds at the title, a demo starts. Press and release a button to return. The top of the screen shows the seed and difficulty, the bottom the selected hero’s bonus. Floor transition banners disappear on their own.
 
-**Paid MVS warning.** **B D A** ends the credit and clears the RAM saves. **C** at the title is disabled. After death, use a credit and **Start** or **C** within about ten seconds. **B** ends the session immediately. After roughly 90 seconds without stick or button input, even in the bag, the run is cleared. A warning appears five seconds beforehand. Card saves survive. The restart and automatic checkpoint instructions below apply to free play.
+**Paid MVS warning.** **B D A** ends the credit and clears the RAM saves. **C** at the title is disabled. After death, use a credit and **Start** or **C** within about ten seconds. **B** ends the session immediately. After roughly 90 seconds without stick or button input, even in the bag, the run is cleared. Press Start during the ten-second warning to stay in the game. Card saves survive. The restart and automatic checkpoint instructions below apply to free play.
+
+### Language, demos and credits
+
+On the title screen, hold D alone for about half a second to switch to English or back to French. Release it before choosing your hero. A short press toggles hard mode. The language stays selected until you switch again or restart the machine. It does not change your save.
+
+Leave the title screen idle for about twelve seconds to watch a hero play. The demos cycle through all four classes. A button or stick movement returns you to the title. Release the control before playing.
+
+Watch the prompts at the bottom of the screen during the demo. They change as the hero fights, opens the chest and checks the map.
+
+In coin-operated mode, a countdown appears after about 80 seconds of inactivity. Press START within ten seconds to keep playing without spending a turn. When time runs out the cabinet clears the session and returns to the title. Your card is unaffected.
+
+### Choosing a dungeon
+
+To enter a seed from 00000 to 65535, press D and Up together on the title screen. Left multiplies the step by ten and Right divides it by ten. Up adds that amount and Down subtracts it. Values wrap around at both ends. Press A to confirm or B to cancel. Release A and press it again to play. Editing costs no credit. After twelve seconds of inactivity the previous seed is restored.
+
+Try seed 53584 for a long first floor. Opening the secret passage cuts the shortest path from 94 steps to 46. Seed 00641 already has all the connections.
+
+![Editing seed 54321](Validation/mvs-guide-lang170-digits187-edit.png)
 
 ### First run on seed 00001
 
@@ -28,11 +46,11 @@ Start as the Warrior. Strike diagonally up-right and open the nearby chest. Hold
 
 On floor 2 look left of the entrance for the ghost. On floor 3 the southwest flower provides three seeds for the cauldron. On floor 4 look for the locked central chest, its key in the southwest and a library in the northeast. The trading ring helps after Goo. Look left of the entrance on floor 7 for the wandmaker. Later, watch the imp’s offers and your torch count.
 
-![Campaign screen](Validation/aes-depart.png)
+![Campaign screen](Validation/aes-guide-lang170-english179-niveau1.png)
 
 ## Controls
 
-At the title, move the gold frame with **← →**, set the seed from 00000 to 65535 with **↑ ↓**, and toggle **DÉFI** with **D**. Challenge mode doubles hunger progression and makes bosses hit harder. **A** or **Start** begins a run. **B** reads the card. **C** restores the automatic checkpoint in free play.
+At the title, move the gold frame with **← →**, set the seed from 00000 to 65535 with **↑ ↓**, and toggle hard mode with a short press of **D**. Challenge mode doubles hunger progression and makes bosses hit harder. **A** or **Start** begins a run. **B** reads the card. **C** restores the automatic checkpoint in free play.
 
 | Input | Exploring | Bag open |
 |---|---|---|
@@ -52,11 +70,11 @@ Holding the stick repeats movement. Release it between attacks to control each t
 
 Hold **B** for about a quarter second until shortcuts appear, then release it. Choose with the stick and press **A**. **B** cancels to the bag. The last confirmed shortcut is remembered for this run. Opening the selector costs nothing. Holding B while cancelling does not reopen it.
 
-Shortcuts include flasks, runes, planting, upgrades, the tome, aiming and provisions. **LANCER LE REPOS** starts resting immediately when possible. For the table below, start in exploration and release B after holding it.
+Shortcuts include flasks, runes, planting, upgrades, the tome, aiming and provisions. **REST** starts resting immediately when possible. For the table below, start in exploration and release B after holding it.
 
 | Sequence | Result |
 |---|---|
-| Hold B, C | Help for the selected command. Browse 18 pages with the stick. B or C returns, A does nothing. From page 1 go left to 18, then 17. |
+| Hold B, C | Help for the selected command. Browse 20 pages with the stick. B or C returns, A does nothing. From page 1 go left to 20, then 19. |
 | Hold B, D | Journal and equipment. Switch panels with the stick. |
 | Hold B, D, C | Remaining effect durations in turns. Red marks active penalties. |
 | Hold B, D, C, A | Known flask colours and runes. B goes back one panel. |
@@ -67,12 +85,20 @@ Shortcuts include flasks, runes, planting, upgrades, the tome, aiming and provis
 | B C, ↑ or ↓ | Select a flask or open the mastery tome respectively. Choose with the stick and confirm with A. |
 | B C ↑ C A | Drink all dew. At ten drops you give up an automatic rescue. |
 
-![Save controls in the help menu](Validation/aes-guide-page8.png)
+![Save controls in the help menu](Validation/aes-guide-lang170-help174-8.png)
+![Inventory](Validation/aes-guide-lang170-bag175-inventory.png)
+
 ![Quick selection](Validation/aes-rapide-choix.png)
+
+### In-game help
+
+Hold B, release it and press C. Use the stick to browse twenty pages without spending a turn. From the first page, go left for traps on page 20, left again for equipment, and left once more for recall. B or C returns to the shortcuts.
+
+![Trap controls on page 20](Validation/aes-guide-lang170-help174-19.png)
 
 ### Read the display
 
-The health bar turns yellow at half HP and red at one quarter. Exact HP stays above it. The shield shows remaining seal guards. The fork shows provisions until **FAIM** indicates you can eat. Other icons show the Ankh, sword, mail and the wandmaker’s fire or sprout. The key counts defeated guardians and the diamond counts fragments.
+The health bar turns yellow at half HP and red at one quarter. Exact HP stays above it. The shield shows remaining seal guards. The fork shows provisions until **HNGR** indicates you can eat. Other icons show the Ankh, sword, mail and the wandmaker’s fire or sprout. The key counts defeated guardians and the diamond counts fragments.
 
 The bag shows the map on the left. On the right you’ll find weapon and armour ranks, upgrade scrolls, rations, hunger, flask counts in gold/ruby/jade/azure order, effect timers and bonus strength. The bottom line shows disarm or charm and its remaining duration. Hunger turns orange at 26 and red at 36. Opening and closing the bag costs no turn.
 
@@ -117,27 +143,33 @@ In free play an independent automatic checkpoint is made when you start, enter a
 
 ### Save messages
 
-Wait for **CARTE VERIFIEE / RAM OK**, then exit Geolith normally to flush the card to disk. **RAM OK / ECHEC CARTE** means only RAM succeeded. Keep the emulator open. **B → A** restores the manual slot until another save replaces it.
+Wait for **CARD VERIFIED / RAM OK**, then exit Geolith normally to flush the card to disk. **RAM OK / CARD FAILED** means only RAM succeeded. Keep the emulator open. **B → A** restores the manual slot until another save replaces it.
 
 | Screen text | What to do |
 |---|---|
-| RAM VIDE | Load a card or create a manual checkpoint with B ← A. |
-| CARTE ABSENTE | Use RAM or check the reader before leaving. |
-| CARTE PLEINE / CARTE PROTEGEE | Use a writable card with 13 free blocks for a new run. |
-| CARTE NON FORMATEE / AUCUNE PARTIE SUR CARTE | Check the selected .mcr file and back it up before making changes. |
-| DONNEES INVALIDES / ERREUR CARTE / ECHEC DE VERIFICATION | Keep the original aside. Save the active run to another card if you want to keep it. |
+| NO SAVE IN RAM | Load a card or create a manual checkpoint with B ← A. |
+| NO MEMORY CARD | Use RAM or check the reader before leaving. |
+| CARD FULL / CARD WRITE PROTECTED | Use a writable card with 13 free blocks for each write. |
+| CARD NOT FORMATTED / NO SAVED GAME ON CARD | Check the selected .mcr file and back it up before making changes. |
+| INVALID DATA / CARD ERROR / VERIFICATION FAILED | Keep the original aside. Save the active run to another card if you want to keep it. |
+
+### Sharing a memory card
+
+A save uses 832 bytes. Writing takes thirteen free 64-byte blocks, even when replacing an existing save. The blocks can be scattered. If the card is full, keep the machine on and use the RAM slot. Watch the inactivity timer on a coin-operated cabinet. If the card reports an error, keep a copy of the file before attempting any changes.
+
+On the title screen, use just one of A, B or C at a time. In the bag, choose the card or RAM with a single cardinal direction. When prompted to release, center the stick and release all buttons. Diagonals still work for movement and combat.
 
 ### Sample cards and compatibility
 
-M93 reads Neo Geo saves from M5 through M93. M3, M4 and Android saves are incompatible. Older cards can have their hero level inferred from kills while keeping current HP. M5–M10 reject HP above 30 and builds before M12 lack boss reinforcements. Keep an untouched copy. If an intermediate build rejected a save with sleeping monsters, try reading it before writing anything. A rejected read leaves the card unchanged.
+M200 uses the PD68 M5 save format and keeps the map version of earlier runs. M3, M4 and Android saves are incompatible. Older cards can have their hero level inferred from kills while keeping current HP. M5–M10 reject HP above 30 and builds before M12 lack boss reinforcements. Keep an untouched copy. If an intermediate build rejected a save with sleeping monsters, try reading it before writing anything. A rejected read leaves the card unchanged.
 
-1. Close Geolith. Copy the campaign ROM under an unused name such as **Trial-M93.neo**.
-2. Copy one of the [sample cards](Cartes/README.md) into the Geolith save directory as **Trial-M93.mcr**. Keep personal files separate.
+1. Close Geolith. Copy the campaign ROM under an unused name such as **Trial-M200.neo**.
+2. Copy one of the [sample cards](Cartes/README.md) into the Geolith save directory as **Trial-M200.mcr**. Keep personal files separate.
 3. Enable the reader, open the renamed ROM and press **B** at the title. Arcade also requires a credit on MVS.
 
 The four M5 samples are **Cite.mcr** at the floor 20 exit, **Yog.mcr** entering 25, **Amulette.mcr** after taking the Amulet and **Surface.mcr** one action before victory.
 
-From the repository root, run `python3 Sources/lire_carte.py Cartes/Surface.mcr` to read the class, floor, seed and supplies offline without writing anything. It understands an 832-byte block or a Geolith image with PD68 M5 in the first entry. It checks the CRC and selected fields. The game performs full checks on load.
+From the repository root, run `python3 Sources/lire_carte.py --en Cartes/Surface.mcr` to read the class, floor, seed and supplies offline without writing anything. It understands an 832-byte block or a 2 KiB Geolith card with one PD68 M5 entry, even when its blocks are scattered. It checks the directory, both allocation tables, their checksums, the CRC and selected fields. The game performs full checks on load.
 
 ### Start in a boss fight
 
@@ -175,7 +207,7 @@ A **Z** means the monster is asleep. Normally it wakes within two tiles, includi
 
 ### Aim, inspect and shoot
 
-Press **B A** to aim while paused. A gold X marks the target’s four-tile map cell. **D.** means distance, **PV** means health. Use the stick to cycle through visible targets in range. **A** fires and closes the bag, **B** cancels. A refused shot costs no turn. The impact flash marks the tile you aimed at, even if the enemy has moved in response.
+Press **B A** to aim while paused. A gold X marks the target’s four-tile map cell. **D.** means distance. Health uses **HP** in English and **PV** in French. Use the stick to cycle through visible targets in range. **A** fires and closes the bag, **B** cancels. A refused shot costs no turn. The impact flash marks the tile you aimed at, even if the enemy has moved in response.
 
 Press **C** while aiming or from a refused shot to inspect. Cycle through visible enemies to see name, HP and a combat trait below the map. **B** returns to the bag. Inspection costs no turns or ammunition. Use C outside the bag to drink a potion.
 
@@ -187,6 +219,24 @@ Press **C** while aiming or from a refused shot to inspect. Cycle through visibl
 | Huntress | Boomerang | 7 | 4 damage, 2 at point-blank range. Reusable. |
 
 Range is the larger of horizontal and vertical distance. Visibility also limits your choice. These figures precede boss defences and healing. Spent darts stay spent throughout the campaign. Try a shot on the first rat near the entrance, then try the Mage to see the wand recharge.
+
+### Ranged attacks and terrain
+
+Press **B then A**. Against ordinary enemies, **DAMAGE** shows the power of the shot before it is capped by the target’s remaining HP. **WATER +2** is already included when the mage aims at a target in water. B cancels without firing. The preview takes each boss’s defenses into account.
+
+Goo recovers one HP per turn in water until fully healed. Lure Goo out of the pool. The charge warning takes priority over the rinse prompt.
+
+### Enemies in the depths
+
+Scorpions on floors 22 to 24 can back away at close range. Use their recovery turn to follow them or take cover. If a scorpion has already taken aim, move off the targeted tile. Cave bats can close in diagonally.
+Bats fly over pressure plates and plants. A revealed trap remains dangerous after a bat crosses it.
+
+A gnoll can walk around a staircase. To inspect an enemy, open the bag with **B**, aim with **A** and press **C**. Use the stick to switch targets. Check whether you are in range of a skeleton’s explosion, whether a scorpion is recovering or whether a monk or succubus can use its special attack again. Press **B** to return to the bag. Inspection takes no turn.
+Even when a trap or plant kills a skeleton, its explosion costs you two HP within one tile, including diagonals.
+Some bats drop a healing potion when killed. You collect it automatically if you have fewer than 99.
+Some crabs and monks give you a ration if you carry fewer than five. Reloading does not change the loot.
+
+**DISARMED** suspends melee weapon bonuses. **CHARMED** blocks shots and makes a melee attack miss. Move or wait with D to advance the countdown. A blocked shot costs no turn or ammunition.
 
 ### Enemy tactics
 
@@ -211,6 +261,18 @@ The first chest on floors **1, 6, 11, 16 and 21** gives an upgrade scroll. Press
 
 Each rank adds one melee damage or subtracts one from a direct hit, up to three ranks per item. The ghost’s optional reward lets you reach all six ranks with five scrolls. Upgrades do not improve shots. Keep healing supplies for gas and traps.
 
+### Changing equipment
+
+The two regular chests on floor 1 unlock the dagger near the stairs and the mace in the central room. Floor 2 offers leather and plate in the same order. Finding an item keeps your current gear equipped.
+
+- For weapons, press **B**, **C**, **left**, then **C**. For armour, use **right** instead of left.
+- Browse with the stick. **A** equips a new item for one turn. **B** goes back for free. Upgrades from scrolls carry over when you switch.
+- In regular melee combat, the dagger adds 2 damage when the target has 1 to 6 HP left. The mace adds 2 at 7 HP or more. Each deals 1 less damage outside its preferred range. Your starting weapon has no modifier.
+- For regular hits and scorpion darts, leather reduces hits of 1 to 3 by one point. Plate reduces hits of 4 or more by one point. Each increases other hits in these categories by one point. Your starting armour has no modifier.
+The enemy inspection screen shows your melee modifier when no higher-priority warning is active.
+When a scorpion takes aim, **TARGETED DART** estimates the HP you will lose to its shot if you stay put with your current defences. Move to dodge.
+In the arsenal, C switches between weapons and armour. The cursor returns to the equipped item. Each category shares a single upgrade level.
+
 ### Choose a specialisation
 
 After defeating Tengu on floor 10, use **B C ↓** for the Tome of Mastery. You can wait before reading it. Browse both paths with the stick. **B** returns to provisions. **A** spends one turn to learn the path permanently. The bag then shows its name. **↑** still selects flasks.
@@ -223,6 +285,27 @@ After defeating Tengu on floor 10, use **B C ↓** for the Tome of Mastery. You 
 | Huntress | Sniper deals +2 per shot. | Warden gains 2 protection for three enemy phases when stepping into grass. |
 
 ## Exploration
+
+### Walking, opening the bag and searching
+
+Taking a hit stops continuous walking. Release the stick and push again to move on. A hit also interrupts the guided return with D. Tap B alone during a step to open the bag when the step ends. A different direction or button before the end of the step cancels the request. Hold B for shortcuts.
+
+New runs have angled corridors and side rooms of different shapes. The caves and city often offer several routes. In the demon halls, search for secret passages to cut down on backtracking.
+
+When **DRAFT** appears, release the stick and press **D** to search. This costs one turn. Follow the revealed passage to the junction, then take the short side branch. Stand on the chest and press **A** to collect four gold. The room stays open and the looted chest stays empty after a reload or a change of floor.
+
+The message tells you which way to turn **at the junction**. It reappears there while the chest is closed. The bag map uses **C** for closed chests you have seen since entering the floor or loading your save. Your hero’s marker takes priority.
+
+| Room | Reward or feature |
+|---|---|
+| Plain floor | Four gold |
+| Water in the corners | Four gold and a healing potion if you have room |
+| Walled corners | Four gold and a ration if you have room |
+| Footbridge | Four gold across the planks. The gap blocks movement. |
+
+To try a bridge on the first floor, select seed 11. As the warrior, tap up-right twice to deal with the rat, then tap right twice and watch for **DRAFT**. Search and take the downward branch.
+
+**Older runs**. Both the seed and the saved generator version determine your dungeon. Older runs keep their original layout even on floors you have yet to explore. Start a new run to see the new rooms. Back up your memory card before switching between ROM versions. Older ROMs may reject newer saves.
 
 ### Rooms, water and markers
 
@@ -241,11 +324,11 @@ Open the bag with **B**. Your marker takes priority. Step away to see what is un
 
 - **3, 8, 13, 18, 23:** Check the northeast or southwest room. Stand on the sun flower in the centre and press **A** for three sun seeds and one root seed. If you have seven or more sun seeds the garden waits. The cauldron near the entrance can turn the harvest into a flask.
 - **4, 9, 14, 19, 24:** Look in the northeast or southwest for a library. Press **A** on the book and select KA or YR. **B** defers the choice. **A** takes a single scroll. Normal identification rules apply.
-- **22–24:** In new runs **OMBRE** means reduced sight. Step one tile left of the arrival stairs and press **A** to light a torch for one turn of effort. **TOR** counts remaining light turns. Each floor keeps its own torch state when you leave. Spent torches stay spent.
+- **22–24:** In new runs **DARK** means reduced sight. Step one tile left of the arrival stairs and press **A** to light a torch for one turn of effort. **TOR** counts remaining light turns. Each floor keeps its own torch state when you leave. Spent torches stay spent.
 
 ### Secrets and traps
 
-At **COURANT D AIR** press **D** to search. A wall section may open into the next room. Searching costs a turn and monsters respond. These shortcuts are optional and remain open on the return trip. Try seed 4 on floor 1. Strike up-right twice, move down twice and press D.
+At **DRAFT** (French **COURANT D AIR**) press **D** to search. A wall section may open into the next room. Searching costs a turn and monsters respond. These shortcuts are optional and remain open on the return trip. Try seed 4 on floor 1. Strike up-right twice, move down twice and press D.
 
 While descending, press **D** within two tiles of a trap to reveal a cross and its type. Stay close and search again to disarm it. Each search takes a turn. An armed trap triggers once when stepped on. View poison and burn timers in the bag. You cannot rest while affected. On the ascent D guides you home.
 
@@ -254,6 +337,18 @@ While descending, press **D** within two tiles of a trap to reveal a cross and i
 | Lightning | 4 HP immediately | Heal if needed. |
 | Poison | 1 HP for each of the next four actions | Drink a healing flask. |
 | Fire | 1 HP immediately and 1 for three more actions | Step into water. |
+
+### Traps and terrain
+
+Holding the stick or using guided movement with D stops you before a revealed trap. To step on it deliberately, release the control and press toward the tile again. Hidden traps give no such warning.
+
+Press **D** without a direction to search within two squares. A revealed trap shows up as a **red X** on the bag map. Press D again to disarm it, or lure a monster onto it. Lightning deals 4 damage, venom 3 and flames 5. Each trap triggers only once.
+
+If you have a seed, press **B, C, up, D** to open the seed menu. Choose the seed, press **C** and aim at a revealed trap up to three squares away. **A** disarms it and plants the seed in one turn. **B** cancels aiming without using the seed.
+
+**Try it**. Start with dungeon seed 1. Press D and step diagonally down-right. The rat follows you onto the trap and loses four HP.
+
+If you are burning or covered in acid, stand directly above, below or beside water. When **D TO RINSE** appears, press **D** to spend one turn rinsing off both effects in place. Press D again to search.
 
 ### Mimics and wells
 
@@ -290,7 +385,11 @@ Each quest giver stands one tile left of the arrival stairs. Talk with **A**. Wh
 
 ### Floor 2 · Ghost
 
-On odd seeds find the rose in the central room and pick it up with **A**. On even seeds kill all four rats. Kills before the conversation count. Return for one optional weapon or armour rank.
+On odd seeds find the rose in the central room and pick it up with **A**. On seeds divisible by four, speak to the ghost while the central rat is alive to hunt the fetid rat. Otherwise, on even seeds kill all four rats. Earlier kills count for this objective. Return for one optional weapon or armour rank.
+
+### The fetid rat
+
+On seed 4, speak to the ghost on floor 2 before crossing the central room. Look for the rat with green bubbles. A melee hit that brings it from above seven HP to seven or less without killing it costs you an extra turn. Use a ranged attack or purity to avoid paralysis. Return to the ghost for your choice of upgrade.
 
 ### Floor 7 · Wandmaker
 
@@ -315,7 +414,7 @@ At a shop on floor 6, 11, 16 or 21, press **D** with the red ring equipped. **A*
 
 Press buttons in sequence. **B C** opens provisions. **A** eats a ration, **C** drops or picks up a potion on your tile and **B** returns to the bag. C in exploration remains quick healing.
 
-You start with one ration. Entrance chests on the first four floors, boss victories and shops replenish food up to five rations. You can eat when **FAIM** appears. Red **FAM!** means starvation and periodic HP loss. An empty bag alone does not mean you’re starving. The Rogue lasts longer. Hunger stops when you pick up the Amulet.
+You start with one ration. Entrance chests on the first four floors, boss victories and shops replenish food up to five rations. You can eat when **HNGR** appears. Red **HNG!** means starvation and periodic HP loss. An empty bag alone does not mean you’re starving. The Rogue lasts longer. Hunger stops when you pick up the Amulet.
 
 **Eating takes three turns.** Get clear of enemies first. Warriors also heal up to 5 HP and Mages recover one spent charge. A refused meal leaves the ration intact.
 
@@ -334,10 +433,10 @@ Use **B C ↑**, choose a colour, then **A** to drink in one turn or **B** to re
 
 | Label | Effect |
 |---|---|
-| GUÉRISON | Restores full health and clears acid and poison. Enemies can still respond. |
-| FORCE | Adds one melee damage for the rest of the run. |
-| VISION | For 20 turns, exclamation marks show enemies on the map. Obstacles still block shots. |
-| PURETÉ | Clears acid and protects against gas. The timer starts at five after drinking and decreases each turn. |
+| HEALING | Restores full health and clears acid and poison. Enemies can still respond. |
+| STRENGTH | Adds one melee damage for the rest of the run. |
+| SIGHT | For 20 turns, exclamation marks show enemies on the map. Obstacles still block shots. |
+| PURITY | Clears acid and protects against gas. The timer starts at five after drinking and decreases each turn. |
 
 ### Rune scrolls
 
@@ -345,9 +444,19 @@ Find **KA** in the second chest on floors 1, 6, 11, 16 and 21 and **YR** on 2, 7
 
 The seed decides which rune maps the floor and which teleports you. The name appears after the first successful reading. The Rogue knows mapping from the start. Mapping leaves traps armed. Teleportation seeks a free tile near a room centre on the same floor. It is unavailable in arenas, the temple and on the ascent with the Amulet. Refusal costs neither a turn nor a scroll.
 
+### Engraving a weapon or reading a rune
+
+From the dungeon, press **B**, **C**, **left**, then **D**. Select KA or YR with the stick. **A** reads it. **C** previews an engraving for your current weapon. Check its name and the rune count. **A** confirms and **B** goes back.
+
+Each weapon takes **one permanent engraving**. It costs one rune and one turn. Switching weapons preserves the engraving. KA restores up to 2 HP when a melee strike kills a regular enemy. YR adds 2 melee damage against a target in water. Engravings are inactive while disarmed. They do not affect shots or boss fights.
+
+Engraving does not identify the reading effect, which depends on the seed. Magic mapping reveals active traps and the secret passage. Once identified, a usable teleportation rune marks its destination with **T** on the map. Identified healing vials show the HP restored before enemies respond.
+
+A cauldron turns three sun seeds into a healing vial or three fire seeds into a purity vial. Each cauldron works once. Brewing identifies the resulting colour in the bag and notebook. If purity is the only available recipe, it is selected automatically. Against DM-300, it clears the gas. **The slam still lands.**
+
 ### Dew and seeds
 
-Walk through tall grass to collect a drop of dew and a sun or fire seed. Each room’s patch can be harvested once. A Warden gains protection on the first crossing. Carry up to nine of each seed. The bag shows dew and stocks under **SOL** (sun), **FEU** (fire) and **RA** (root).
+Walk through tall grass to collect a drop of dew and a sun or fire seed. Each room’s patch can be harvested once. A Warden gains protection on the first crossing. Carry up to nine of each seed. The bag shows dew and stocks under **SUN**, **FIR** (fire) and **RT** (root).
 
 At **ten drops**, the vial automatically saves you from the next lethal blow and restores full HP before an Ankh would be used. This empties the vial. To drink it deliberately press **B C ↑ C A**.
 
@@ -400,6 +509,22 @@ Upstairs is green, downstairs gold. Your map marker can cover the stairs. Stand 
 
 All three fragments together reduce boss damage by one. The Ankh automatically restores 20 HP once. In an arena the boss HP display replaces the key and fragment counters.
 
+### Boss fights and the final floors
+
+On floor 20, watch the king’s two guards. While you can see them, they close in every other turn. Back away to gain distance and keep an escape route open.
+
+Press B then A to aim and C to inspect. Tengu jumps at 58 and 28 HP. The hint shows where he will land if you attack from your current column. Crossing the middle of the room reverses the direction.
+
+Aiming shows shot damage before any healing. The king absorbs two points unless he is charging his attack. Each surviving fist halves damage to Yog’s body. A successful shot always deals at least one point.
+
+In water, the rotting fist regains one HP each turn you leave it alone. Keep hitting it to prevent healing.
+
+The burning fist can set you on fire for two turns at close range. Step into water to put out the flames. You still take damage from hits.
+
+Check enemy details during combat to see whether Goo is in water and whether purity protects you from DM300’s gas. Even with purity, move out of range of the slam.
+
+On floors 22 to 24, press A to light the torch by the entrance. It extends your sight and gives nearby floor tiles a warm glow for 60 turns.
+
 ### Warnings and guardians
 
 **!2** announces a charge. Back away two tiles if the route is clear. **!1** means one action left. Be at least three tiles from the boss when the attack lands. **X** on the status display means acid. Reach water to clear it. After victory the key is automatic. Take the gold arrow at the north of the arena with **A**.
@@ -409,16 +534,22 @@ All three fragments together reduce boss damage by one. The Ankh automatically r
 | 5 | Goo | Heals 1 HP per turn in water. Lure it onto dry land and escape its two-tile blast radius. |
 | 10 | Tengu | Shoots at four tiles and jumps twice. Keep ammunition and use pillars to break line of sight. |
 | 15 | DM-300 | Charges with two turns of toxic gas. Move three tiles from the centre. Gas can still cost 3 HP as you flee. |
-| 20 | Dwarf King | At 60 HP or less he summons two 12 HP undead. Draw him away from the stationary guards or kill them. |
+| 20 | Dwarf King | At 60 HP or less he summons two 12 HP undead. His guards advance every other turn. Keep a retreat route or take them out first. |
 | 25 | Yog-Dzewa | Each surviving fist halves damage to Yog, minimum one. Kill the fists first. The Burning Fist fires at range and the Rotting Fist inflicts acid in melee. |
 
-For a direct attempt, open **Pixel-Dungeon-M93-Finale.neo**. Yog is in the centre and the two fists appear on the first turn. Advance once, open the bag with B, aim with A and switch targets with the stick. Check the X and HP before firing with A. Each fist has 14 HP. Diagonal melee also works.
+For a direct attempt, open **Pixel-Dungeon-M200-Finale.neo**. Yog is in the centre and the two fists appear on the first turn. Advance once, open the bag with B, aim with A and switch targets with the stick. Check the X and HP before firing with A. Each fist has 14 HP. Diagonal melee also works.
 
 Reinforcements give no XP or keys. They disappear when the guardian dies. Saving in combat preserves their positions and HP, and reloading from card restores combat effects at the same stage.
 
+### Returning with the Amulet
+
+In a new hard-mode run, the Amulet wakes surviving enemies. Mobile foes head for the stairs where you arrived. Scorpions still need to see you to shoot. The enemy count at the bottom of the screen includes foes out of sight. Hold D to follow the route back and press A on the stairs. Normal mode and runs from earlier map versions keep their original return behavior.
+
+![Enemy count on the way back](Validation/aes-s36402-j0-h1-appelen-pursuit.png)
+
 ### Return to the surface
 
-![The Amulet](Validation/aes-temple.png)
+![The Amulet](Validation/aes-guide-lang170-english179-temple.png)
 
 Taking the Amulet heals you, stops hunger and turns **D** into a guide. Centre the stick and **hold D** to follow the path to the green stairs. Release it to stop. Movement, combat, opening doors and taking damage still happen. Watch HP and press C to heal if necessary.
 

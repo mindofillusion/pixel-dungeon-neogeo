@@ -12,7 +12,12 @@ for i,pos in enumerate((837,431,153)):
  if state()[3]<20 and state()[6]:tap(64)
  walk(pos)
  assert terrain()[pos]==39
- tap(16)
+ sounds=[]
+ for frame in range(14):
+  go(1,16 if frame<3 else 0)
+  if word(0x422):sounds.append(word(0x422))
+ print('mine',pos,sounds)
+ assert 59 in sounds
  assert ram()[190]==(9,13,15)[i]
  save('filon'+str(i));op(2,27);verify('filon'+str(i))
  assert terrain()[pos]==1

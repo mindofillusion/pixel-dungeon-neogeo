@@ -144,6 +144,7 @@ chapterturn:
  bsr drink20
 .regen:
  bsr regen13
+ bsr rinse115
  bsr tick19
 .status:
  tst.w acid
@@ -167,6 +168,7 @@ chapterturn:
  cmpi.w #3,d7
  bne.s .check
  bsr quest5
+ bsr reward108
  move.w player,d0
  cmp.w chests,d0
  bne.s .check
@@ -198,6 +200,7 @@ chapterturn:
  cmp.w dead,d0
  beq.s .same22
  bsr soul22
+ bsr loot126
 .same22:
  bsr burst17
  tst.w hp
@@ -233,17 +236,7 @@ chapterturn:
 .near:
  cmpi.w #1,d7
  bne.s .end
- move.w d1,d3
- and.w #31,d3
- move.w d2,d4
- and.w #31,d4
- sub.w d3,d4
- addq.w #2,d4
- cmp.w #4,d4
- bhi.s .end
- sub.w d1,d2
- add.w #66,d2
- cmp.w #132,d2
+ bsr reach114
  bhi.s .end
  tst.b (a1)
  bne.s .disarm
@@ -312,12 +305,6 @@ gooturn:
  bsr strike12
  tst.w d1
  bne.w .heal
- cmpi.w #4,boss5
- bne.s .through
- tst.w pump
- bne.s .through
- subq.w #2,d0
-.through:
  sub.w d0,life
  bhi.s .wound
  clr.l mobs
@@ -416,6 +403,8 @@ gooturn:
  move.w #2,pump
  moveq #49,d0
  cmpi.w #3,boss5
+ bne.s .warn12
+ tst.w pure16
  bne.s .warn12
  move.b #2,gas12
  move.w mobs,center12
@@ -546,6 +535,12 @@ hud4:
  lea panel+130,a0
  tst.w dead
  beq.s .alive
+ tst.w english170
+ beq.s .key177
+ move.l #$204b2045,(a0)+
+ move.w #$2059,(a0)
+ rts
+.key177:
  move.l #$2043204c,(a0)+
  move.w #$2045,(a0)
  rts

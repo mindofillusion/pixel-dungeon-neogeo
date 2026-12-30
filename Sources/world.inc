@@ -130,7 +130,7 @@ generate:
  move.w S+122,hard
  bsr bonus5
  move.b #1,campaign+61
- move.b #5,layout34
+ move.b #10,layout34
  move.w #99,food
  bsr init9
  move.l #$9ab42017,combat
@@ -186,6 +186,36 @@ generate:
 .rooms:
  move.w (a4)+,d6
  bsr rand
+ ; M101. Le même tirage choisit le contour des six pièces latérales.
+ cmpi.b #7,layout34
+ blo.s .rect101
+ move.w d7,d1
+ andi.w #3,d1
+ beq.s .rect101
+ move.w d0,d1
+ lsr.w #4,d1
+ andi.w #3,d1
+ beq.s .rect101
+ lsl.w #3,d1
+ lea shapes101-8(pc),a0
+ adda.w d1,a0
+ sub.w #96,d6
+ moveq #6,d4
+.row101:
+ moveq #0,d5
+ move.b (a0)+,d5
+ bmi.s .skip101
+ lea (a6,d6.w),a1
+ suba.w d5,a1
+ add.w d5,d5
+.fill101:
+ move.b #1,(a1)+
+ dbra d5,.fill101
+.skip101:
+ add.w #32,d6
+ dbra d4,.row101
+ bra.s .done101
+.rect101:
  moveq #2,d2
  btst #0,d0
  beq.s .l
@@ -216,6 +246,7 @@ generate:
  dbra d5,.fill
  add.w #32,d6
  dbra d4,.bot
+.done101:
  dbra d7,.rooms
  ; Kruskal sur les douze arêtes de la grille, puis quelques boucles.
  lea $100300,a4
@@ -236,6 +267,7 @@ generate:
  move.b d1,(a4,d7.w)
  subq.w #1,d7
  bne.s .shuffle
+ move.b #3,12(a4)
  lea ends(pc),a3
  moveq #11,d7
 .pick:
@@ -250,6 +282,21 @@ generate:
  cmp.b d3,d4
  bne.s .join
  bsr rand
+ ; Quatre cycles possibles après l'arbre de connexion. Conserver un
+ ; passage caché hors des égouts et préserver le tirage des anciens plans.
+ cmpi.b #8,layout34
+ blo.s .classic102
+ move.w region5,d1
+ beq.s .classic102
+ tst.b 12(a4)
+ beq.s .skip
+ lea rates102(pc),a0
+ and.w #7,d0
+ cmp.b (a0,d1.w),d0
+ bhs.s .skip
+ subq.b #1,12(a4)
+ bra.s .link
+.classic102:
  and.w #3,d0
  bne.s .skip
  bra.s .link
@@ -392,7 +439,7 @@ generate:
  cmpi.w #4,d2
  blo.s .alive
  bsr special5
- bsr seed49
+ jsr seed49.l
  bsr record4
  clr.w pump
  clr.w beat
@@ -428,16 +475,16 @@ generate:
  clr.w swing31
  clr.w flight32
  bsr init25
- bsr decorate34
- bsr feeling61
+ jsr decorate34.l
+ jsr feeling61.l
  jsr spawn62.l
  bsr spawn63
- bsr spawn64
+ jsr spawn64.l
  bsr restore26
  bsr init28
- bsr spawn35
- bsr spawn40
- bsr spawn46
+ jsr spawn35.l
+ jsr spawn40.l
+ jsr spawn46.l
  jsr spawn55.l
  bsr route5
  clr.w request
@@ -457,10 +504,41 @@ connect:
  moveq #32,d6
 .horizontal:
  lea (a6,d5.w),a1
+ ; M100. Deux coudes déterministes. Lecture du dernier tirage sans
+ ; avancer le générateur. Pas transversal signé dans d3.
+ movem.l d0/d3,-(sp)
+ moveq #0,d3
+ cmpi.b #6,layout34
+ blo.s .straight100
+ move.w rng+2,d0
+ lsr.w d2,d0
+ andi.w #3,d0
+ beq.s .straight100
+ cmpi.w #3,d0
+ beq.s .straight100
+ moveq #1,d3
+ cmpi.w #1,d6
+ bne.s .sign100
+ moveq #32,d3
+.sign100:
+ cmpi.w #1,d0
+ beq.s .straight100
+ neg.w d3
+.straight100:
  moveq #8,d1
 .carve:
  adda.w d6,a1
  move.b #1,(a1)
+ cmpi.w #6,d1
+ bne.s .back100
+ adda.w d3,a1
+ move.b #1,(a1)
+.back100:
+ cmpi.w #2,d1
+ bne.s .gate100
+ suba.w d3,a1
+ move.b #1,(a1)
+.gate100:
  cmpi.w #4,d1
  bne.s .nodoor
  lea gates,a0
@@ -474,7 +552,13 @@ connect:
  move.b #6,(a1)
 .nodoor:
  dbra d1,.carve
+ movem.l (sp)+,d0/d3
  rts
+rates102: dc.b 0,1,4,6,0,0
+shapes101:
+ dc.b 1,2,3,3,3,2,1,0
+ dc.b 2,2,2,3,2,2,2,0
+ dc.b $ff,3,3,3,3,3,$ff,0
 salts: dc.l $0,$a73c51db,$73fa4631,$d0951387,$f260ce49,$b54cda56
  dc.l $5384540f,$f1bbcdc8,$8ff34781,$2e2ac13a,$cc623af3,$6a99b4ac
  dc.l $8d12e65,$a708a81e,$454021d7,$e3779b90,$81af1549,$1fe68f02

@@ -1,6 +1,9 @@
 """Modèle hôte indépendant des décisions du générateur de M5."""
 import collections
-def make(seed,depth,modern=5):
+def make(seed,depth,modern=10,*,bends=None,shapes=None,regional=None):
+ if shapes is None:shapes=modern>=7
+ if regional is None:regional=modern>=8
+ if bends is None:bends=modern>=6
  r=0x49523638 ^ (0x4d320000|seed) ^ [0,2805748187,1945781809,3499430791,4066430537,3041712726,1401181199,4055616968,2415085441,774553914,3428989683,1788458156,147926629,2802362398,1161830871,3816266640,2175735113,535203586,3189639355,1549107828,4203543597,2563012070,922480543,3576916312,1936384785,295853258][depth-1]
  def rnd():
   nonlocal r
@@ -13,6 +16,13 @@ def make(seed,depth,modern=5):
  cells=[165,175,185,485,495,505,805,815,825]
  for a in cells:
   s=rnd()
+  style=(s>>4)&3
+  if shapes and a not in (165,495,825) and style:
+   rows=((3,5,7,7,7,5,3),(5,5,5,7,5,5,5),(0,7,7,7,7,7,0))[style-1]
+   for y,width in enumerate(rows,-3):
+    left=a+y*32-width//2
+    m[left:left+width]=bytes([1])*width
+   continue
   for y in range(-2-((s>>2)&1),3+((s>>3)&1)):
    for x in range(-2-(s&1),3+((s>>1)&1)):m[a+y*32+x]=1
  roots=[165,175,485,495,805,815,165,175,185,485,495,505]
@@ -22,14 +32,23 @@ def make(seed,depth,modern=5):
  for i in range(11,0,-1):
   j=((rnd()&65535)*(i+1))>>16
   order[i],order[j]=order[j],order[i]
+ loops=0
+ region=min(4,(depth-1)//5)
  for i in reversed(order):
   a,b=(groups[k] for k in edges[i])
   if a==b:
-   if rnd()&3:continue
+   draw=rnd()
+   if regional and region:
+    if loops>=3 or (draw&7)>=(0,1,4,6,0)[region]:continue
+    loops+=1
+   elif draw&3:continue
   else:groups=[a if k==b else k for k in groups]
   q=roots[i];k=1 if i<6 else 32
-  for j in range(1,10):m[q+k*j]=5 if j==5 else 1
-  gates[i]=q+5*k
+  bend=(0,1,-1,0)[(r>>i)&3]*(32 if k==1 else 1) if bends else 0
+  for j in range(1,10):
+   if j<=3 or j>=7:m[q+k*j]=1
+   if 3<=j<=7:m[q+k*j+bend]=5 if j==5 else 1
+  gates[i]=q+5*k+bend
  for a in cells:
   s=rnd(); q=a-66+3*bool(s&2)+96*bool(s&4)
   for j in ([0,1,32,33] if s&8 else [0,1,32]):m[q+j]=9 if s&1 else 2

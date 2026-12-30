@@ -88,7 +88,7 @@ unlock40:
 .free56:
  move.w #24,S+116
  move.w #1,dirty
- bra.w update
+ jmp update.l
 wear41:
  move.w S+116,d0
  sub.w #23,d0

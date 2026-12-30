@@ -17,14 +17,19 @@ def readrow():
 go(24,32);go(6)
 assert state()[58]==30
 tap(64)
-for j,title in enumerate(['FIOLES','RUNES','PLANTATION','AMELIORATION','MAITRISE','VISEE','REPOS','PROVISIONS','SAUVEGARDE','EXPLORATION','JARDIN','BIBLIOTHEQUE','PENOMBRE','JOURNAL','ARMURE ROYALE','TECHNIQUES','EFFETS','RAPPEL']):
+for j,title in enumerate(['FIOLES','RUNES','PLANTATION','AMELIORATION','MAITRISE','VISEE','REPOS','PROVISIONS','SAUVEGARDE','EXPLORATION','JARDIN','BIBLIOTHEQUE','PENOMBRE','JOURNAL','ARMURE ROYALE','TECHNIQUES','EFFETS','RAPPEL','EQUIPEMENT','PIEGES']):
  assert state()[58]==(40+j if j<10 else 60+j) and readrow()==title,(j,state(),readrow())
+ if j==3:
+  line=''.join(chr(C.string_at(d.vram()+2*(0x72a7+32*x+8),1)[0]) for x in range(16))
+  assert 'C EQUIPEMENT' in line,line
+ caption=''.join(chr(C.string_at(d.vram()+2*(0x701b+32*x),1)[0]) for x in range(40))
+ assert str(j+1)+'/20' in caption,caption
  snap('page'+str(j))
  tap(16)
  assert state()[58]==(40+j if j<10 else 60+j) and ram()==initial and card()==c
  tap(8)
 assert state()[58]==40
-tap(4);assert state()[58]==77
+tap(4);assert state()[58]==79 and readrow()=='PIEGES'
 tap(32);assert state()[58]==30 and readrow().startswith('ARME')
 tap(8);tap(64);assert state()[58]==41
 tap(64);assert state()[58]==31

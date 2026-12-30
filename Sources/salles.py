@@ -5,9 +5,9 @@ monitor=True
 for seed in range(1,5):
  if seed>1:tap(1)
  tap(16)
- assert state()[8]==seed and ram()[169]==5
+ assert state()[8]==seed and ram()[169]==10
  checkmap()
- old=make(seed,1,False)[0]
+ old=make(seed,1,False,bends=True,shapes=True)[0]
  now=terrain()
  dif=[i for i in range(1024) if old[i]!=now[i]]
  print(seed,len(dif),dif)
@@ -25,7 +25,7 @@ tap(32);go(22)
 assert ram()[169]==0 and ram()==Path('M19.ref').read_bytes()
 s=state()
 old=make(s[8],s[2],False)[0]
-new=make(s[8],s[2])[0]
+new=make(s[8],s[2],5)[0]
 changed=[i for i in range(1024) if old[i]!=new[i]]
 assert changed and all(terrain()[i]==old[i] for i in changed)
 print('OK ancienne geometrie',s[2],len(changed),frames,deltas,d.errors25())

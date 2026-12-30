@@ -53,7 +53,7 @@ talk46:
 .choice:
  move.w #28,S+116
  move.w #1,dirty
- bra.w update
+ jmp update.l
 
 mine46:
  lea ore46(pc),a0

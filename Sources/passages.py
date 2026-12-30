@@ -22,13 +22,30 @@ if __name__=='__main__':
     continue
    edge,q,k=hidden
    assert not gates[edge] and m[q]==4
+   step=(32 if q//32<15 else -32) if k==1 else (1 if q%32<15 else -1)
+   center=q+5*step
+   chamber={center+dy*32+dx for dy in (-1,0,1) for dx in (-1,0,1)}
+   annex=chamber|{q+step*j for j in (1,2,3)}
+   assert len(annex)==12 and all(m[x]==4 for x in annex)
+   assert not annex.intersection(ch+mobs+gates)
    start=m.index(7);end=m.index(8)
    before=paths(m,start)
    assert end in before
    for i in range(-2,3):
     p=q+i*k
     if m[p]==4:m[p]=1
+   for x in annex:m[x]=1
+   m[center]=10
+   for corner in (-33,-31,31,33):m[center+corner]=(1,1,4,9)[(seed+depth)&3]
+   if (seed+depth)&3==0:
+    for j in range(2,5):
+     t=q+step*j
+     m[t]=44 if k==1 else 45
+     for side in (-k,k):
+      assert t+side in chamber or m[t+side]==4
+      m[t+side]=12
    after=paths(m,start)
+   assert all((x in after)==(m[x] not in (4,12)) for x in annex) and len(after[center])==len(after[q])+5
    assert set(before)<=set(after) and q in after
    assert all(m[q+i*k] not in (4,12) for i in range(-5,6))
    delta=len(before[end])-len(after[end])

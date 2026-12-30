@@ -132,6 +132,11 @@ overlay30:
  lea panel+240,a1
  bra.w line7
 .guide67:
+ cmpi.w #78,d0
+ blo.s .prior197
+ add.w #513,d0
+ bra.w .help65
+.prior197:
  cmpi.w #76,d0
  blo.s .prior78
  add.w #357,d0

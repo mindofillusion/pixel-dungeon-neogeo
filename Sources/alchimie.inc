@@ -116,10 +116,15 @@ overlay28:
  sub.w #26,d1
  moveq #0,d0
  move.b (a0,d1.w),d0
+ move.w d0,d4
  lea panel+220,a0
  move.w #$2030,d1
  bsr decimal
  move.w #255,d0
+ cmpi.w #3,d4
+ bhs.s .tip
+ move.w #544,d0
+ sub.w d4,d0
  bra.s .tip
 .dry:
  move.w #256,d0

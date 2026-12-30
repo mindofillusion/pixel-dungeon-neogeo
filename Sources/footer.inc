@@ -21,6 +21,16 @@ footer73:
  move.b (a0,d0.w),d0
  bra.s .strip
 .armor:
+ cmpi.w #208,d0
+ blo.s .below140
+ moveq #8,d0
+ bra.s .strip
+.below140:
+ cmpi.w #200,d0
+ blo.s .normal130
+ moveq #4,d0
+ bra.s .strip
+.normal130:
  cmpi.w #180,d0
  blo.s .carnet
  moveq #20,d0
@@ -60,6 +70,10 @@ footer73:
 .strip:
  mulu.w #144,d0
  lea $25110.l,a0
+ tst.w english170
+ beq.s .strip175
+ lea $73110.l,a0
+.strip175:
  adda.l d0,a0
  lea buffer+552,a1
  moveq #8,d1

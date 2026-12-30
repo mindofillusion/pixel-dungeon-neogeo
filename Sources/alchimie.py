@@ -22,6 +22,8 @@ for kind,color in ((0,0),(1,2)):
  tap(8);tap(32);assert state()[58]==0 and state()[14]==t
  tap(16)
  if kind:tap(8)
+ row=''.join(chr(C.string_at(d.vram()+2*(0x701b+32*x),1)[0]) for x in range(40))
+ assert ('GUERISON','PURETE')[kind] in row and row[30:32]==('03','05')[kind],row
  snap('recette'+str(kind))
  tap(16)
  assert state()[14]==t+1 and ram()[164+kind]==1 and ram()[156+kind]==(0,2)[kind]
@@ -32,7 +34,21 @@ for kind,color in ((0,0),(1,2)):
  save('sec');op(2,27);verify('sec')
  tap(32);tap(64);tap(1)
  for _ in range(color):tap(8)
- snap('fiole'+str(kind));tap(16)
+ label=''.join(chr(C.string_at(d.vram()+2*(0x701b+32*x),1)[0]) for x in range(40))
+ expected=('GUERISON','PURETE')[kind]
+ assert expected in label and not ram()[106+color],(label,ram()[106:110])
+ snap('fiole'+str(kind))
+ tap(32);tap(32);tap(32)
+ old=ram()
+ go(24,32);go(6);tap(128);tap(64);tap(16);go(10)
+ row=''.join(chr(C.string_at(d.vram()+2*(0x72a7+32*x+2*(color+1)),1)[0]) for x in range(16))
+ print('recette',kind,label,row)
+ assert expected in row and ram()==old
+ snap('savoir'+str(kind))
+ for _ in range(5):tap(32)
+ tap(32);tap(64);tap(1)
+ for _ in range(color):tap(8)
+ tap(16)
  assert ram()[106+color]==1
  if kind:assert meta(112)==5
  save('bu');op(2,27);verify('bu')

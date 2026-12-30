@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Boucle logique Pixel Dungeon IR68 M93. Les données vidéo ne pilotent pas le combat.
+// Boucle logique Pixel Dungeon IR68 M200. Les données vidéo ne pilotent pas le combat.
 #![no_std]
 use core::ptr::{read_volatile as rd, write_volatile as wr};
 #[inline(always)]
@@ -93,7 +93,11 @@ unsafe fn interact() {
         37 => p(59,33),
         33 => p(59,29),
         34 | 35 => p(59,30),
-        32 => p(58,26),
+        32 => {
+            let sun=rd(0x10209c as *const u8);
+            let fire=rd(0x10209d as *const u8);
+            p(58,if sun<3 && fire>=3 {27} else {26});
+        }
         3 => p(59,16),
         30 => p(59,18),
         15 => { p(57,6); turn(); }
@@ -101,12 +105,12 @@ unsafe fn interact() {
         28 => { p(57,5); turn(); }
         29 => message(71),
         10 => {
-            let mask = if pos == g(40) { 1 } else { 2 };
+            let mask = if pos == g(40) { 1 } else if pos == g(41) { 2 } else { 4 };
             if g(18) & mask == 0 {
                 let mimic=mask==2 && rd(0x100458 as *const u16)!=0;
                 if mimic && g(19)&8==0 { p(59,20);return; }
                 p(18, g(18) | mask);
-                if g(2)<=4 {
+                if g(2)<=4 && mask!=4 {
                     p(4,g(4)+10);
                     if g(6)<99 { p(6,g(6)+1); }
                     message(4);
@@ -152,10 +156,18 @@ unsafe fn hit(i: usize) {
     p(21, 10);
     p(28, g(32 + i));
     let mut power = 4 + (g(14) & 1);
+    let mut mark=0u8;
     if g(60)==0 { power += 1; }
     if rd(0x102074 as *const u16)==0 {
         if rd(0x1020ae as *const u16) != 0 { power += 3; }
         power += rd(0x102066 as *const u16);
+        let style=rd(0x102114 as *const u8);
+        mark=(rd(0x102116 as *const u8)>>(2*style))&3;
+        if mark==2 && tile(g(32+i))==9 { power+=2; }
+        if style!=0 {
+            let weak=g(36+i)<=6;
+            if (style==1)==weak { power+=2; } else { power-=1; }
+        }
         if rd(0x1020be as *const u8)==31 { power += 2; }
     }
     power += rd(0x102072 as *const u16);
@@ -174,6 +186,14 @@ unsafe fn hit(i: usize) {
         p(19, g(19) | (1u16 << i));
         p(4, g(4) + 2);
         message(3);
+        if mark==1 {
+            let max=rd(0x100448 as *const u16);
+            if g(3)<max {
+                let v=g(3)+2;
+                p(3,if v>max {max} else {v});
+                message(528);
+            }
+        }
     } else {
         p(36 + i, g(36 + i) - power);
         message(2);
@@ -181,7 +201,7 @@ unsafe fn hit(i: usize) {
     turn()
 }
 #[inline(never)]
-unsafe fn attempt(keys: u16) {
+unsafe fn attempt(keys: u16, repeated: bool) {
     let old = g(1);
     let mut pos = old;
     if keys & 1 != 0 {
@@ -226,6 +246,13 @@ unsafe fn attempt(keys: u16) {
             hit(i);
             return;
         }
+    }
+    // Une impulsion volontaire permet de traverser une dalle révélée.
+    // La répétition du stick ou du guidage n'y engage jamais le héros.
+    if repeated && t == 25 {
+        p(12,65535);
+        message(590);
+        return;
     }
     p(20, old);
     p(1, pos);
@@ -287,10 +314,15 @@ pub unsafe extern "C" fn ir68_frame() {
             refresh();
         }
     }
+    // Un impact interrompt la marche et le retour automatique jusqu'au
+    // relâchement du stick ou une nouvelle impulsion. État de commande volatil.
+    if g(27) >= 8 && g(12) != 0 {
+        p(12, 65535)
+    }
     if g(27) != 0 {
         p(27, g(27) - 1)
     }
-    if g(12) != 0 {
+    if g(12) != 0 && g(12) != 65535 {
         p(12, g(12) - 1)
     }
     if keys & 143 == 0 {
@@ -399,6 +431,28 @@ pub unsafe extern "C" fn ir68_frame() {
         else if press & 10 != 0 { p(58,10+((g(58)-9)&3)); }
         return;
     }
+    if mode == 1 && g(58)>=208 {
+        if press & 32 != 0 { p(58,g(58)-180); }
+        else if press & 16 != 0 { p(59,50); }
+        else { return; }
+        refresh();
+        return;
+    }
+    if mode == 1 && g(58)>=200 {
+        let v=g(58);
+        let start=if v>=204 {204} else {200};
+        if press & 32 != 0 { p(58,if v>=204 {15} else {14}); }
+        else if press & 16 != 0 { p(59,49); }
+        else if press & 64 != 0 {
+            if v>=204 { p(58,200+rd(0x102114 as *const u8) as u16); }
+            else { p(58,204+rd(0x102115 as *const u8) as u16); }
+        }
+        else if press & 5 != 0 { p(58,if v==start {start+2} else {v-1}); }
+        else if press & 10 != 0 { p(58,if v==start+2 {start} else {v+1}); }
+        else { return; }
+        refresh();
+        return;
+    }
     if mode == 1 && g(58)>=180 {
         if press & 96 != 0 { p(58,g(58)-20); refresh(); }
         return;
@@ -436,7 +490,7 @@ pub unsafe extern "C" fn ir68_frame() {
         let page=g(58);
         if press & 96 != 0 { p(58,30+rd(0x1020a8 as *const u8) as u16); }
         else if press & 5 != 0 { p(58,if page==70 {49} else {page-1}); }
-        else if press & 10 != 0 { p(58,if page==77 {40} else {page+1}); }
+        else if press & 10 != 0 { p(58,if page==79 {40} else {page+1}); }
         else { return; }
         refresh();
         return;
@@ -452,7 +506,7 @@ pub unsafe extern "C" fn ir68_frame() {
         let page=g(58);
         if press & 96 != 0 {
             p(58,if page<48 {page-10} else {30+rd(0x1020a8 as *const u8) as u16});
-        } else if press & 5 != 0 { p(58,if page==40 {77} else {page-1}); }
+        } else if press & 5 != 0 { p(58,if page==40 {79} else {page-1}); }
         else if press & 10 != 0 { p(58,if page==49 {70} else {page+1}); }
         else { return; }
         refresh();
@@ -473,6 +527,7 @@ pub unsafe extern "C" fn ir68_frame() {
     if mode == 1 && g(58)>=28 {
         if press & 32 != 0 { p(58,14); }
         else if press & 16 != 0 { p(59,24); }
+        else if press & 64 != 0 { p(58,g(58)+180); refresh(); }
         else if press & 15 != 0 { p(58,g(58)^1); }
         return;
     }
@@ -503,6 +558,8 @@ pub unsafe extern "C" fn ir68_frame() {
     if mode == 1 && g(58)>=14 {
         if press & 32 != 0 { p(58,9); }
         else if press & 16 != 0 { p(59,14); }
+        else if press & 64 != 0 && g(58)==15 { p(58,204+rd(0x102115 as *const u8) as u16); refresh(); }
+        else if press & 64 != 0 && g(58)==14 { p(58,200+rd(0x102114 as *const u8) as u16); refresh(); }
         else if press & 128 != 0 { p(58,28); }
         else if press & 15 != 0 { p(58,g(58)^1); }
         return;
@@ -572,13 +629,13 @@ pub unsafe extern "C" fn ir68_frame() {
         if rd(0x102028 as *const u16)!=0 {
             if g(12)==0 || press & 128 != 0 {
                 let step=rd((0x106000+g(1) as usize) as *const u8) as u16;
-                if step!=0 { p(12,9); attempt(step); }
+                if step!=0 { p(12,9); attempt(step,press & 128 == 0); }
             }
         } else if press & 128 != 0 { p(57,1); turn(); }
         return;
     }
     if keys & 15 != 0 && (press & 15 != 0 || g(12) == 0) {
         p(12, 10);
-        attempt(keys);
+        attempt(keys,press & 15 == 0);
     }
 }

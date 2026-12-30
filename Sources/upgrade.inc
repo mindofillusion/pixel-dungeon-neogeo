@@ -13,6 +13,8 @@ stock15:
 .next:
  lea 100(a1),a1
  dbra d1,.count
+ cmpi.b #5,127(a0)
+ beq.s .ranks
  cmpi.b #3,127(a0)
  blo.s .ranks
  addq.w #1,d0
@@ -91,7 +93,11 @@ overlay15:
  lea panel+226,a0
  move.w #$0030,d1
  bsr decimal
- move.w #165,d0
+ move.w #512,d0
+ cmpi.w #14,S+116
+ bne.s .line130
+ move.w #504,d0
+.line130:
  lea panel+240,a1
  bra.w line7
 .end:
@@ -99,6 +105,7 @@ overlay15:
 
 ; Les protections ne reduisent pas les coups ordinaires a zero.
 protect15:
+ jsr absorb132.l
  cmpi.w #8,path22
  bne.s .base
  tst.w chain22

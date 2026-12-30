@@ -73,6 +73,7 @@ danger12:
 .support:
  cmpi.w #4,boss5
  blo.w .end
+ bsr regrow157
  tst.w mobs+2
  beq.s .second
  move.w mobs+2,d0
@@ -106,6 +107,18 @@ danger12:
 .burn:
  subq.w #2,hp
  move.w #8,hurt
+ ; M158. Seul le contact avec le poing ardent peut enflammer.
+ cmpi.w #5,boss5
+ bne.s .end
+ cmpi.w #1,d0
+ bhi.s .end
+ lea terrain,a0
+ move.w player,d1
+ cmpi.b #9,(a0,d1.w)
+ beq.s .end
+ tst.w burn19
+ bne.s .end
+ move.w #2,burn19
 .end:
  rts
 
@@ -126,7 +139,10 @@ phase12:
  bra.s event12
 .king:
  tst.b king12
- bne.s .normal
+ beq.s .call154
+ bsr guards154
+ bra.s .normal
+.call154:
  cmpi.w #60,life
  bhi.s .normal
  move.b #1,king12
@@ -200,6 +216,40 @@ strike12:
  moveq #1,d1
  rts
 .main:
+ bsr armor156
+ moveq #0,d1
+ rts
+; M157. Le poing putréfié récupère sur l'eau si on interrompt les coups.
+regrow157:
+ cmpi.w #5,boss5
+ bne.s .end
+ move.w mobs+2,d0
+ beq.s .end
+ cmpi.w #2,d7
+ bne.s .tile
+ cmp.w S+56,d0
+ beq.s .end
+.tile:
+ lea terrain,a0
+ cmpi.b #9,(a0,d0.w)
+ bne.s .end
+ cmpi.w #14,life+2
+ bhs.s .end
+ addq.w #1,life+2
+.end:
+ rts
+
+; M156. Même protection du corps en visée et à l'impact. Aucun effet de bord.
+armor156:
+ cmpi.w #4,boss5
+ bne.s .fists
+ tst.w pump
+ bne.s .finish
+ subq.w #2,d0
+ bgt.s .finish
+ moveq #1,d0
+ rts
+.fists:
  cmpi.w #5,boss5
  bne.s .finish
  tst.w mobs+2
@@ -214,7 +264,6 @@ strike12:
  bne.s .finish
  moveq #1,d0
 .finish:
- moveq #0,d1
  rts
 
 ; Controles de lecture des etats propres aux cinq arenes.
@@ -254,4 +303,54 @@ validate12:
  rts
 .bad:
  moveq #1,d0
+ rts
+
+; M154. Les gardes frappent avant le déplacement. Une seule case
+; tous les deux tours sur un axe qui réduit la distance de Manhattan.
+guards154:
+ btst #0,S+29
+ bne.s .end
+ lea mobs+2,a4
+ moveq #1,d6
+.loop:
+ move.w (a4),d0
+ beq.s .next
+ lea vision,a0
+ tst.b (a0,d0.w)
+ beq.s .next
+ bsr dist12
+ cmpi.w #1,d0
+ bls.s .next
+ move.w (a4),d3
+ move.w player,d0
+ and.w #$ffe0,d0
+ move.w d3,d1
+ and.w #$ffe0,d1
+ moveq #32,d2
+ cmp.w d1,d0
+ beq.s .across
+ bhi.s .north
+ neg.w d2
+.north:
+ jsr canwalk.l
+ beq.s .walk
+.across:
+ move.w player,d0
+ and.w #31,d0
+ move.w d3,d1
+ and.w #31,d1
+ moveq #1,d2
+ cmp.w d1,d0
+ beq.s .next
+ bhi.s .test
+ neg.w d2
+.test:
+ jsr canwalk.l
+ bne.s .next
+.walk:
+ move.w d2,(a4)
+.next:
+ addq.l #2,a4
+ dbra d6,.loop
+.end:
  rts

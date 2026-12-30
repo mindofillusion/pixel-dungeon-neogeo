@@ -81,7 +81,7 @@ def root84():
 def extras(level):
  if detours and level==1:
   initial=ram()
-  go(24,32);go(6);tap(64);tap(4);reel('aide',95)
+  go(24,32);go(6);tap(64);tap(4);tap(4);tap(4);reel('aide',95)
   title=''.join(chr(C.string_at(d.vram()+2*(0x72a7+32*x),1)[0]) for x in range(16)).strip()
   assert state()[58]==77 and title=='RAPPEL',(state()[58],title)
   tap(32);tap(32);tap(32)

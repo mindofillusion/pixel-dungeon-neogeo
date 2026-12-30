@@ -7,6 +7,10 @@ power8 equ $100442
 dispatch8:
  clr.w power8
  move.w S+118,d0
+ cmpi.w #50,d0
+ beq.w engrave140
+ cmpi.w #49,d0
+ beq.w equip130
  cmpi.w #46,d0
  bhs.w cast79
  cmpi.w #45,d0
@@ -190,46 +194,16 @@ shoot8:
  clr.w S+116
  move.w #1,action
  addq.w #1,S+28
- moveq #5,d0
  cmpi.w #3,job
- beq.s .bow
+ beq.s .free118
  addq.w #1,spent8
  cmpi.w #1,job
- bne.s .dart
- moveq #9,d0
+ bne.s .free118
  tst.w reload8
- bne.s .strike
+ bne.s .free118
  move.w #13,reload8
- bra.s .strike
-.dart:
- cmpi.w #2,job
- bne.s .strike
- moveq #7,d0
- bra.s .strike
-.bow:
- moveq #4,d0
- cmpi.w #1,d6
- bhi.s .bonus87
- moveq #2,d0
-.bonus87:
- add.w str16,d0
-.strike:
- cmpi.w #7,path22
- bne.s .power22
- addq.w #2,d0
-.power22:
- move.w d3,d1
- lsr.w #1,d1
- add.w #12,d1
- move.w flags,d2
- btst d1,d2
- beq.s .ordinary50
- addq.w #2,d0
-.ordinary50:
- cmpi.b #3,ring41
- blo.s .plain56
- addq.w #3,d0
-.plain56:
+.free118:
+ bsr damage118
  bsr magic35
  move.w d0,power8
  move.w #10,S+42
@@ -265,6 +239,54 @@ shoot8:
  moveq #115,d0
  bra.w failed8
 
+; d3 index en octets, d6 portée. Aucun coût, soin ou tirage.
+damage118:
+ moveq #5,d0
+ cmpi.w #3,job
+ beq.s .bow
+ cmpi.w #1,job
+ bne.s .dart
+ moveq #9,d0
+ bra.s .strike
+.dart:
+ cmpi.w #2,job
+ bne.s .strike
+ moveq #7,d0
+ bra.s .strike
+.bow:
+ moveq #4,d0
+ cmpi.w #1,d6
+ bhi.s .bonus87
+ moveq #2,d0
+.bonus87:
+ add.w str16,d0
+.strike:
+ cmpi.w #7,path22
+ bne.s .power22
+ addq.w #2,d0
+.power22:
+ move.w d3,d1
+ lsr.w #1,d1
+ add.w #12,d1
+ move.w flags,d2
+ btst d1,d2
+ beq.s .ordinary50
+ addq.w #2,d0
+.ordinary50:
+ cmpi.b #3,ring41
+ blo.s .plain56
+ addq.w #3,d0
+.plain56:
+ cmpi.b #3,craft35
+ bne.s .water
+ addq.w #2,d0
+.water:
+ bsr wet117
+ bne.s .end
+ addq.w #2,d0
+.end:
+ rts
+
 recharge8:
  tst.w reload8
  beq.s .end
@@ -279,6 +301,7 @@ recharge8:
 map8:
  bsr markers45
  bsr markers16
+ bsr target144
  cmpi.w #1,mode
  bne.s .end
  cmpi.w #11,S+116
@@ -313,7 +336,7 @@ overlay8:
  lea panel+160,a1
  bsr line7
  moveq #121,d0
- bra.s .bottom
+ bra.w .bottom
 .bag:
  move.w job,d0
  add.w #111,d0
@@ -328,7 +351,7 @@ overlay8:
 .choice:
  moveq #119,d0
  tst.w S+116
- beq.s .bottom
+ beq.w .bottom
  bsr valid8
  lea life,a0
  move.w (a0,d3.w),d0
@@ -339,10 +362,44 @@ overlay8:
  lea panel+216,a0
  move.w #$1030,d1
  bsr decimal
- moveq #120,d0
+ tst.w charm17
+ bne.s .blocked118
+ bsr damage118
+ tst.w boss5
+ beq.s .plain156
+ tst.w aim8
+ bne.s .plain156
+ bsr armor156
+.plain156:
+ move.w d0,d5
+ move.w #477,d0
+ bsr wet117
+ bne.s .show118
+ move.w #478,d0
+.show118:
+ lea panel+240,a1
+ bsr line7
+ lea panel+254,a0
+ move.w d5,d0
+ move.w #$2030,d1
+ bra.w decimal
+.blocked118:
+ move.w #495,d0
 .bottom:
  lea panel+240,a1
  bra.w line7
+.end:
+ rts
+
+ ; Même lecture de terrain à la prévisualisation et au tir.
+wet117:
+ cmpi.w #1,job
+ bne.s .end
+ lea mobs,a0
+ move.w aim8,d1
+ move.w (a0,d1.w),d1
+ lea terrain,a0
+ cmpi.b #9,(a0,d1.w)
 .end:
  rts
 

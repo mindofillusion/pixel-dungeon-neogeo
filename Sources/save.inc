@@ -154,6 +154,8 @@ manage:
  bhi.w invalid
  bsr validate11
  bne.w invalid
+ jsr validate130.l
+ bne.w invalid
  bsr validate82
  bne.w invalid
  cmpi.w #99,68(a0)
@@ -257,7 +259,7 @@ manage:
  cmpi.b #7,61(a0)
  blo.w invalid
 .no35:
- cmpi.b #5,169(a0)
+ cmpi.b #10,169(a0)
  bhi.w invalid
  cmpi.b #7,168(a0)
  bhi.w invalid

@@ -1,16 +1,18 @@
-# Pixel Dungeon sur Neo Geo · M93
+# Pixel Dungeon sur Neo Geo · M200
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
-**M93 est une version de développement jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
+**M200 est une version candidate pour la 1.0, jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
-**Pour commencer, télécharge [Pixel-Dungeon-M93.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Les archives « Source code » servent à la construction du jeu.
+**Pour commencer, télécharge [Pixel-Dungeon-M200.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Les archives « Source code » servent à la construction du jeu.
 
 ## Ce qui fonctionne et ce qui reste à tester
 
-- La campagne, la génération par graine, les équipements évolutifs, les quêtes, les techniques de classe et les reprises avec ou sans carte sont jouables.
-- Le cœur Geolith instrumenté sur SER5 a réussi les 107 scénarios de M93, dont 13 traversées complètes depuis le premier étage. Le frontal Windows, le confort sur manette physique et le fonctionnement sur Neo Geo réelle restent à vérifier.
-- Les combats, objets, quêtes et déplacements sont adaptés au stick et aux quatre boutons. Les règles diffèrent par endroits de la version Android. Ses sauvegardes sont incompatibles. Les bruitages sont inclus, la musique et les BIOS sont absents.
+- Les nouvelles parties proposent des couloirs coudés, des salles annexes et des réserves secrètes. Tu peux lancer une graine sur un piège révélé, y attirer un monstre ou le désarmer avec D.
+- Les deux premiers étages donnent accès à des armes et armures. Tu peux graver une arme avec une rune. En défi, l’Amulette réveille les ennemis survivants.
+- Au titre, maintiens **D seul** une demi-seconde pour passer en anglais ou revenir en français. Une pression courte change la difficulté.
+- Les essais automatisés utilisent le cœur Geolith instrumenté sur SER5. Le frontal Windows, le confort sur manette physique et le fonctionnement sur Neo Geo réelle restent à vérifier.
+- Les combats, objets, quêtes et déplacements sont adaptés au stick et aux quatre boutons. Les règles diffèrent par endroits de la version Android. Ses sauvegardes sont incompatibles. Les 29 bruitages sont inclus, la musique et les BIOS sont absents.
 
 ![Sélection du héros](Validation/aes-titre-0.png)
 
@@ -22,20 +24,21 @@
 
 | ROM | Usage |
 |---|---|
-| [Campagne](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93.neo) | Jeu libre sur AES ou MVS, depuis le premier étage. |
-| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93-Arcade.neo) | En MVS, insère un crédit puis presse Start ou A. En AES, le jeu reste libre. |
-| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93-Finale.neo) | Départ devant Yog au niveau 25, puis accès à l’Amulette et à la remontée. Aucune carte requise. |
+| [Campagne](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo) | Jeu libre sur AES ou MVS, depuis le premier étage. |
+| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200-Arcade.neo) | En MVS, insère un crédit puis presse Start ou A. En AES, le jeu reste libre. |
+| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200-Finale.neo) | Départ devant Yog au niveau 25, puis accès à l’Amulette et à la remontée. Aucune carte requise. |
 
-Les [empreintes SHA-256](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/SHA256SUMS.txt) permettent de vérifier les téléchargements.
+Les [empreintes SHA-256](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/SHA256SUMS.txt) permettent de vérifier les téléchargements.
 
 - [Commandes, progression et reprise](Jouer.md)
-- [Changements et limites du jalon M93](Rapport-M93.md)
+- [Changements et limites du jalon M200](Rapport-M200.md)
 - [Feuille de route](ROADMAP.md)
+- [Revue du portage et du compilateur IR68](Revue-IR68.md)
 - [Reconstruction et protocole de test](Reconstruction.md)
 
 ## Commandes essentielles
 
-Au titre, gauche et droite changent de héros, haut et bas changent la graine et **D** active ou désactive le défi. **A** commence une nouvelle partie. **B** charge la carte. En jeu libre, **C** reprend le point automatique en RAM.
+Au titre, gauche et droite changent de héros, haut et bas changent la graine. Pour saisir un nombre précis, appuie sur **D et haut ensemble**. Gauche et droite changent le pas, haut et bas modifient la valeur. A valide, B annule. Relâche, puis presse A pour commencer. B charge la carte. En jeu libre, C reprend le point automatique en RAM.
 
 | Dans le donjon | Action |
 |---|---|
@@ -46,7 +49,7 @@ Au titre, gauche et droite changent de héros, haut et bas changent la graine et
 | D | Fouiller et passer un tour. Avec l’Amulette, suivre le chemin de remontée. |
 | B puis A | Choisir une cible au stick, puis tirer avec A. |
 | B puis C | Manger avec A ou se reposer avec D. |
-| Maintenir B, relâcher, puis C | Ouvrir les 18 pages d’aide. Utiliser le stick pour les feuilleter. |
+| Maintenir B, relâcher, puis C | Ouvrir les 20 pages d’aide. Utiliser le stick pour les feuilleter. |
 
 ## Sauvegarde et reprise
 
@@ -57,11 +60,11 @@ Presse brièvement **B**, relâche, puis donne la direction indiquée et confirm
 | RAM de session | B ← A | B → A |
 | Carte mémoire | B ↑ A | B ↓ A |
 
-Une partie occupe **832 octets**, soit 13 blocs de carte. L’écriture sur carte actualise également le point manuel en RAM. Attends **CARTE VERIFIEE / RAM OK** avant de quitter. Si seule la RAM est confirmée, garde la session ouverte. Le point automatique de début d’étage et le point manuel disparaissent à la fermeture ou à la réinitialisation.
+Une partie occupe **832 octets**, soit 13 blocs de carte. Il faut 13 blocs libres pour écrire, même dispersés. L’écriture sur carte actualise également le point manuel en RAM. Attends **CARTE VERIFIEE / RAM OK** avant de quitter. Si seule la RAM est confirmée, garde la session ouverte. Le point automatique de début d’étage et le point manuel disparaissent à la fermeture ou à la réinitialisation.
 
-**Sur borne payante**, B puis D puis A termine le crédit et efface les points RAM. Après environ 90 secondes d’inactivité, la session est également effacée. À la mort, tu disposes d’environ dix secondes pour continuer avec un crédit et Start ou C. La reprise par C au titre est désactivée. Le chargement réussi d’une carte au titre coûte un crédit.
+**Sur borne payante**, B puis D puis A termine le crédit et efface les points RAM. Après environ 80 secondes d’inactivité, appuie sur Start pendant le décompte de dix secondes pour rester en jeu. À expiration, la borne efface la session. À la mort, tu disposes d’environ dix secondes pour continuer avec un crédit et Start ou C. La reprise par C au titre est désactivée. Le chargement réussi d’une carte au titre coûte un crédit.
 
-**Anciennes parties et cartes de test.** M93 lit les sauvegardes Neo Geo M5 à M93. Conserve une copie avant de réécrire une ancienne carte. Pour essayer les fichiers .mcr fournis, utilise un nom de ROM distinct et une copie de la carte. Voir les [instructions de reprise et les messages d’erreur](Jouer.md#sauvegarde-et-reprise).
+**Anciennes parties et cartes de test.** M200 conserve le format PD68 M5 et le tracé des anciennes parties. Les 34 cartes témoins couvrent quatre versions de plan. Conserve une copie avant de réécrire une ancienne carte. Pour essayer les fichiers .mcr fournis, utilise un nom de ROM distinct et une copie de la carte. Voir les [instructions de reprise et les messages d’erreur](Jouer.md#sauvegarde-et-reprise).
 
 ## Signaler un problème
 
@@ -69,7 +72,7 @@ Dans les [issues du projet](https://github.com/mindofillusion/pixel-dungeon-neog
 
 ## Validation
 
-Le cœur Geolith instrumenté sur SER5 a exécuté 107 scénarios distincts pour cette version. Le [bilan brut](Validation/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Les [empreintes des trois ROM](Validation/ROM-SHA256.txt) correspondent à celles du banc. Le confort sur manette physique et le matériel Neo Geo réel restent à vérifier.
+La [suite de tests](Sources/scenarios.txt) regroupe 281 scénarios. Le [bilan brut](Validation/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Consulte les [empreintes des trois ROM](Validation/ROM-SHA256.txt), le [rapport technique](Rapport-M200.md) et le [carnet de développement](Journal-M200.md).
 
 ## Explorer le dépôt
 

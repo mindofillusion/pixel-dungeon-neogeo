@@ -33,7 +33,7 @@ shoot51:
  move.w d3,d0
  bsr dist12
  cmpi.w #2,d0
- blo.w .cancel
+ blo.w flee120
  cmpi.w #5,d0
  bhi.w .cancel
  move.w aim51,d0
@@ -72,9 +72,41 @@ shoot51:
  clr.w aim51
  rts
 
+; M120. Un pas cardinal qui gagne une case puis un tour de récupération.
+; Une visée déjà engagée se perd au contact sans offrir un pas gratuit.
+flee120:
+ tst.w aim51
+ beq.s .try
+ clr.w aim51
+ rts
+.try:
+ lea steps120(pc),a3
+ moveq #3,d5
+.loop:
+ move.w (a4),d3
+ move.w (a3)+,d2
+ jsr canwalk.l
+ bne.s .next
+ move.w d2,d4
+ move.w d2,d0
+ bsr dist12
+ cmpi.w #2,d0
+ bne.s .next
+ move.w d4,(a4)
+ move.w #1,cool52
+ move.w #479,d0
+ bsr notice4
+ bsr snare113
+ bsr mob27
+ bra.w purge51
+.next:
+ dbra d5,.loop
+ rts
+steps120: dc.w 1,-1,32,-32
+
 overlay51:
  tst.w mode
- bne.s .end
+ bne.w .end
  tst.w aim51
  bne.s .warn
  tst.w cool52
@@ -90,13 +122,29 @@ overlay51:
  bhs.s .end
  tst.w failcard
  bne.s .end
- move.w #345,d0
  tst.w aim51
- bne.s .line
+ bne.s .estimate
  move.w #349,d0
-.line:
  lea panel+240,a1
  bra.w line7
+.estimate:
+ move.w #345,d0
+ lea panel+240,a1
+ bsr line7
+ moveq #0,d0
+ tst.w campaign+214
+ bne.s .print
+ moveq #5,d0
+ bsr protect15
+ moveq #0,d1
+ move.b guard82,d1
+ sub.w d1,d0
+ bpl.s .print
+ moveq #0,d0
+.print:
+ lea panel+268,a0
+ move.w #$3030,d1
+ jmp decimal.l
 .end:
  rts
 

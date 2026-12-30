@@ -50,7 +50,7 @@ def fight():
    tap(choices[target][0])
  assert not state()[32] and meta(180)==d0//5,state()
  snap('cle'+str(d0))
-def descend(skill=None):
+def descend(skill=None,gear=None):
  for level in range(state()[2],26):
   s=state();logwhere('DESCENTE')
   assert s[2]==level
@@ -85,6 +85,7 @@ def descend(skill=None):
      walk(state()[41]);tap(16);assert state()[18]&2
    if level in (1,3,4,7,12,17,21,24):snap('niveau'+str(level))
   walk(state()[23])
+  if gear:gear(level)
   if level%5==4:
    while state()[3]<29 and state()[6]:tap(64)
   if level in (5,10,15,20):

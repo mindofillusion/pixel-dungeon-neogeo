@@ -95,7 +95,10 @@ move79:
  bne.s .loop
  lea terrain,a0
  cmpi.b #1,(a0,d3.w)
+ beq.s .land112
+ cmpi.b #25,(a0,d3.w)
  bne.s .stop
+.land112:
  move.w d3,cursor79
  clr.w blocked79
  bra.w update
@@ -139,8 +142,28 @@ send79:
  move.w d0,seed80
  move.w #18,flight32
  clr.w S+116
+ move.w cursor79,d1
+ lea terrain,a0
  move.w #439,d0
+ cmpi.b #25,(a0,d1.w)
+ bne.s .end112
+ bsr clear112
+ move.w #465,d0
+.end112:
  bra.w spend21
+
+; d1 = piège exposé. Le premier piège suit l'entrée, le second reste en 494.
+clear112:
+ lea terrain,a0
+ move.b #1,(a0,d1.w)
+ jsr record4.l
+ cmpi.w #494,d1
+ bne.s .first
+ move.b #2,6(a0)
+ rts
+.first:
+ move.b #2,5(a0)
+ rts
 
 hint79:
  tst.w mode
@@ -157,6 +180,13 @@ hint79:
  beq.s .label
  move.w #438,d0
 .label:
+ move.w cursor79,d1
+ beq.s .show112
+ lea terrain,a0
+ cmpi.b #25,(a0,d1.w)
+ bne.s .show112
+ move.w #464,d0
+.show112:
  lea panel+160,a1
  bsr line7
  lea panel+240,a1

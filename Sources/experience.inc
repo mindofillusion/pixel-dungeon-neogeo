@@ -109,6 +109,10 @@ overlay11:
  tst.w boss5
  bne.s .end
  move.l #$204e2056,panel+142
+ tst.w english170
+ beq.s .level177
+ move.w #$204c,panel+142
+.level177:
  lea panel+148,a0
 .lv:
  move.w level11,d0

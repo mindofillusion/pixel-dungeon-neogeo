@@ -39,12 +39,19 @@ preflight6:
  bne.w .blank
  lea 384(a1),a2
  moveq #31,d1
+ moveq #0,d4
 .check:
  move.b (a2),d0
  cmp.b 128(a2),d0
  bne.w .bad
+ add.b d0,d4
  addq.l #2,a2
  dbra d1,.check
+ ; Vérifier également les deux sommes avant tout appel au BIOS.
+ cmp.b 26(a1),d4
+ bne.w .bad
+ cmp.b 28(a1),d4
+ bne.w .bad
  lea 128(a1),a3
  lea 384(a1),a2
  moveq #31,d1
@@ -74,6 +81,10 @@ preflight6:
  cmpi.b #$4f,4(a3)
  bne.s .next
  cmpi.w #13,d3
+ bne.s .bad
+ ; Les blocs 0 à 4 sont réservés. Le bit 0 marque la première
+ ; entrée PD68. Deux entrées identiques rendraient la reprise ambiguë.
+ bset #0,d5
  bne.s .bad
 .next:
  addq.l #8,a3
@@ -122,8 +133,27 @@ consistency6:
  bhi.w .unseen
  btst #7,4(a1)
  beq.w .bad
- cmpi.w #3,(a1)
+ ; M105. Le troisième coffre n'existe que sur un plan 9 avec passage.
+ cmpi.w #7,(a1)
  bhi.w .bad
+ btst #2,1(a1)
+ beq.s .ordinary105
+ cmpi.b #9,169(a0)
+ blo.w .bad
+ cmpi.w #21,d1
+ beq.w .bad
+ cmpi.w #26,d1
+ beq.w .bad
+ move.w d1,d4
+ and.l #65535,d4
+ divu.w #5,d4
+ swap d4
+ tst.w d4
+ beq.w .bad
+ move.w 2(a1),d4
+ and.w #$0fff,d4
+ beq.w .bad
+.ordinary105:
  ; Douze portes et bits 13/14 de sommeil, combinaison verifiee dans validate49.
  move.w 2(a1),d4
  and.w #$9000,d4

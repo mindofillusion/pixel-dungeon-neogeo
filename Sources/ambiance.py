@@ -5,8 +5,8 @@ monitor=True
 for seed in range(1,6):
  if seed>1:tap(1)
  tap(16);checkmap()
- assert state()[8]==seed and ram()[169]==5
- old=make(seed,1,1)[0]
+ assert state()[8]==seed and ram()[169]==10
+ old=make(seed,1,1,bends=True,shapes=True)[0]
  now=terrain()
  dif=[i for i in range(1024) if old[i]!=now[i]]
  style=(seed^1)&3

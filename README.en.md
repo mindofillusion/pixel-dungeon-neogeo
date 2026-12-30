@@ -1,18 +1,22 @@
-# Pixel Dungeon for Neo Geo · M93
+# Pixel Dungeon for Neo Geo · M200
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-**M93 is a playable development build.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
+**M200 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
-**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M93)
+**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)
 
-![The four heroes on the M93 title screen](Validation/aes-titre-0.png)
+![The four heroes on the M200 title screen](Validation/aes-guide-lang170-1.png)
 
 ## Development status
 
-The full campaign, seeded generation, class abilities, equipment upgrades, quests and saves with or without a card are playable. Combat, movement, items and quests have been adapted for a stick and four buttons. **The game interface is in French.** The [English guide](Playing.md) explains the French prompts. Android saves are incompatible. Sound effects are included. Music and BIOS files are omitted.
+**Hold D by itself for half a second on the title screen to switch to English.** Tap D to toggle hard mode. A second long press switches back to French. Your language choice lasts until you switch again or restart.
 
-The instrumented Geolith core on the SER5 passed **107 scenarios**, including 13 full runs from floor 1. The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [test results](Validation/README.md), [M93 report](Rapport-M93.md) and [roadmap](ROADMAP.md).
+New games use angled corridors, side chambers and hidden vaults. Throw a seed onto a revealed trap, lure a monster onto it or disarm it with D. The first two floors unlock weapons and armor. You can engrave a weapon with a rune. In hard mode, picking up the Amulet wakes surviving enemies.
+
+The stick and four buttons handle all game actions. The maps, enemy groups, equipment and quests have been adapted for Neo Geo. Android saves are incompatible. The game has 29 sound effects and no music. BIOS files are excluded.
+
+The [test suite](Sources/scenarios.txt) covers 281 scenarios on the instrumented Geolith core running on the SER5. The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
 
 ## Run the game in Geolith
 
@@ -22,15 +26,15 @@ The instrumented Geolith core on the SER5 passed **107 scenarios**, including 13
 
 | Build | Where you start |
 |---|---|
-| [Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93.neo) | Floor 1, free play on AES and MVS. |
-| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93-Arcade.neo) | MVS credit play. Insert a coin and press Start or A. AES stays in free play. |
-| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/Pixel-Dungeon-M93-Finale.neo) | Face Yog on floor 25, then pursue the Amulet and return home. No card required. |
+| [Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo) | Floor 1, free play on AES and MVS. |
+| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200-Arcade.neo) | MVS credit play. Insert a coin and press Start or A. AES stays in free play. |
+| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200-Finale.neo) | Face Yog on floor 25, then pursue the Amulet and return home. No card required. |
 
-Check downloads against [SHA256SUMS.txt](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M93/SHA256SUMS.txt).
+Check downloads against [SHA256SUMS.txt](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/SHA256SUMS.txt).
 
 ## Controls
 
-At the title, use left and right for the hero, up and down for the seed, and **D** for challenge mode. **A** starts a run, **B** loads the card and **C** restores the automatic checkpoint in free play.
+At the title, press left or right to choose a hero and up or down to adjust the seed. Press **D and Up together** to enter a specific seed. Left and right change the step, up and down adjust the value. Confirm with A or cancel with B. Release, then press A to start. B loads the card and C restores the automatic checkpoint in free play.
 
 | In the dungeon | Action |
 |---|---|
@@ -41,7 +45,7 @@ At the title, use left and right for the hero, up and down for the seed, and **D
 | D | Search and spend a turn. With the Amulet, follow the route back. |
 | B then A | Select a target with the stick and fire with A. |
 | B then C | Eat with A or rest with D. |
-| Hold B, release, then C | Browse the 18 help pages with the stick. |
+| Hold B, release, then C | Browse the 20 help pages with the stick. |
 
 ## Save and resume
 
@@ -52,16 +56,16 @@ Tap and release **B**, move the stick, then confirm with **A**. Cancel with **B*
 | Session RAM | B ← A | B → A |
 | Memory card | B ↑ A | B ↓ A |
 
-A run takes **832 bytes**. Writing to the card also updates the manual RAM slot. Wait for **CARTE VERIFIEE / RAM OK** before closing Geolith. If only RAM is confirmed, keep playing in the same session until you can save to a working card. Both RAM checkpoints disappear on reset or exit.
+A run takes **832 bytes**. Writing requires 13 free blocks, which can be scattered. Writing to the card also updates the manual RAM slot. Wait for **CARD VERIFIED / RAM OK** before closing Geolith. If only RAM is confirmed, keep playing in the same session until you can save to a working card. Both RAM checkpoints disappear on reset or exit.
 
-In **paid MVS play**, B, D, A ends the credit and clears RAM saves. About 90 seconds of inactivity also ends the session. After death, use a credit and Start or C within about ten seconds to continue. C at the title is disabled. A successful card load at the title costs a credit.
+In **paid MVS play**, B, D, A ends the credit and clears RAM saves. After about 80 seconds of inactivity, press Start during the ten-second countdown to keep playing. If time runs out the cabinet clears the session. After death, use a credit and Start or C within about ten seconds to continue. C at the title is disabled. A successful card load at the title costs a credit.
 
-M93 reads Neo Geo saves from M5 through M93. Back up your card before saving over an older run. Try the [sample cards](Cartes/README.md) with a separately named ROM copy. See [save instructions and error messages](Playing.md#saving-and-resuming).
+M200 keeps the PD68 M5 save format and the original layout of older runs. The 34 sample cards include four older layout versions. Back up your card before saving over an older run. Try the [sample cards](Cartes/README.md) with a separately named ROM copy. See [save instructions and error messages](Playing.md#saving-and-resuming).
 
 ## Feedback and source
 
 [Report an issue](https://github.com/mindofillusion/pixel-dungeon-neogeo/issues) with your ROM variant, emulator version or hardware, AES or MVS mode, card status, hero, seed, difficulty, floor and steps to reproduce. A screenshot helps. Please leave out BIOS files.
 
-[Sources](Sources/README.md) includes the game, converters, tests and original assets used in this adaptation. The IR68 kit is external. See [build and test instructions](Reconstruction.md) for the development environment.
+[Sources](Sources/README.md) includes the game, converters, tests and original assets used in this adaptation. The IR68 kit is external. See the [IR68 review and compiler tests](Revue-IR68.md). See [build and test instructions](Reconstruction.md) for the development environment.
 
 Original Pixel Dungeon © 2012–2015 Oleg Dolya (Watabou). [GNU GPL version 3 or later](LICENSE.txt).

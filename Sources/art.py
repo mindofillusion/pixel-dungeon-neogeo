@@ -105,6 +105,10 @@ for reg,(enemy,boss) in enumerate(zip([('skeleton',12,15),('bat',15,15),('monk',
   if n==19:tile.alpha_composite(part(items,87))
   under=Image.new('RGBA',(16,16),(15,14,18,255));under.alpha_composite(tile)
   sprite(under,144+reg*20+n)
+  if reg==3 and n==1:
+   _,stone161=convert(under,13)
+   assert not any(pal[103*32:104*32])
+   palette(103,[(min(255,r+44),min(255,g+19),b*4//5) for r,g,b in stone161])
 for j,f in enumerate(['mage','rogue','ranger']):
  for i in range(8):
   t=Image.new('RGBA',(16,16));t.paste(img(f).crop((i*12,15,i*12+12,30)),(2,1));sprite(t,224+j*8+i)
@@ -143,10 +147,9 @@ for job,who in enumerate(('warrior','mage','rogue','ranger')):
  # Les huitiemes poses de marche ne sont pas affichees par la boucle a sept phases.
  palette([23,231,239,247][job],cols)
  raw.extend(bytes(cols.index(c)+1 if p[3]>=85 else 0 for p,c in zip(pix,rgb.getdata())))
-# Flash rouge du héros.
-for i in range(8):
- t=Image.new('RGBA',(16,16));t.paste(hero.crop((i*12,15,i*12+12,30)),(2,1))
- _,cols=convert(t);palette(96+i,[(245,68+g//3,46+b//4) for r,g,b in cols])
+# Les palettes 96..101 sont produites avec les tenues. Le dégradé
+# commun suit la luminance croissante des index des trois autres classes.
+palette(102,[(min(255,83+18*i),12+12*i,15+8*i) for i in range(15)])
 # Quatre projectiles et un eclat terminal sur les palettes du FIX.
 assert len(raw)==160*256
 for glyph in [
@@ -266,7 +269,12 @@ for tid,pno,reg,who,w,h,rate,frames in cycles:
  struct.pack_into('>H',idle,tid*2,len(idle))
  idle.extend(bytes(base+frames[(tick*rate//60)%len(frames)] for tick in range(240)))
 assert len(idle)==3136
-Path('idle.bin').write_bytes(idle+sleep49)
+idle162=idle+sleep49+bytes((tick//10)%4 for tick in range(240))
+assert len(idle162)==3504
+for warm in (0,6,12,4,8,-2,-6,-2):
+ colors=[word((min(255,r+44+warm),min(255,g+19+warm//2),b*4//5)) for r,g,b in stone161]
+ idle162+=struct.pack('>16H',0,*colors,*([0]*(15-len(colors))))
+Path('idle.bin').write_bytes(idle162)
 # Huit phases de courant a partir des index deja quantifies.
 assert len(raw)<=232*256
 raw.extend(bytes(232*256-len(raw)))
@@ -360,88 +368,118 @@ def scene73(data,cols):
  else:
   i=len(pals);group=[];pals.append(group)
  group.extend(c for c in cols if c not in group)
- p=(list(range(104,144))+list(range(6,16))+list(range(24,32))+list(range(251,254)))[i]
+ p=(list(range(104,144))+list(range(6,16))+list(range(24,32))+[251])[i]
  mapping=[0]+[group.index(c)+1 for c in cols]
  palette(p,group)
  scene.extend(struct.pack('>HB',len(raw)//256,p));raw.extend(mapping[x] for x in data)
-for title,sub,lines,icon in [
- ("SAC DU HEROS","INVENTAIRE",["ARME EQUIPEE    /    EQUIPEE","POTION    +12 PV","A  VISER       B FIN  D MENU"],56),
- ("VOUS ETES MORT","FIN DE PARTIE",["LE DONJON VOUS A VAINCU","B  MENU"],71),
- ("A LA SURFACE","AMULETTE RETROUVEE",["26 ETAGES    /    5 GARDIENS","RETOUR AU GRAND JOUR"],87),
- ("PIXEL DUNGEON","NEO GEO    /    M93",["GAUCHE  /  DROITE    HEROS","HAUT  /  BAS    GRAINE","D    DEFI"],88)]:
- im=Image.new('RGBA',(336,208),'#0c1015');d=ImageDraw.Draw(im)
- for y in range(0,200,8):
-  for x in range(-8+(y%16),328,16):d.rectangle((x,y,x+14,y+6),fill='#171b22')
- for r,col in [(0,'#090a0d'),(2,'#765941'),(3,'#e1ac59'),(4,'#352b2a'),(7,'#191821')]:d.rectangle((32+r,15+r,287-r,176-r),fill=col)
- def txt(y,s,c,k=1):
-  x=160-(len(s)*6-1)*k//2
-  for j,ch in enumerate(s):
-   for v in range(7):
-    for u in range(1,6):
-     if font[32*ord(ch)+[16,24,0,8][u//2]+v]&(1<<(4*(u&1))):
-      a=x+(j*6+u-1)*k;b=y+v*k;d.rectangle((a,b,a+k-1,b+k-1),fill=c)
- txt(32,sub,'#85dac2');txt(48,title,'#ffd57c',2)
- im.alpha_composite(part(items,icon).resize((32,32),Image.Resampling.NEAREST),(144,73))
- for j,line in enumerate(lines):txt(116+j*16,line,'#fae9c2' if j==len(lines)-1 else '#baafac')
- if icon==88:
-  d.rectangle((100,70,200,112),fill='#111420')
-  for j,f in enumerate(('warrior','mage','rogue','ranger')):
-   im.alpha_composite(img(f).crop((0,0,12,15)).resize((24,30),Image.Resampling.NEAREST),(91+j*38,76))
- if icon==56:
-  d.rectangle((0,0,319,191),fill='#131720')
-  for l,r in [(8,151),(157,311)]:
-   d.rectangle((l,7,r,184),outline='#866745')
-   d.rectangle((l+2,9,r-2,182),outline='#3e3434')
-  def note(cx,y,s,col):
+def panels175(en):
+ global txt,note,im,d
+ start=len(scene)
+ for title,sub,lines,icon in [
+  ("SAC DU HEROS","INVENTAIRE",["ARME EQUIPEE    /    EQUIPEE","POTION    +12 PV","A  VISER       B FIN  D MENU"],56),
+  ("VOUS ETES MORT","FIN DE PARTIE",["LE DONJON VOUS A VAINCU","B  MENU"],71),
+  ("A LA SURFACE","AMULETTE RETROUVEE",["26 ETAGES    /    5 GARDIENS","RETOUR AU GRAND JOUR"],87),
+  ("PIXEL DUNGEON","NEO GEO    /    M200",["GAUCHE  /  DROITE    HEROS","HAUT  /  BAS    GRAINE","D    DEFI"],88)]:
+  if en and icon==71:title,sub,lines="YOU DIED","GAME OVER",["THE DUNGEON CLAIMED YOU","B  MENU"]
+  if en and icon==87:title,sub,lines="BACK ON THE SURFACE","AMULET RECOVERED",["26 FLOORS    /    5 GUARDIANS","BACK TO DAYLIGHT"]
+  im=Image.new('RGBA',(336,208),'#0c1015');d=ImageDraw.Draw(im)
+  for y in range(0,200,8):
+   for x in range(-8+(y%16),328,16):d.rectangle((x,y,x+14,y+6),fill='#171b22')
+  for r,col in [(0,'#090a0d'),(2,'#765941'),(3,'#e1ac59'),(4,'#352b2a'),(7,'#191821')]:d.rectangle((32+r,15+r,287-r,176-r),fill=col)
+  def txt(y,s,c,k=1):
+   x=160-(len(s)*6-1)*k//2
    for j,ch in enumerate(s):
     for v in range(7):
      for u in range(1,6):
       if font[32*ord(ch)+[16,24,0,8][u//2]+v]&(1<<(4*(u&1))):
-       d.point((cx-len(s)*3+j*6+u,y+v),fill=col)
-  note(80,16,"PLAN DU DONJON",'#ffcf76')
-  note(80,168,"VOUS",'#ff705e')
-  note(39,168,"HAUT",'#74dfb4')
-  note(121,168,"BAS",'#ffcf76')
-  note(234,16,"SAC DU HEROS",'#ffcf76')
-  d.line((168,28,299,28),fill='#554335')
-  d.line((168,138,299,138),fill='#554335')
-  bag73=im.copy()
-  note(234,154,"A  VISER",'#ffcf76');note(234,143,'C  PROVISIONS','#baa8a0');note(234,166,"B FIN  D MENU",'#baa8a0');note(234,175,'B LONG  RACCOURCIS','#78d8ba')
- for x in range(21):
-  for y in range(13):
-   data,cols=convert(im.crop((x*16,y*16,x*16+16,y*16+16)))
-   scene73(data,cols)
-# M91. Les variantes ne stockent que neuf colonnes de quatre tuiles.
-foot73=[
- ('SAUVEGARDE','A CONFIRMER','B RETOUR',''),
- ('VISEE','STICK CIBLE','A TIR   C VOIR','B RETOUR'),
- ('PROVISIONS','A MANGER  D REPOS','HAUT FIOLES','B RETOUR'),
- ('EXAMEN','STICK CIBLE','B RETOUR',''),
- ('AMELIORATION','A RENFORCER','D RUNES','B RETOUR'),
- ('FIOLES','A BOIRE   C ROSEE','D PLANTER','B RETOUR'),
- ('MAITRISE','STICK CHOISIR','A APPRENDRE','B RETOUR'),
- ('PLANTATION','A ICI    C LANCER','D ARRACHER','B RETOUR'),
- ('RUNES','STICK CHOISIR','A LIRE','B RETOUR'),
- ('RACCOURCIS','A OUVRIR','C AIDE   D JOURNAL','B RETOUR'),
- ('GUIDE','STICK PAGE','B OU C RETOUR',''),
- ('MISSIONS','STICK EQUIPEMENT','C EFFETS','B OU D RETOUR'),
- ('EQUIPEMENT','STICK MISSIONS','C EFFETS','B OU D RETOUR'),
- ('ARMURE ROYALE','STICK DIRECTION','A LANCER','B RETOUR'),
- ('ARMURE ROYALE','A LANCER','B RETOUR',''),
- ('MENU','A CONFIRMER','B RETOUR',''),
- ('SAC','A OU B RETOUR','C EXAMINER',''),('ROSEE','A TOUT BOIRE','B RETOUR',''),('EFFETS','TOURS RESTANTS','A CARNET','B OU C RETOUR'),('CARNET','EFFETS CONNUS','A PLANTES','B OU C RETOUR'),('PLANTES','GARDE SI IMMOBILE','B OU C RETOUR','')]
-assert len(scene)==4*273*3
-for lines in foot73:
- im=bag73.copy();d=ImageDraw.Draw(im)
- for k,line in enumerate(lines):
-  assert len(line)<=20
-  note(234,144+10*k,line,['#ffcf76','#fae9c2','#baa8a0','#78d8ba'][k])
- for x in range(10,19):
-  for y in range(8,12):
-   data,cols=convert(im.crop((x*16,y*16,x*16+16,y*16+16)))
-   scene73(data,cols)
+       a=x+(j*6+u-1)*k;b=y+v*k;d.rectangle((a,b,a+k-1,b+k-1),fill=c)
+  txt(32,sub,'#85dac2');txt(48,title,'#ffd57c',2)
+  im.alpha_composite(part(items,icon).resize((32,32),Image.Resampling.NEAREST),(144,73))
+  for j,line in enumerate(lines):txt(116+j*16,line,'#fae9c2' if j==len(lines)-1 else '#baafac')
+  if icon==88:
+   d.rectangle((100,70,200,112),fill='#111420')
+   for j,f in enumerate(('warrior','mage','rogue','ranger')):
+    im.alpha_composite(img(f).crop((0,0,12,15)).resize((24,30),Image.Resampling.NEAREST),(91+j*38,76))
+  if icon==56:
+   d.rectangle((0,0,319,191),fill='#131720')
+   for l,r in [(8,151),(157,311)]:
+    d.rectangle((l,7,r,184),outline='#866745')
+    d.rectangle((l+2,9,r-2,182),outline='#3e3434')
+   def note(cx,y,s,col):
+    for j,ch in enumerate(s):
+     for v in range(7):
+      for u in range(1,6):
+       if font[32*ord(ch)+[16,24,0,8][u//2]+v]&(1<<(4*(u&1))):
+        d.point((cx-len(s)*3+j*6+u,y+v),fill=col)
+   note(80,16,'DUNGEON MAP' if en else 'PLAN DU DONJON','#ffcf76')
+   note(80,168,'YOU' if en else 'VOUS','#ff705e')
+   note(39,168,'UP' if en else 'HAUT','#74dfb4')
+   note(121,168,'DOWN' if en else 'BAS','#ffcf76')
+   note(234,16,'INVENTORY' if en else 'SAC DU HEROS','#ffcf76')
+   d.line((168,28,299,28),fill='#554335')
+   d.line((168,138,299,138),fill='#554335')
+   bag73=im.copy()
+   note(234,154,'A  AIM' if en else 'A  VISER','#ffcf76');note(234,143,'C  SUPPLIES' if en else 'C  PROVISIONS','#baa8a0');note(234,166,'B BACK  D MENU' if en else 'B FIN  D MENU','#baa8a0');note(234,175,'HOLD B  SHORTCUTS' if en else 'B LONG  RACCOURCIS','#78d8ba')
+  for x in range(21):
+   for y in range(13):
+    data,cols=convert(im.crop((x*16,y*16,x*16+16,y*16+16)))
+    scene73(data,cols)
+ # M91. Les variantes ne stockent que neuf colonnes de quatre tuiles.
+ foot73=[
+  ('SAUVEGARDE','A CONFIRMER','B RETOUR',''),
+  ('VISEE','STICK CIBLE','A TIR   C VOIR','B RETOUR'),
+  ('PROVISIONS','A MANGER  D REPOS','HAUT FIOLES','B RETOUR'),
+  ('EXAMEN','STICK CIBLE','B RETOUR',''),
+  ('ARSENAL','STICK CHOISIR','A VALIDER','B RETOUR'),
+  ('FIOLES','A BOIRE   C ROSEE','D PLANTER','B RETOUR'),
+  ('MAITRISE','STICK CHOISIR','A APPRENDRE','B RETOUR'),
+  ('PLANTATION','A ICI    C LANCER','D ARRACHER','B RETOUR'),
+  ('RUNES','A VALIDER','C GRAVURE','B RETOUR'),
+  ('RACCOURCIS','A OUVRIR','C AIDE   D JOURNAL','B RETOUR'),
+  ('GUIDE','STICK PAGE','B OU C RETOUR',''),
+  ('MISSIONS','STICK EQUIPEMENT','C EFFETS','B OU D RETOUR'),
+  ('EQUIPEMENT','STICK MISSIONS','C EFFETS','B OU D RETOUR'),
+  ('ARMURE ROYALE','STICK DIRECTION','A LANCER','B RETOUR'),
+  ('ARMURE ROYALE','A LANCER','B RETOUR',''),
+  ('MENU','A CONFIRMER','B RETOUR',''),
+  ('SAC','A OU B RETOUR','C EXAMINER',''),('ROSEE','A TOUT BOIRE','B RETOUR',''),('EFFETS','TOURS RESTANTS','A CARNET','B OU C RETOUR'),('CARNET','EFFETS CONNUS','A PLANTES','B OU C RETOUR'),('PLANTES','GARDE SI IMMOBILE','B OU C RETOUR','')]
+ assert len(scene)==start+4*273*3
+ if en:
+  foot73=[line.split('|') for line in '''SAVE|A CONFIRM|B BACK|
+ AIM|STICK TARGET|A FIRE   C LOOK|B BACK
+ SUPPLIES|A EAT   D REST|UP FLASKS|B BACK
+ INSPECT|STICK TARGET|B BACK|
+ GEAR|STICK SELECT|A CONFIRM|B BACK
+ FLASKS|A DRINK  C DEW|D PLANT|B BACK
+ MASTERY|STICK SELECT|A LEARN|B BACK
+ PLANTING|A HERE   C THROW|D UPROOT|B BACK
+ RUNES|A CONFIRM|C ENGRAVE|B BACK
+ SHORTCUTS|A OPEN|C HELP  D JOURNAL|B BACK
+ GUIDE|STICK PAGE|B OR C BACK|
+ QUESTS|STICK GEAR|C EFFECTS|B OR D BACK
+ GEAR|STICK QUESTS|C EFFECTS|B OR D BACK
+ ROYAL ARMOR|STICK DIRECTION|A USE|B BACK
+ ROYAL ARMOR|A USE|B BACK|
+ MENU|A CONFIRM|B BACK|
+ BAG|A OR B BACK|C INSPECT|
+ DEW|A DRINK ALL|B BACK|
+ EFFECTS|TURNS LEFT|A NOTES|B OR C BACK
+ NOTES|KNOWN EFFECTS|A PLANTS|B OR C BACK
+ PLANTS|STAND STILL TO GUARD|B OR C BACK|'''.splitlines()]
+ assert len(foot73)==21
+ for lines in foot73:
+  im=bag73.copy();d=ImageDraw.Draw(im)
+  for k,line in enumerate(lines):
+   assert len(line)<=20
+   note(234,144+10*k,line,['#ffcf76','#fae9c2','#baa8a0','#78d8ba'][k])
+  for x in range(10,19):
+   for y in range(8,12):
+    data,cols=convert(im.crop((x*16,y*16,x*16+16,y*16+16)))
+    scene73(data,cols)
+panels175(False)
 # M91. Quatre vues du meme ecran, un transfert ordinaire a chaque changement.
-for selected in range(4):
+def title170(selected,en):
+ global im,d
  im=Image.new('RGBA',(336,208),'#0c1015');d=ImageDraw.Draw(im)
  for y in range(0,193,9):
   for x in range(-9+(y%18),320,18):
@@ -455,8 +493,8 @@ for selected in range(4):
  txt(20,'PIXEL DUNGEON','#6d3028',3)
  txt(17,'PIXEL DUNGEON','#ffd176',3)
  for a,b in [(32,106),(212,287)]:d.line((a,47,b,47),fill='#845338')
- txt(44,'NEO GEO  /  M93','#75deb4')
- for j,(f,title85) in enumerate(zip(('warrior','mage','rogue','ranger'),('GUERRIER','MAGE','VOLEUR','CHASSEUSE'))):
+ txt(44,'NEO GEO  /  M200','#75deb4')
+ for j,(f,title85) in enumerate(zip(('warrior','mage','rogue','ranger'),(('WARRIOR','MAGE','ROGUE','HUNTRESS') if en else ('GUERRIER','MAGE','VOLEUR','CHASSEUSE')))):
   cx=61+66*j
   active=j==selected
   for k,col in enumerate(('#ffcc6d','#885036','#2c2230') if active else ('#3a3845','#1e2130','#171c29')):
@@ -468,14 +506,15 @@ for selected in range(4):
   pose=img(f).crop((0,90,12,105)).resize((36,45),Image.Resampling.NEAREST)
   im.alpha_composite(pose,(cx-18,65))
   note(cx,118,title85,'#ffdb85' if active else '#b2adbc')
- txt(140,['CONTACT +1    REPAS +5 PV','BAGUETTE    REPAS +1 CHARGE','45 OR   FAIM LENTE   PLAN CONNU','BOOMERANG + FORCE   ROSEE +'][selected],'#84e7bf')
+ txt(140,(['MELEE +1    FOOD +5 HP','WAND    FOOD +1 CHARGE','45 GOLD   SLOW HUNGER   MAP KNOWN','BOOMERANG + STRENGTH   DEW +'] if en else ['CONTACT +1    REPAS +5 PV','BAGUETTE    REPAS +1 CHARGE','45 OR   FAIM LENTE   PLAN CONNU','BOOMERANG + FORCE   ROSEE +'])[selected],'#84e7bf')
  d.line((30,154,289,154),fill='#443745')
- txt(164,'GAUCHE DROITE   /   HEROS','#efe2cf')
- txt(175,'HAUT BAS   /   GRAINE       D   /   DEFI','#b4afc1')
+ txt(164,'LEFT RIGHT  HERO     HOLD D  FRANCAIS' if en else 'GAUCHE DROITE  HEROS   HOLD D  ENGLISH','#efe2cf')
+ txt(175,'UP DOWN SEED   D+UP EDIT   D HARD MODE' if en else 'HAUT BAS GRAINE   D+HAUT EDITER   D DEFI','#b4afc1')
  for x in range(21):
   for y in range(13):
    data,cols=convert(im.crop((x*16,y*16,x*16+16,y*16+16)))
    scene73(data,cols)
+for selected in range(4):title170(selected,False)
 # M91. Une palette par tenue, sept phases de marche et trois de contact.
 assert len(raw)==3231*256
 for job91,who91 in enumerate(('warrior','mage','rogue','ranger')):
@@ -490,6 +529,7 @@ for job91,who91 in enumerate(('warrior','mage','rogue','ranger')):
   base91.putdata([c[:3] if c[3]>=85 else (0,0,0) for c in pixels91])
   rgb91=base91.quantize(15,dither=Image.Dither.NONE).convert('RGB')
   colors91=sorted(set(rgb91.getdata()))
+  if job91:colors91.sort(key=lambda c:3*c[0]+6*c[1]+c[2])
   palette((16,224,232,240)[job91]+tier91,colors91)
   if not job91:palette(96+tier91,[(245,68+g//3,46+b//4) for r,g,b in colors91])
   data91=bytes(colors91.index(c)+1 if p[3]>=85 else 0 for p,c in zip(pixels91,rgb91.getdata()))
@@ -498,6 +538,104 @@ for job91,who91 in enumerate(('warrior','mage','rogue','ranger')):
    start91=(1,121,129,137)[job91]*256
    raw[start91:start91+7*256]=data91[:7*256]
 assert len(raw)==3431*256
+# M110. Gouffre, planches et cordages. Deux palettes selon la visibilité.
+colors110=[(9,8,18),(14,13,28),(20,21,39),(28,31,55),(45,33,38),(91,52,37),(142,76,45),(185,112,62),(234,167,84),(255,215,132),(113,131,153)]
+palette(252,colors110)
+palette(253,[(r*3//8,g*4//9,b*5//9) for r,g,b in colors110])
+pit110=bytearray(1+((x*13+y*11+x*y)%17<5) for y in range(16) for x in range(16))
+for x,y in ((1,6),(4,2),(4,3),(5,3),(12,11),(13,11),(9,14)):pit110[16*y+x]=3
+raw.extend(pit110)
+deck110=bytearray(pit110)
+for y in range(16):
+ for x in range(16):
+  if 1<=x<=14:
+   if x in (3,12):v=9 if y%3 else 7
+   elif y%4==3:v=4
+   elif y%4==0:v=9
+   elif x in (2,13) and y%4==1:v=11
+   else:v=6+((x*3+y*5+x*y)%7)%3
+   deck110[16*y+x]=v
+raw.extend(deck110)
+raw.extend(bytes(deck110[16*x+y] for y in range(16) for x in range(16)))
+# M152. Rat fétide, quatre poses de gaz à partir du rat fourni.
+assert len(raw)==3434*256 and not any(pal[251*32:252*32])
+strip152=Image.new('RGB',(16,64))
+for f in range(4):
+ tile=part(tiles,1)
+ i=1 if f==3 else 0
+ tile.alpha_composite(img('rat').crop((16*i,0,16*i+16,15)),(0,1))
+ d=ImageDraw.Draw(tile)
+ for x,y in ((2,9),(7,5),(12,7)):
+  y=(y-f*2)%10
+  x+=(f+y)%2
+  d.ellipse((x-1,y,x+1,y+2),fill='#54a540',outline='#304b25')
+  d.point((x,y),fill='#ceff68')
+ strip152.paste(tile,(0,f*16))
+gas152=strip152.quantize(15,dither=Image.Dither.NONE).convert('RGB')
+cols152=sorted(set(gas152.getdata()))
+palette(251,cols152)
+raw.extend(bytes(cols152.index(c)+1 for c in gas152.getdata()))
+assert len(raw)==3438*256
+for hand163,name163 in enumerate(('rotting_fist','burning_fist')):
+ stack=Image.new('RGB',(16,32))
+ atlas=img(name163)
+ for i in range(2):
+  t=part(img('tiles4'),1)
+  t.alpha_composite(atlas.crop((24*i,0,24*i+24,17)).resize((16,16),Image.Resampling.NEAREST))
+  stack.paste(t,(0,16*i))
+ two=stack.quantize(15,dither=Image.Dither.NONE).convert('RGB')
+ cols=sorted(set(two.getdata()))
+ pixels=bytes(cols.index(c)+1 for c in two.getdata())
+ assert pixels[:256]!=pixels[256:]
+ palette(211+hand163,cols)
+ raw[(108+hand163)*256:(109+hand163)*256]=pixels[:256]
+ raw.extend(pixels)
+# M164. Neuf directions indexées par arme, centre réservé.
+assert len(raw)==3442*256
+for job164 in range(4):
+ for vy in (-1,0,1):
+  for vx in (-1,0,1):
+   t=Image.new('L',(16,16));draw=ImageDraw.Draw(t)
+   def pt(u,v=0):return (8+u*vx-v*vy,8+u*vy+v*vx)
+   if job164==1:
+    phase=3*(vy+1)+vx+1
+    orbit=[(5,0),(4,4),(0,5),(-4,4),(-5,0),(-4,-4),(0,-5),(4,-4)]
+    if phase==8:
+     for x,y in orbit:draw.line((8+x//2,8+y//2,8+x,8+y),fill=5)
+     draw.ellipse((6,6,10,10),fill=6)
+    else:
+     for j in (0,4):
+      x,y=orbit[(j+phase)%8]
+      draw.ellipse((7+x,7+y,9+x,9+y),fill=5)
+      draw.point((8+x,8+y),fill=6)
+      x,y=orbit[(j+phase-1)%8]
+      draw.point((8+x,8+y),fill=1)
+     r=2+(phase%3==1)
+     draw.ellipse((8-r,8-r,8+r,8+r),fill=1,outline=2)
+     draw.point((8,8),fill=6)
+   elif job164==3:
+    i=3*(vy+1)+vx+1
+    x,y=[(4,0),(3,3),(0,4),(-3,3),(-4,0),(-3,-3),(0,-4),(3,-3),(4,0)][i]
+    ends=[(8-x-y,8-y+x),(8+x,8+y),(8-x+y,8-y-x)]
+    draw.line(ends,fill=2,width=4)
+    draw.line(ends,fill=5,width=2)
+    draw.line(ends,fill=1)
+    draw.rectangle((7+x,7+y,9+x,9+y),fill=6)
+   elif job164==2:
+    draw.polygon([pt(6),pt(0,-2),pt(-2),pt(0,2)],fill=1)
+    draw.line([pt(-5),pt(-2)],fill=3,width=2)
+    draw.line([pt(-2,-2),pt(-2,2)],fill=2)
+   else:
+    end=4
+    draw.line([pt(-end),pt(end)],fill=1)
+    draw.line([pt(end-2,-2),pt(end),pt(end-2,2)],fill=1)
+    draw.line([pt(-end,-1),pt(2-end),pt(-end,1)],fill=3)
+   raw.extend(t.tobytes())
+struct.pack_into('>HH',pal,4*32+10,word((202,114,52)),word((255,211,91)))
+struct.pack_into('>HH',pal,3*32+10,word((255,176,57)),word((255,249,199)))
+for selected in range(4):title170(selected,True)
+panels175(True)
+assert len(pals)<=58
 Path('scene.raw').write_bytes(scene);Path('c.raw').write_bytes(raw)
 Path('pal.bin').write_bytes(pal)
 # Suite de rayons dirigés vers le bord d'un carré de rayon 7. Tout
@@ -524,6 +662,12 @@ for line,col in [('ARME +0 ARMURE+0',2),('PARCHEMINS    00',0),('REPAS 00 FAIM 0
  bag.extend(ord(c)+col*4096 for c in line)
 for i,pno in enumerate([0,3,2,5]):bag[56+i*2]=48+4096*pno
 Path("sac.bin").write_bytes(words(bag))
+english175=['WEAP +0 ARMOR +0','SCROLLS       00','MEALS 00 HNGR 00','FLASKS  0 0 0 0 ','SIGHT  00 GAS 00','DEW   00  STR+00','SUN 0 FIR 0 RT 0','DISARMED TURNS 0','CHARMED  TURNS 0']
+assert all(len(s)==16 for s in english175)
+text175=[(v&0xf000)+ord(c) for v,c in zip(bag,''.join(english175))]
+text175.extend(0x3000+ord(c) for c in 'POISON 0  FIRE 0')
+text175.extend(0x2000+ord(c) for c in 'KNIFE'+'MACE '+'HIDE  '+'PLATE ')
+Path('bagen.bin').write_bytes(words(text175))
 def label(s,p=1):
  assert len(s)<=40
  return [ord(c)+4096*p for c in s.center(40)]
@@ -563,7 +707,7 @@ msg += [
  ('BOSS VAINCU   /   CLE ET SOINS',0),
  ('L ANKH VOUS RESSUSCITE   /   20 PV',2),
  ('PIEGE DECLENCHE   /   -4 PV',3),
- ('PIEGE REPERE   /   A POUR DESARMER',0),
+ ('PIEGE REPERE   /   D POUR DESARMER',0),
  ('PIEGE DESARME',2),('LA FAIM VOUS AFFAIBLIT',3),
  ('COFFRE   /   ANKH ET PROVISIONS',0),
  ('COFFRE   /   EPEE RENFORCEE',0),
@@ -615,7 +759,7 @@ msg.extend([
  ('RETOUR AU MENU   /   FIN DU CREDIT',3),
  ('DEMO    /    26 ETAGES    5 GARDIENS',2),
  ('START OU C   REPRENDRE',2),
- ('FIN DE CREDIT IMMINENTE   /   BOUGEZ',3),
+ ('START POUR RESTER   FIN DANS      S',3),
  ('A  JOUER    B  CARTE    C  REPRISE',1)])
 msg.append(('BORNE    /    CREDITS    ',1))
 msg.extend([('   IR68    /    NORMAL   GRAINE         ',1),('   IR68    /    DEFI     GRAINE         ',3)])
@@ -650,9 +794,9 @@ import itertools
 Path("flasks.bin").write_bytes(b"".join(bytes(t) for t in itertools.permutations(range(4))))
 for title,palno in [('OR',0),('RUBIS',3),('JADE',2),('AZUR',5)]:
  msg.append(('    FIOLE '+title.ljust(10)+' STOCK --           ',palno))
-msg.extend([('GUERISON   /   VIE MAXIMALE',2),('FORCE   /   +1 AU CONTACT',0),('VISION   /   20 TOURS SUR LE PLAN',1),('PURETE   /   5 TOURS SANS GAZ',2),('AUCUNE FIOLE DE CETTE COULEUR',3),('GUERISON   /   VIE RESTAUREE',2),('FORCE   /   +1 AU CONTACT',0),('VISION   /   ENNEMIS SUR LE PLAN',2),('PURETE   /   PROTEGE DU GAZ',2),('EFFET INCONNU   /   BOIRE POUR SAVOIR',4),('A BOIRE   C ROSEE   D PLANTER   B RETOUR',1),(' RATIONS --  VUE   -- GAZ  -- FORCE -- ',1)])
+msg.extend([('GUERISON   /   VIE MAXIMALE',2),('FORCE   /   +1 AU CONTACT',0),('VISION   /   20 TOURS SUR LE PLAN',1),('PURETE   DISSIPE LE GAZ  5 TOURS',2),('AUCUNE FIOLE DE CETTE COULEUR',3),('GUERISON   /   VIE RESTAUREE',2),('FORCE   /   +1 AU CONTACT',0),('VISION   /   ENNEMIS SUR LE PLAN',2),('PURETE   /   PROTEGE DU GAZ',2),('EFFET INCONNU   /   BOIRE POUR SAVOIR',4),('A BOIRE   C ROSEE   D PLANTER   B RETOUR',1),(' RATIONS --  VUE   -- GAZ  -- FORCE -- ',1)])
 assert len(msg)==188
-msg.extend([('CRABE   /   DOUBLE PAS',3),('SQUELETTE   /   ECLATS   -2 PV',3),('CHAUVE SOURIS   /   VOL DE VIE',3),('MOINE   /   DESARME DEUX TOURS',3),('SUCCUBE   /   CHARME DEUX TOURS',3),('CHARME   /   ATTAQUE PERDUE',1)])
+msg.extend([('CRABE   /   DOUBLE PAS',3),('SQUELETTE   /   ECLATS   -2 PV',3),('CHAUVE SOURIS   DIAGONALE ET VOL DE VIE',3),('MOINE   /   DESARME DEUX TOURS',3),('SUCCUBE   /   CHARME DEUX TOURS',3),('CHARME   /   ATTAQUE PERDUE',1)])
 assert len(msg)==194
 msg.extend([('FOUDRE   /   D POUR DESARMER',0),('POISON   /   D POUR DESARMER',0),('FEU   /   D POUR DESARMER',0),('FOUDRE   /   -4 PV',3),('POISON   /   -1 PV DURANT 4 TOURS',3),('EN FEU   /   CHERCHEZ DE L EAU',3),('FEU ETEINT',2)])
 Path("pieges.bin").write_bytes(words([ord(c)+0x3000 for c in 'POISON 0   FEU 0']))
@@ -677,26 +821,26 @@ msg.extend([('HERBE   /   GRAINE DE SOLEIL',2),('HERBE   /   GRAINE DE FEU',0),(
 assert len(msg)==238
 msg.extend([('     GRAINE DE SOLEIL   STOCK --        ',2),('     GRAINE DE FEU      STOCK --        ',0),('PLANTER ICI   /   REPASSER POUR ACTIVER',1),('PLANTE ACTIVE   /   D POUR ARRACHER',3),('PLUS DE GRAINES DE CE TYPE',3),('CHERCHEZ DU SOL NU HORS ARENE',3),('UNE PLANTE EXISTE DEJA',3),('PLANTE EN TERRE   /   ECARTEZ VOUS',2),('PLANTE ARRACHEE',1),('SOLEIL   /   RESTEZ SUR PLACE',2),('FLEUR DE FEU   /   VOUS BRULEZ',3),('UN MONSTRE A PIETINE VOTRE PLANTE',3),('FLEUR DE FEU   /   ENNEMI BRULE',0),('A ICI  C LANCER  D ARRACHER  B RETOUR',1)])
 assert len(msg)==252
-msg.extend([('CHAUDRON   /   A PREPARER UNE FIOLE',0),('    SOLEIL X3   /    STOCK    --        ',2),('    FEU    X3   /    STOCK    --        ',0),('STICK CHOISIR  A BRASSER  B RETOUR',1),('CHAUDRON EPUISE',4),('IL FAUT TROIS GRAINES IDENTIQUES',3)])
+msg.extend([('CHAUDRON   /   A PREPARER UNE FIOLE',0),('SOLEIL X3   GUERISON    STOCK --        ',2),('FEU    X3   PURETE      STOCK --        ',0),('STICK CHOISIR  A BRASSER  B RETOUR',1),('CHAUDRON EPUISE',4),('IL FAUT TROIS GRAINES IDENTIQUES',3)])
 for c in ['OR','RUBIS','JADE','AZUR']:msg.append(('ALCHIMIE   /   FIOLE '+c+' +1',2))
 assert len(msg)==262
-msg.extend([('     RUNE KA          STOCK   --        ',0),('     RUNE YR          STOCK   --        ',5),('EFFET INCONNU   /   LIRE POUR SAVOIR',4),('TELEPORTATION   /   SALLE LIBRE',2),('CARTOGRAPHIE   /   PLAN DE L ETAGE',2),('STICK CHOISIR   A LIRE   B RETOUR',1),('PLUS DE PARCHEMIN DE CETTE RUNE',3),('ETAGE REVELE   /   B POUR VOIR LE PLAN',2),('TELEPORTATION',2),('TELEPORTATION IMPOSSIBLE ICI',3)])
+msg.extend([('     RUNE KA          STOCK   --        ',0),('     RUNE YR          STOCK   --        ',5),('EFFET INCONNU   /   LIRE POUR SAVOIR',4),('TELEPORTATION   /   SALLE LIBRE',2),('CARTOGRAPHIE   PLAN PIEGES ET SECRETS',2),('STICK   A LIRE   C GRAVER   B RETOUR',1),('PLUS DE PARCHEMIN DE CETTE RUNE',3),('PLAN ET SECRETS REVELES  B POUR VOIR',2),('TELEPORTATION',2),('TELEPORTATION IMPOSSIBLE ICI',3)])
 assert len(msg)==272
 for i,title in enumerate(['FIOLES','RUNES','PLANTATION','AMELIORATION','TOME DE MAITRISE','VISEE','LANCER LE REPOS','PROVISIONS']):
  msg.append(('RACCOURCI '+str(i+1)+'/8   '+title,2))
 msg.append(('A OUVRIR  C AIDE  D JOURNAL  B FIN',1))
 assert len(msg)==281
-for desc in ['RAT   MORSURE','GNOLL   CORPS A CORPS','CRABE   DOUBLE PAS','SQUELETTE   EXPLOSE A SA MORT','CHAUVE SOURIS   VOLE DES PV','MOINE   DESARMEMENT','SUCCUBE   CHARME','MIMIQUE   COFFRE VIVANT','GOO   SE SOIGNE DANS L EAU','TENGU   TIR ET TELEPORTATION','DM 300   GAZ ET CHARGE','ROI NAIN   APPEL DE GARDES','YOG   PROTEGE PAR SES POINGS','GARDE   FRAPPE AU CONTACT','POING PUTREFIE   ACIDE','POING DE FEU   TIR A DISTANCE']:
+for desc in ['RAT   MORSURE','GNOLL   CONTOURNE LES MURS','CRABE   DOUBLE PAS','SQUELETTE   EXPLOSE A SA MORT','CHAUVE SOURIS   VOL DE VIE','MOINE   DESARMEMENT','SUCCUBE   CHARME','MIMIQUE   COFFRE VIVANT','GOO   SE SOIGNE DANS L EAU','TENGU   TIR ET TELEPORTATION','DM 300   GAZ ET CHARGE','ROI NAIN   APPEL DE GARDES','YOG   PROTEGE PAR SES POINGS','GARDE   UN PAS SUR DEUX','POING PUTREFIE   ACIDE','POING DE FEU   TIR A DISTANCE']:
  msg.append((' '+desc.ljust(31)+'PV ---  ',2))
 msg.append(('X CIBLE   STICK CHANGER   B RETOUR',1))
 assert len(msg)==298
 msg.extend([('FABRICANT DE BAGUETTES   A PARLER',0),('POUSSIERE AU SUD DU CENTRE',1),('GRAINE DE BAIE AU SUD DU CENTRE',1),('OBJET DU FABRICANT   A RAMASSER',0),('OBJET TROUVE   RETOUR AU FABRICANT',2),('BAGUETTE DE FEU   +2 DEGATS AU TIR',0),('REPOUSSE   +2 PV A CHAQUE TIR',2),('STICK CHOISIR   A PRENDRE   B RETOUR',1),('FEU   TIRS RENFORCES',0),('REPOUSSE   LES TIRS SOIGNENT',2)])
 assert len(msg)==308
 pages38=[
- ('FIOLES','4 COULEURS','EFFET INCONNU','AVANT DE BOIRE','STICK CHOISIR','A BOIRE  C ROSEE','B ANNULER'),
- ('RUNES','KA OU YR','EFFET REVELE','A LA LECTURE','STICK CHOISIR','A LIRE','B ANNULER'),
+ ('FIOLES','4 COULEURS','IDENTIFIER PAR','BOISSON OU CUVE','STICK CHOISIR','A BOIRE  C ROSEE','B ANNULER'),
+ ('RUNES','KA OU YR','A LIRE','C GRAVER','ARME EN MAIN','DEFINITIF','B RETOUR'),
  ('PLANTATION','A SUR SOL NU','C LANCER','STICK 1 A 3 PAS','A CONFIRMER','D ARRACHER','B ANNULER'),
- ('AMELIORATION','PARCHEMIN','NECESSAIRE','ARME OU ARMURE','STICK CHOISIR','A RENFORCER','B ANNULER'),
+ ('AMELIORATION','B C PUIS COTES','A RENFORCER','AVEC PARCHEMIN','C EQUIPEMENT','D RUNES','B RETOUR'),
  ('MAITRISE','BATTEZ TENGU','POUR LE TOME','CHOIX DEFINITIF','STICK CHOISIR','A APPRENDRE','B ANNULER'),
  ('VISEE','X SUR LE PLAN','STICK CHOISIR','A TIRER','C EXAMINER','SANS TIRER','B ANNULER'),
  ('REPOS','10 TOURS PAR PV','SURVEILLEZ','VOTRE FAIM','RISQUE DE COUP','STICK OU TOUCHE','POUR ARRETER'),
@@ -706,7 +850,7 @@ pages38=[
 guide38=[]
 for n,page in enumerate(pages38,1):
  assert len(page)==7 and all(len(line)<=16 for line in page),page
- msg.append(('GUIDE   '+str(n)+'/18   '+page[0],2))
+ msg.append(('GUIDE   '+str(n)+'/20   '+page[0],2))
  for k,line in enumerate(page):
   guide38.extend(ord(c)+4096*(0 if not k else 2 if k>=4 else 1) for c in line.center(16))
 msg.append(('STICK PAGE   B OU C RACCOURCIS',1))
@@ -719,7 +863,10 @@ more65=[
  ('TECHNIQUES','STICK PUIS A','BOND OU FUMEE','A POUR FRAPPER','FEU OU LAMES','SUR LES MONSTRES','HORS GARDIENS'),
  ('EFFETS','B LONG PUIS D','C DUREES','A CARNET','PUIS A PLANTES','B RETOUR','SANS PERDRE TOUR'),
  ('RAPPEL','B LONG ET HAUT','DERNIERE FIOLE','OU RUNE UTILISEE','A CONFIRMER','B RETOUR','ROSEE INCLUSE')]
-for page in more65:
+extra197=[
+ ('EQUIPEMENT','B C GAUCHE C','C CHANGE DE TYPE','STICK CHOISIR','A EQUIPER','COUT UN TOUR','B ANNULER'),
+ ('PIEGES','D FOUILLER','X SUR LE PLAN','D DESARMER','MARCHE ARRETEE','RELACHER AVANT','DE TRAVERSER')]
+for page in more65+extra197:
  assert len(page)==7 and all(len(line)<=16 for line in page)
  for k,line in enumerate(page):
   guide38.extend(ord(c)+4096*(0 if not k else 2 if k>=4 else 1) for c in line.center(16))
@@ -736,7 +883,7 @@ assert len(msg)==343
 msg.append(('Z ENDORMI   SURPRISE +2   B RETOUR',1))
 assert len(msg)==344
 msg.append((' '+'SCORPION   TIR DE 2 A 5 CASES'.ljust(31)+'PV ---  ',2))
-msg.extend([('SCORPION EN JOUE   CHANGEZ DE CASE',3),('DARD DU SCORPION',3),('DARD ESQUIVE',2)])
+msg.extend([('EN JOUE  DARD 00 PV   CHANGEZ DE CASE   ',3),('DARD DU SCORPION',3),('DARD ESQUIVE',2)])
 assert len(msg)==348
 msg.extend([('TIR INTERROMPU   SCORPION DESARME',2),('SCORPION   RECHARGE',0)])
 assert len(msg)==350
@@ -775,6 +922,8 @@ for family in ('KA','YR'):
   book58.append((family.ljust(7)+label76,2 if i else 4))
 assert len(book58)==88
 book58.extend([('HERBIER',0),('SOL 0 FEU 0 RA 0',1),('AUCUNE PLANTE',4),('SOLEIL EN TERRE',2),('FEU EN TERRE',3),('RACINE EN TERRE',0),('ETAGE       00  ',1),('GARDE       00  ',2),('SOIN TOURS  00  ',2),('B RETOUR',1),('ETAGE       --  ',4)])
+assert len(book58)==99
+book58.append(('02 RAT FETIDE',3))
 assert all(len(line)<=16 for line,col in book58)
 Path('journal.bin').write_bytes(words([ord(c)+col*4096 for line,col in book58 for c in line.center(16)]))
 assert len(msg)==372
@@ -784,7 +933,7 @@ msg.extend([('BIBLIOTHEQUE   A CHOISIR',0),('UN SEUL LIVRE   RUNE KA',0),('UN SE
 assert len(msg)==381
 msg.extend([('TORCHE   A ALLUMER POUR 60 TOURS',0),('TORCHE ALLUMEE   60 TOURS',0),('LA TORCHE S ETEINT',3)])
 assert len(msg)==384
-for j,page in enumerate(more65[:4],11):msg.append(('GUIDE   '+str(j)+'/18   '+page[0],2))
+for j,page in enumerate(more65[:4],11):msg.append(('GUIDE   '+str(j)+'/20   '+page[0],2))
 assert len(msg)==388
 msg.extend([('ARMURE DE CLASSE   GARDE ACTIVE',2),('B RETOUR A L EQUIPEMENT',1)])
 assert len(msg)==390
@@ -796,7 +945,7 @@ msg.extend([('FUMEE   CHOISIS UNE DIRECTION',2),('FUMEE HAUT   A SAUTER   B RETO
 assert len(msg)==411
 msg.extend([('A LAMES SPECTRALES   B RETOUR',2),('ARME DE MELEE   COUT UN TIERS DES PV',0),('VOLEE DE LAMES SPECTRALES',2)])
 assert len(msg)==414
-for j,page in enumerate(more65[4:6],15):msg.append(('GUIDE   '+str(j)+'/18   '+page[0],2))
+for j,page in enumerate(more65[4:6],15):msg.append(('GUIDE   '+str(j)+'/20   '+page[0],2))
 assert len(msg)==416
 msg.extend([('     ROSEE  00 / 10     SOIN  00 PV'.ljust(40),2),('A TOUT BOIRE    B RETOUR',1),('PLUS DE SECOURS SI TU BOIS   A OU B',3),('LA FIOLE DE ROSEE EST VIDE',4),('VIE DEJA AU MAXIMUM',4),('ROSEE   LA FIOLE EST VIDE',2)])
 import math
@@ -809,7 +958,7 @@ assert len(msg)==426
 for item77 in ['FIOLE OR','FIOLE RUBIS','FIOLE JADE','FIOLE AZUR','RUNE KA','RUNE YR','ROSEE']:
  msg.append(('HAUT  '+item77+'   A OUVRIR   B RETOUR',1))
 assert len(msg)==433
-for j,page in enumerate(more65[6:],17):msg.append(('GUIDE   '+str(j)+'/18   '+page[0],2))
+for j,page in enumerate(more65[6:],17):msg.append(('GUIDE   '+str(j)+'/20   '+page[0],2))
 assert len(msg)==435
 msg.extend([('SOLEIL   STICK POUR VISER',2),('FEU   STICK POUR VISER',3),('A LANCER   B RETOUR   PORTEE 3',1),('OBSTACLE OU SOL IMPROPRE',3),('GRAINE LANCEE',2)])
 assert len(msg)==440
@@ -826,7 +975,148 @@ assert len(msg)==454
 for mode93 in ('NORMAL','DEFI'):
  for relic93 in ('NON','OUI'):
   msg.append((('   GARDIENS 0/5   AMULETTE '+relic93+'   '+mode93).ljust(40),2))
+assert len(msg)==458
+for direction107 in ('DROITE','GAUCHE','BAS','HAUT'):
+ msg.append(('PASSAGE SECRET   /   COFFRE '+direction107,2))
+assert len(msg)==462
+msg.append(('COFFRE   +4 OR   +1 RATION',0))
+assert len(msg)==463
+msg.append(('PASSERELLE   /   RESTEZ SUR LES PLANCHES',1))
+assert len(msg)==464
+msg.extend([('A  DESARMER ET PLANTER   B  ANNULER',2),('PIEGE DESARME   /   GRAINE PLANTEE',2)])
+assert len(msg)==466
+msg.extend([('DECHARGE   /   ENNEMI -4 PV',2),('VENIN   /   ENNEMI -3 PV',2),('FLAMMES   /   ENNEMI -5 PV',2),('PIEGE   /   ENNEMI VAINCU',2)])
+assert len(msg)==470
+for trap114 in ('FOUDRE','VENIN','FEU'):
+ msg.append((trap114+'   D DESARMER OU ATTIRER ENNEMI',3))
+assert len(msg)==473
+msg.extend([('EAU PROCHE   /   D POUR SE RINCER',2),('RINCE   /   FEU ET ACIDE ETEINTS',2)])
+assert len(msg)==475
+msg.append(('GOO DANS L EAU   /   +1 PV PAR TOUR',3))
+assert len(msg)==476
+msg.append(('EAU +2   STICK  A TIR  C VOIR  B FIN',2))
+assert len(msg)==477
+msg.extend([('DEGATS 00   STICK  A TIR  C VOIR  B FIN'.ljust(40),0),('DEGATS 00  EAU +2  A TIR  C VOIR  B FIN'.ljust(40),0)])
+assert len(msg)==479
+msg.append(('SCORPION RECULE   UN TOUR DE REPIT'.ljust(40),2))
+assert len(msg)==480
+msg.extend([('EN JOUE  BOUGEZ OU TIREZ     B RETOUR',3),
+ ('RECHARGE  UN TOUR LIBRE      B RETOUR',2),
+ ('PEUT RECULER AU CONTACT      B RETOUR',1),
+ ('ECLATS A VOTRE PORTEE -2 PV  B RETOUR',3),
+ ('HORS DE PORTEE DES ECLATS    B RETOUR',2),
+ ('SURVOLE DALLES ET PLANTES    B RETOUR',1),
+ ('ENTRAVE PRETE AU CONTACT     B RETOUR',3),
+ ('ENTRAVE EN RECHARGE          B RETOUR',1)])
+assert len(msg)==488
+msg.append(('SQUELETTE ABATTU   ECLATS -2 PV'.ljust(40),3))
+assert len(msg)==489
+msg.append(('CHAUVE SOURIS   POTION DE SOIN +1'.ljust(40),2))
+assert len(msg)==490
+msg.append(('BUTIN   UNE RATION DE PLUS'.ljust(40),2))
+assert len(msg)==491
+msg.extend([('DESARME  1 TOUR   BONUS D ARME SUSPENDU',3),
+ ('DESARME  2 TOURS  BONUS D ARME SUSPENDU',3),
+ ('CHARME  1 TOUR   EVITEZ LE CONTACT',3),
+ ('CHARME  2 TOURS  EVITEZ LE CONTACT',3),
+ ('CHARME   TIR BLOQUE   C VOIR  B RETOUR',3)])
+assert len(msg)==496
+def gear137(desc,col=2):
+ assert len(desc)<=32
+ return (desc.ljust(32)+'GRADE +0',col)
+msg.extend([gear137('ARME INITIALE   DEGATS NORMAUX',0),
+ gear137('DAGUE  +2 DE 1 A 6 PV  SINON -1'),
+ gear137('MASSE  +2 DES 7 PV  SINON -1'),
+ ('EN MAIN   C ARMURES   B RETOUR',1),
+ ('A EQUIPER 1 TOUR  C CHANGER  B RETOUR',0),
+ ('FERME   COFFRE ENTREE ETAGE 1   B FIN',3),
+ ('FERME   COFFRE CENTRAL ETAGE 1   B FIN',3),
+ ('ARME EQUIPEE',2),
+ ('A RENFORCER  C ARMES  D RUNES  B FIN',1)])
+assert len(msg)==505
+msg.extend([gear137('ARMURE INITIALE  NEUTRE',0),
+ gear137('CUIR  -1 DE 1 A 3  SINON +1'),
+ gear137('PLAQUE  -1 DES 4  SINON +1'),
+ ('PORTEE   C ARMES   B RETOUR',1),
+ ('FERME   COFFRE ENTREE ETAGE 2   B FIN',3),
+ ('FERME   COFFRE CENTRAL ETAGE 2   B FIN',3),
+ ('ARMURE EQUIPEE',2),
+ ('A RENFORCER  C ARMURES  D RUNES  B FIN',1)])
+assert len(msg)==513
+msg.extend([('DAGUE TROUVEE   B  C  GAUCHE  C',2),
+ ('MASSE TROUVEE   B  C  GAUCHE  C',2),
+ ('CUIR TROUVE     B  C  DROITE  C',2),
+ ('PLAQUE TROUVEE  B  C  DROITE  C',2)])
+assert len(msg)==517
+msg.extend([('DAGUE -1 AU CONTACT   STICK  B RETOUR',3),
+ ('DAGUE +2 AU CONTACT   STICK  B RETOUR',2),
+ ('MASSE -1 AU CONTACT   STICK  B RETOUR',3),
+ ('MASSE +2 AU CONTACT   STICK  B RETOUR',2)])
+assert len(msg)==521
+msg.extend([('KA  VAMPIRE   +2 PV PAR MORT AU CONTACT',2),
+ ('YR  FOUDRE   +2 SI ENNEMI DANS L EAU',2),
+ ('A GRAVER  1 RUNE  DEFINITIF   B RETOUR',1),
+ ('ARME DEJA GRAVEE   B RETOUR',3),
+ ('RUNE MANQUANTE   B RETOUR',3),
+ ('GRAVURE VAMPIRE',2),('GRAVURE FOUDRE',2),
+ ('VAMPIRE   VIE RECUPEREE',2)])
+assert len(msg)==529
+msg.extend([('EN MAIN  VAMPIRE   C ARMURES  B RETOUR',2),
+ ('EN MAIN  FOUDRE    C ARMURES  B RETOUR',2),
+ ('VAMPIRE   A EQUIPER 1 TOUR   B RETOUR',0),
+ ('FOUDRE    A EQUIPER 1 TOUR   B RETOUR',0),
+ *((('  '+item.ljust(20)+'STOCK   --').ljust(40),1) for item in ('ARME INITIALE','DAGUE','MASSE')),
+ ('DEJA GRAVEE   VAMPIRE   B RETOUR',3),
+ ('DEJA GRAVEE   FOUDRE    B RETOUR',3)])
+assert len(msg)==538
+msg.append(('TELEPORTATION   T SUR LE PLAN',2))
+assert len(msg)==539
+msg.append(('GUERISON  +00 PV   SOIGNE POISON ACIDE'.ljust(40),2))
+assert len(msg)==540
+msg.extend([('GAZ ACTIF   CHOC DANS 2 TOURS  RAYON 2',3),('GAZ ACTIF   CHOC AU PROCHAIN TOUR',3)])
+assert len(msg)==542
+msg.extend([('MANQUE 1 GRAINE    STICK   B RETOUR',3),
+ ('MANQUE 2 GRAINES   STICK   B RETOUR',3),
+ ('MANQUE 3 GRAINES   STICK   B RETOUR',3)])
+assert len(msg)==545
+msg.extend([('TUEZ LE RAT FETIDE AU CENTRE',3),(' '+'RAT FETIDE  GAZ A 7 PV'.ljust(31)+'PV ---  ',3)])
+assert len(msg)==547
+msg.append(('GAZ PARALYSANT   UN TOUR PERDU',3))
+assert len(msg)==548
+msg.extend([('TIR POUR EVITER LE GAZ   B RETOUR',3),('PLUS DE GAZ   B RETOUR',2)])
+assert len(msg)==550
+for hp in (58,28):
+ for dest in ('EST','OUEST'):
+  msg.append((f'BOND {dest} A {hp} PV   B RETOUR',3))
+msg.append(('PLUS DE BOND   B RETOUR',2))
+assert len(msg)==555
+msg.extend([('YOG SANS PROTECTION   B RETOUR',2),('1 POING   DEGATS DIVISES PAR 2',3),('2 POINGS   DEGATS DIVISES PAR 4',3),('ACIDE AU CONTACT   B RETOUR',3),('EAU +1 PV SI NON TOUCHE   B RETOUR',3)])
+assert len(msg)==560
+msg.append(('ENFLAMME AU CONTACT SAUF DANS L EAU',3))
+assert len(msg)==561
+msg.extend([('GARDEZ GOO HORS DE L EAU',2),('DANS L EAU   GOO RECUPERE 1 PV',3),('PURETE CONTRE GAZ   CHOC MAINTENU',3),('PURETE POUR EVITER LE GAZ',2),('PROTEGE DU GAZ   ATTENTION AU CHOC',2),('ARMURE -2   VISEZ PENDANT LA CHARGE',3),('CHARGE   ARMURE INACTIVE',2),('AU CONTACT   FRAPPE CHAQUE TOUR',3),('PROCHAIN TOUR   GARDE IMMOBILE',2),('PROCHAIN TOUR   POURSUITE',3)])
+assert len(msg)==571
+for s in ('GUERRIER   STICK VERS LE RAT POUR TAPER','MAGE   B SAC   A VISER   C EXAMINER','VOLEUR   B PUIS A   A LANCER UN DARD','CHASSEUSE   B A A   BOOMERANG','SUR LE COFFRE   A POUR OUVRIR','B   PLAN ET SAC   B POUR REVENIR','D   FOUILLER LES CASES VOISINES'):
+ msg.append((s,2))
+assert len(msg)==578
+msg.extend([('GAUCHE DROITE   PAS     HAUT BAS   +/-',2),('A   VALIDER      B   ANNULER',1)])
+msg.extend(('PAS DE '+str(10**i),0) for i in range(5))
+assert len(msg)==585
+msg.append(('AMULETTE   LES SURVIVANTS VOUS CHASSENT',3))
+msg.extend((f'{n} ENNEMI'+('S' if n>1 else '')+'   D GUIDE   A MONTER   C SOIN',0) for n in range(1,5))
+assert len(msg)==590
+msg.append(('PIEGE   RELACHEZ ET CONFIRMEZ LE PAS',3))
+assert len(msg)==591
+for j,page in enumerate(extra197,19):msg.append((f'GUIDE   {j}/20   '+page[0],2))
+assert len(msg)==593
+msg.extend([('RELACHEZ   UNE SEULE DIRECTION',3),('RELACHEZ   UN SEUL BOUTON',3)])
 fx=bytearray(len(msg))
+fx[474]=33
+fx[466:469]=bytes([39])*3
+fx[469]=49
+fx[465]=46
+fx[462]=37
+fx[458:462]=bytes([54])*4
 fx[442]=44
 fx[439]=46
 fx[421]=44
@@ -840,8 +1130,8 @@ fx[258:262]=bytes([46])*4
 fx[245]=44
 fx[250]=39
 fx[237]=40
-fx[233]=46
-fx[223]=39
+fx[233]=54
+fx[223]=55
 fx[226]=46
 fx[207]=46
 fx[202]=40
@@ -854,9 +1144,35 @@ fx[168:170]=bytes([46,46])
 fx[154:156]=bytes([37,37])
 fx[146:154]=bytes([47,45,38,39,49,44,36,49])
 fx[140:144]=bytes([37,37,37,46])
-fx[126]=40;fx[122]=44;fx[123]=44
+fx[126]=50;fx[122]=44;fx[123]=44
+fx[269]=51;fx[245]=52;fx[270]=53
+fx[199]=57;fx[248]=57;fx[250]=57;fx[468]=57
+fx[197]=58;fx[466]=58
+fx[335:338]=bytes([59])*3
+fx[409]=60
+assert max(fx)<=60
 Path('fxmap.bin').write_bytes(fx+bytes(len(fx)%2))
 Path('zones.bin').write_bytes(b''.join(words([0x2000+ord(c) for c in name.ljust(6)]) for name in ['EGOUTS','PRISON','GROTTE','CITE','ENFER','MARCHE','TEMPLE']))
+from english import strings,pages,journal
+assert len(journal)==len(book58)
+for i,(s,col) in enumerate(book58):
+ if i in (26,40,47,50,55,56,57,58,59,60,89,94,95,96):
+  digits=lambda text:[k for k,c in enumerate(text.center(16)) if c=='0']
+  assert digits(s)==digits(journal[i]),(i,s,journal[i])
+Path('journalen.bin').write_bytes(words([ord(c)+col*4096 for line,(_,col) in zip(journal,book58) for c in line.center(16)]))
+Path('guideen.bin').write_bytes(words([ord(c)+4096*(0 if not k else 2 if k>=4 else 1) for page in pages for k,line in enumerate(page.split('|')) for c in line.center(16)]))
+Path('zonesen.bin').write_bytes(words([0x2000+ord(c) for name in ('SEWERS','PRISON','CAVES','CITY','HALLS','MARKET','TEMPLE') for c in name.ljust(6)]))
+assert set(strings)==set(range(len(msg)))
+for i,t in strings.items():
+ old=msg[i][0].center(40)
+ assert len(t)<=40,(i,t)
+ if i in (345,416,448,449,450,451,477,478,539):
+  zeros=lambda text:[k for k,c in enumerate(text.center(40)) if c=='0']
+  assert zeros(old)==zeros(t),(i,old,t)
+ if '--' in old:
+  assert [j for j in range(39) if old[j:j+2]=='--']==[j for j in range(39) if t.center(40)[j:j+2]=='--'],(i,old,t)
+Path('english.bin').write_bytes(b''.join(words(label(strings[i],p)) for i,(s,p) in enumerate(msg)))
+Path('englishcontrols.bin').write_bytes(words(label('A ACTION  B BAG  C HEAL  D SEARCH',4)+label('A CONTINUE',4)))
 Path('messages.bin').write_bytes(b''.join(words(label(*v)) for v in msg))
 Path('controls.bin').write_bytes(words(label('A ACTION  B SAC  C SOIN  D FOUILLE',4)+label('A  CONTINUER',4)))
 def crc_entry(i):

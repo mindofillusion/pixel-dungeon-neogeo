@@ -89,7 +89,7 @@ talk55:
  bne.s .progress
  move.w #30,S+116
  move.w #1,dirty
- bra.w update
+ jmp update.l
 .progress:
  add.w #351,d0
  bra.w say21

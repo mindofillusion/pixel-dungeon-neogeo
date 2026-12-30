@@ -14,8 +14,13 @@ The game combines Rust and Motorola 68000 assembly. Work in a copy of this direc
 | [video.inc](video.inc) · [art.py](art.py) · [atlas.rs](atlas.rs) | Affichage et conversion des tuiles | Display and tile conversion |
 | [assets](assets/README.md) · [fx.py](fx.py) | Ressources et bruitages | Assets and sound effects |
 | [build.sh](build.sh) · [pack.py](pack.py) | Construction et assemblage des ROM | Build and ROM packaging |
+| [english.py](english.py) · [art.py](art.py) | Textes et écrans bilingues | Bilingual messages and screens |
+| [arsenal.inc](arsenal.inc) · [gravure.inc](gravure.inc) | Armes, armures et runes | Weapons, armor and runes |
+| [exhaustif.py](exhaustif.py) | Géométrie des 65 536 graines | Map checks for all 65,536 seeds |
+| [qualifier.py](qualifier.py) · [scenarios.txt](scenarios.txt) | Ordre des essais SER5 | SER5 test sequence |
+| [audit194.py](audit194.py) | Vérification des trois ROM | Cartridge and resource checks |
 | [reference.py](reference.py) · [passages.py](passages.py) | Contrôles sur hôte | Host-side map checks |
 | [checks.py](checks.py) · [probe.py](probe.py) | Banc Geolith instrumenté | Instrumented Geolith tests |
 | [lire_carte.py](lire_carte.py) | Lecture seule des cartes | Offline read-only card inspection |
 
-[Construction et essais / Build and test setup](../Reconstruction.md) · [ROM M93](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M93)
+[Construction et essais / Build and test setup](../Reconstruction.md) · [ROM M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)

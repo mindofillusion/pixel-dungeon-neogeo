@@ -34,6 +34,14 @@ go(12)
 def message():
  return ''.join(chr(C.string_at(d.vram()+2*(0x701c+32*x),1)[0]) for x in range(40))
 assert 'EN JOUE' in message(),message()
+def examine124(label):
+ before=ram()
+ tap(32);tap(16);tap(64)
+ assert state()[58]==11 and word(0x440)==2 and label in message(),(label,message(),state())
+ snap(label.split()[0])
+ tap(32);tap(32)
+ assert before==ram()
+examine124('EN JOUE')
 snap('alerte')
 save('alerte')
 for i in range(2):
@@ -57,5 +65,23 @@ assert not meta(46)
 h=state()[3]
 tap(128)
 assert h==state()[3] and not meta(46)
+print('repli',state()[33],meta(48),state()[9])
+assert state()[33]==496 and meta(48)==1 and state()[9]==479,state()
+snap('repli')
+examine124('RECHARGE')
+save('repli')
+for trial in range(2):
+ if trial:op(2,27);verify('repli')
+ assert meta(48)==1 and state()[33]==496
+ tap(128)
+ assert state()[33]==496 and not meta(46) and not meta(48)
+ examine124('PEUT RECULER')
+ tap(128)
+ assert meta(46)==462 and state()[3]==h
+op(2,27);verify('repli')
+tap(10);assert state()[1]==495 and state()[33]==496 and not meta(46)
+life=state()[37]
+tap(8)
+assert state()[37]<life and state()[3]==h,state()
 print('OK scorpion',frames,deltas,d.errors25())
 

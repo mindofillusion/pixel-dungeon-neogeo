@@ -142,13 +142,8 @@ mob27:
 .fire:
  subq.w #8,8(a4)
  bhi.s .hit
- clr.w (a4)
- clr.w 8(a4)
- moveq #3,d0
- sub.w d7,d0
- bset d0,dead+1
- addq.w #2,money
- bsr soul22
+ move.w #250,d4
+ bra.w fall125
 .hit:
  move.w #250,d0
  bra.w notice4

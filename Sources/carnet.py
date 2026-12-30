@@ -12,7 +12,7 @@ def book(label,gear=False):
  known=['IDENTIFICATION']
  for k,col in enumerate(('OR','RUBIS','JADE','AZUR')):
   e=effects[k]
-  ok=old[106+k] or (e==1 and meta(36)==0)
+  ok=old[106+k] or (e==1 and meta(36)==0) or (e==0 and old[164]) or (e==3 and old[165])
   known.append(col.ljust(7)+(['GUERISON','FORCE','VISION','PURETE'][e] if ok else 'INCONNU'))
  for k,letter in enumerate(('KA','YR')):
   known.append(letter.ljust(7)+(['TELEPORT','PLAN'][(seed^k)&1] if old[166+k] or (meta(36)==2 and ((seed^k)&1)) else 'INCONNU'))

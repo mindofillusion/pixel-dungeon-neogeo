@@ -1,4 +1,11 @@
 ; PD68 M7. Entrées filtrées, crédits locaux et attract mode.
+ambiguous198 equ $1004f2
+cursor187 equ $1004ec
+backup187 equ $1004ee
+edge187 equ $1004f0
+cycle184 equ $1004ea
+english170 equ $1004e6
+hold170 equ $1004e8
 pad7 equ $100400
 paid7 equ $100402
 credits7 equ $100404
@@ -25,9 +32,12 @@ demohero equ $10042c
 demoseed equ $100430
 fxcount equ $100432
 oldkey7 equ $100434
-fxcool equ $100436
+oldtimer183 equ $100436
 curtainbuf equ $104a00
 init7:
+ clr.l english170
+ clr.w cycle184
+ clr.w cursor187
  ; Le programme de démarrage IR68 a effacé les registres de travail.
  btst #7,$380000
  beq.s .done
@@ -60,6 +70,7 @@ input7:
  move.w hp,hp7
  move.w S+28,turn7
  move.w msg,oldmsg7
+ move.w timer,oldtimer183
  move.w S+22,oldkey7
  clr.w lastfx
  clr.w coin7
@@ -105,10 +116,27 @@ input7:
  or.w start7,d0
  bne.s .block
  clr.w gate7
+ clr.w ambiguous198
 .block:
  clr.w pad7
  rts
 .open:
+ cmpi.w #4,mode
+ bne.s .regular187
+ tst.w cursor187
+ bne.w edit187
+ cmpi.w #129,pad7
+ beq.s .enter187
+ cmpi.w #130,pad7
+ bne.s .regular187
+.enter187:
+ clr.w hold170
+ move.w seed,backup187
+ move.w #1,cursor187
+ move.w pad7,edge187
+ bra.w edit187
+.regular187:
+ bsr lang170
  tst.w d1
  beq.s .normal
  cmpi.w #4,mode
@@ -116,6 +144,7 @@ input7:
  or.w #16,pad7
  bra.s .normal
 .continue:
+ clr.w idle7
  cmpi.w #2,mode
  bne.s .normal
  or.w #64,pad7
@@ -132,6 +161,13 @@ input7:
  rts
 .wakeup:
  clr.w idle7
+ ; A, B ou C au titre. Ne jamais enchaîner nouvelle partie et reprise.
+ move.w pad7,d0
+ and.w #$70,d0
+ move.w d0,d1
+ subq.w #1,d1
+ and.w d1,d0
+ bne.w reject198
  tst.w paid7
  beq.s .exit
  ; Le menu payant autorise seulement nouvelle partie ou lecture carte.
@@ -146,6 +182,20 @@ input7:
 .exit:
  rts
 .play:
+ cmpi.w #1,mode
+ bne.s .paid198
+ cmpi.w #4,S+116
+ bhi.s .paid198
+ btst #5,pad7+1
+ bne.s .paid198
+ ; Dans le sac et les confirmations, une seule direction à la fois.
+ move.w pad7,d0
+ and.w #15,d0
+ move.w d0,d1
+ subq.w #1,d1
+ and.w d1,d0
+ bne.w reject198
+.paid198:
  tst.w paid7
  beq.s .exit
  cmpi.w #2,mode
@@ -170,10 +220,29 @@ input7:
 .age:
  addq.w #1,idle7
  cmpi.w #5400,idle7
- blo.s .exit
+ blo.w .exit
  bsr menu7
  bsr erase7
  move.w #4,prev7
+ rts
+
+reject198:
+ move.w #1,gate7
+ move.w #1,ambiguous198
+ clr.w idle7
+ clr.w pad7
+ rts
+warn198:
+ tst.w ambiguous198
+ beq.s .end
+ move.w #593,d0
+ cmpi.w #4,mode
+ bne.s .display
+ addq.w #1,d0
+.display:
+ lea panel+240,a1
+ bra.w line7
+.end:
  rts
 
 ; La démonstration utilise la boucle normale avec une graine fixe.
@@ -181,6 +250,9 @@ begindemo7:
  move.l S+120,demohero
  move.w seed,demoseed
  clr.l S+120
+ move.w cycle184,S+120
+ addq.w #1,cycle184
+ and.w #3,cycle184
  move.w #1,seed
  move.w #1,demo7
  clr.w demoindex
@@ -195,10 +267,20 @@ replay7:
 .next:
  move.w demoindex,d0
  lea script7(pc),a0
+ tst.w S+120
+ beq.s .chosen184
+ lea mage184(pc),a0
+ cmpi.w #1,S+120
+ beq.s .chosen184
+ lea rogue184(pc),a0
+ cmpi.w #2,S+120
+ beq.s .chosen184
+ lea hunter184(pc),a0
+.chosen184:
  moveq #0,d1
  move.b (a0,d0.w),d1
  cmpi.b #255,d1
- beq.s enddemo7
+ beq.w enddemo7
  move.w d1,pad7
  addq.w #1,d0
  move.b (a0,d0.w),d1
@@ -209,6 +291,16 @@ replay7:
 script7:
  dc.b 16,60,9,31,9,39,2,20,4,20,4,38,16,75,32,115,32,30
  dc.b 1,21,1,24,8,21,8,20,128,45,128,45,8,22,8,22,8,22,8,22,8,32,8,28,8,20,8,20,8,65,255,0
+mage184:
+ dc.b 16,60,32,55,16,55,64,100,32,35,16,50,16,82
+ dc.b 2,24,4,24,4,35,16,90,32,85,32,25,8,27,1,25,128,50,255,0
+rogue184:
+ dc.b 16,56,32,65,16,65,16,75,32,36,16,36,16,72
+ dc.b 2,24,4,24,4,35,16,75,32,90,32,36,8,29,1,30,128,60,255,0
+hunter184:
+ dc.b 16,56,32,54,16,54,16,65,32,30,16,30,16,50
+ dc.b 32,30,16,30,16,50,32,30,16,30,16,70
+ dc.b 2,24,4,24,4,36,16,75,32,70,32,40,255,0
 enddemo7:
  move.l demohero,S+120
  move.w demoseed,seed
@@ -311,6 +403,15 @@ sounds7:
  move.w mode,d1
  cmp.w prev7,d1
  beq.s .same
+ ; Valider un objet ou un tir depuis le sac ne doit pas masquer son effet.
+ tst.w d1
+ bne.s .menu180
+ cmpi.w #1,prev7
+ bne.s .menu180
+ move.w S+28,d2
+ cmp.w turn7,d2
+ bne.s .turn
+.menu180:
  moveq #41,d0
  cmp.w #2,d1
  beq.w .send
@@ -338,15 +439,19 @@ sounds7:
 .ordinary:
  move.w S+28,d1
  cmp.w turn7,d1
- beq.s .ui
+ beq.w .ui
  move.w msg,d1
- cmp.w #84,timer
- bhs.s .event
  cmp.w oldmsg7,d1
+ bne.s .event
+ ; Un message encore visible ne signale pas une nouvelle action.
+ move.w timer,d2
  beq.s .move
+ cmp.w oldtimer183,d2
+ blo.s .move
 .event:
- cmpi.w #280,d1
- bhi.s .move
+ ; La table, alignée sur un mot, vient de art.py.
+ cmpi.w #fxend104-fxmap7,d1
+ bhs.s .move
  lea fxmap7(pc),a0
  moveq #0,d0
  move.b (a0,d1.w),d0
@@ -360,7 +465,7 @@ sounds7:
  blo.w .send
  move.w player,d1
  cmp.w pos7,d1
- beq.s .silent
+ beq.w .silent
  moveq #32,d0
  lea terrain,a0
  cmpi.b #9,(a0,d1.w)
@@ -368,6 +473,20 @@ sounds7:
  moveq #33,d0
  bra.w .send
 .ui:
+ ; Le premier dialogue du fantôme ne dépense aucun tour.
+ tst.w mode
+ bne.s .ordinary181
+ move.w msg,d1
+ cmp.w oldmsg7,d1
+ beq.s .ordinary181
+ moveq #56,d0
+ cmpi.w #204,d1
+ beq.w .send
+ cmpi.w #205,d1
+ beq.w .send
+ cmpi.w #545,d1
+ beq.w .send
+.ordinary181:
  move.w pad7,d1
  move.w oldkey7,d2
  not.w d2
@@ -386,14 +505,24 @@ sounds7:
 .silent:
  rts
 fxmap7: incbin "fxmap.bin"
+fxend104:
 
 overlay7:
  tst.w demo7
  beq.s .title
- moveq #0,d0
- move.w demoindex,d0
- divu.w #10,d0
- add.w #93,d0
+ ; La leçon suit la partie réelle, sans minutage séparé.
+ move.w #571,d0
+ add.w job,d0
+ tst.w mobs
+ bne.s .lesson185
+ move.w #575,d0
+ btst #0,opened+1
+ beq.s .lesson185
+ addq.w #1,d0
+ tst.w mode
+ bne.s .lesson185
+ addq.w #1,d0
+.lesson185:
  lea panel+160,a1
  bsr line7
  moveq #98,d0
@@ -420,6 +549,8 @@ overlay7:
  clr.w d0
  swap d0
  dbra d2,.digits
+ tst.w cursor187
+ bne.w paint187
  moveq #94,d0
  lea panel+80,a1
  bsr line7
@@ -467,22 +598,142 @@ overlay7:
  move.w #$3030,d1
  bra.w decimal
 .game:
- moveq #106,d0
- cmpi.w #5100,idle7
- bhs.s .tip
  cmpi.w #6,S+116
  bne.s .end
  moveq #103,d0
  lea panel+160,a1
- bra.s line7
-.tip:
- lea panel+240,a1
- bra.s line7
+ bra.w line7
 .end:
  rts
+warning186:
+ tst.w paid7
+ beq.s .done
+ cmpi.w #4800,idle7
+ blo.s .done
+ moveq #106,d0
+ lea panel+240,a1
+ bsr line7
+ lea panel+308,a0
+ moveq #0,d0
+ move.w #5459,d0
+ sub.w idle7,d0
+ divu.w #60,d0
+ move.w #$3030,d1
+ bra.w decimal
+.done:
+ rts
+paint187:
+ move.w #579,d0
+ add.w cursor187,d0
+ lea panel+80,a1
+ bsr line7
+ move.w cursor187,d0
+ add.w d0,d0
+ lea panel+74,a0
+ suba.w d0,a0
+ eori.w #$3000,(a0)
+ move.w #$002d,80(a0)
+ move.w #578,d0
+ lea panel+160,a1
+ bsr line7
+ move.w #579,d0
+ lea panel+240,a1
+ bra.w line7
+
+; Les pas de 1 à 10000 suivent la colonne choisie, modulo 65536.
+edit187:
+ move.w pad7,d0
+ move.w edge187,d2
+ move.w d0,edge187
+ clr.w pad7
+ tst.w d0
+ bne.s .action
+ addq.w #1,idle7
+ cmpi.w #720,idle7
+ bhs.s .cancel
+ rts
+.action:
+ clr.w idle7
+ not.w d2
+ and.w d2,d0
+ btst #5,d0
+ bne.s .cancel
+ btst #4,d0
+ bne.s .ok
+ cmpi.w #4,d0
+ bne.s .right
+ cmpi.w #5,cursor187
+ bhs.s .end
+ addq.w #1,cursor187
+ rts
+.right:
+ cmpi.w #8,d0
+ bne.s .vertical
+ cmpi.w #1,cursor187
+ bls.s .end
+ subq.w #1,cursor187
+ rts
+.vertical:
+ move.w cursor187,d2
+ subq.w #1,d2
+ add.w d2,d2
+ move.w .steps(pc,d2.w),d2
+ cmpi.w #1,d0
+ bne.s .down
+ add.w d2,seed
+ rts
+.down:
+ cmpi.w #2,d0
+ bne.s .end
+ sub.w d2,seed
+.end:
+ rts
+.steps:
+ dc.w 1,10,100,1000,10000
+.cancel:
+ move.w backup187,seed
+.ok:
+ clr.w cursor187
+ move.w #1,gate7
+ rts
+lang170:
+ cmpi.w #4,mode
+ bne.s .clear
+ btst #7,pad7+1
+ beq.s .released
+ cmpi.w #128,pad7
+ beq.s .hold
+ ; D accompagné du stick ou d'une autre touche ne change pas la langue.
+ move.w #-1,hold170
+.hold:
+ andi.w #$ff7f,pad7
+ clr.w idle7
+ tst.w hold170
+ bmi.s .end
+ addq.w #1,hold170
+ cmpi.w #30,hold170
+ bne.s .end
+ eori.w #1,english170
+ move.w #1,dirty
+ move.w #1,gate7
+ bra.s .clear
+.released:
+ tst.w hold170
+ ble.s .clear
+ ; Seulement une pression courte et isolée déclenche le défi.
+ ori.w #128,pad7
+.clear:
+ clr.w hold170
+.end:
+ rts
+
 line7:
  mulu.w #80,d0
  lea messages.l,a0
+ tst.w english170
+ beq.s .fr
+ lea $60000.l,a0
+.fr:
  adda.l d0,a0
  moveq #19,d0
 .copy:

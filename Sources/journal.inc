@@ -2,6 +2,10 @@
 row58:
  lsl.w #5,d0
  lea $52000.l,a0
+ tst.w english170
+ beq.s .fr176
+ lea $75000.l,a0
+.fr176:
  adda.w d0,a0
  rept 8
  move.l (a0)+,(a3)+
@@ -19,6 +23,18 @@ journal58:
  beq.s .ghost
  moveq #4,d0
  add.b quest21,d0
+ cmpi.b #5,quest21
+ blo.s .classic150
+ beq.s .hunt150
+ subq.w #3,d0
+ bra.s .ghost
+.hunt150:
+ moveq #99,d0
+ btst #1,campaign+304
+ beq.s .ghost
+ moveq #6,d0
+ bra.s .ghost
+.classic150:
  cmpi.b #1,quest21
  bne.s .ghost
  btst #0,seed+1
@@ -95,10 +111,10 @@ status75:
  move.w mind16,d0
  move.w #$2030,d1
  lea inventory18+40,a0
- bsr decimal
+ jsr decimal.l
  move.w pure16,d0
  lea inventory18+56,a0
- bsr decimal
+ jsr decimal.l
  lea counters75(pc),a1
  lea campaign,a2
  lea inventory18+88,a0
@@ -111,7 +127,7 @@ status75:
  beq.s .inactive
  move.w #$3030,d1
 .inactive:
- bsr decimal
+ jsr decimal.l
  lea 28(a0),a0
  dbra d3,.count
  rts
@@ -129,14 +145,8 @@ known76:
  move.w d4,d0
  mulu.w #5,d0
  add.w #62,d0
- lea used16,a1
- tst.b (a1,d4.w)
- bne.s .known
- cmpi.w #1,d2
+ jsr known147.l
  bne.s .draw
- tst.w job
- bne.s .draw
-.known:
  addq.w #1,d0
  add.w d2,d0
 .draw:
@@ -192,7 +202,7 @@ botany83:
  move.b floor27,d0
  move.w #$1030,d1
  lea inventory18+120,a0
- bsr decimal
+ jsr decimal.l
  bra.s .guard
 .absent:
  bsr row58
@@ -207,11 +217,11 @@ botany83:
  move.b guard82,d0
  move.w #$2030,d1
  lea inventory18+152,a0
- bsr decimal
+ jsr decimal.l
  moveq #0,d0
  move.b sap27,d0
  lea inventory18+184,a0
- bra.w decimal
+ jmp decimal.l
 
 gear59:
  lea inventory18,a3
@@ -219,6 +229,8 @@ gear59:
  bsr row58
  moveq #26,d0
  bsr row58
+ lea inventory18+32,a1
+ jsr label131.l
  move.w weapon15,d0
  add.w d0,inventory18+44
  move.w armor15,d0
@@ -302,11 +314,11 @@ armor67:
  sub.w d0,d2
  lea inventory18+80,a0
  move.w #$3030,d1
- bsr decimal
+ jsr decimal.l
  move.w d2,d0
  lea inventory18+176,a0
  move.w #$2030,d1
- bsr decimal
+ jsr decimal.l
 .done:
  moveq #51,d0
  bra.w row58

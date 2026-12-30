@@ -18,7 +18,15 @@ assert meta(80)==meta(82)==0 and state()[14]==t+3 and meta(84)==0x900
 print('OK repas du mage',state()[14])
 for level in range(1,6):
  logwhere('route')
- if level==5:fight()
+ if level==5:
+  fight()
+  # M127. Le premier crabe de cette graine donne une cinquième ration.
+  assert ram()[85]==5
+  for _ in range(260):
+   if meta(86)>=26:break
+   tap(128)
+  tap(32);tap(64);tap(16)
+  assert ram()[85]==4 and state()[9]==126,state()
  elif level!=2:
   walk(state()[40]);tap(16)
  walk(state()[23])
@@ -43,7 +51,9 @@ assert buy(1)==139
 snap('plein')
 assert buy(2)==142 and meta(172)==1
 assert buy(2)==137
-assert buy(1)==138
+# Il reste sept pièces. La ration est abordable mais le sac est plein.
+assert state()[4]==7 and buy(1)==139
+assert buy(0)==138
 for k in (3,0,0):
  if buy(k)==138:
   snap('pauvre');break

@@ -15,8 +15,8 @@ for position in (195,196,197,198,163,227):
    if openpath:
     if dx and dy and m[p+dx] in (4,5,12) and m[p+32*dy] in (4,5,12):openpath=False
     p+=dx+32*dy
-    openpath=openpath and vis[p] and m[p] not in (4,5) and p not in s[22:24]+s[32:36]
-   expected=p if openpath and m[p]==1 else 0
+    openpath=openpath and vis[p] and m[p] not in (4,5,12) and p not in s[22:24]+s[32:36]
+   expected=p if openpath and m[p] in (1,25) else 0
    assert word(0x4482)==expected,(position,key,dist,expected,word(0x4482))
    if expected:yes+=1
    else:

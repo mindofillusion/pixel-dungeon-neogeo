@@ -38,7 +38,34 @@ step:
     addq.w #1,$10028c
     bsr publish
     bsr input7
-    bra.w restpad14
+    bsr restpad14
+    ; M96. Hors menu, le compteur du maintien de B sert de tampon.
+    ; Aucun autre bouton n'est rejoué. Une commande différente annule B.
+    tst.w mode
+    bne.s .end96
+    tst.w demo7
+    bne.s .end96
+    tst.w pad7
+    beq.s .pending96
+    cmpi.w #32,pad7
+    bne.s .cancel96
+    tst.w phase
+    beq.s .pending96
+    btst #5,S+23
+    bne.s .end96
+    move.w #2,S+126
+    rts
+.pending96:
+    tst.w phase
+    bne.s .end96
+    cmpi.w #2,S+126
+    bne.s .end96
+    move.w #32,pad7
+    bclr #5,S+23
+.cancel96:
+    clr.w S+126
+.end96:
+    rts
     include "world.inc"
     include "turn.inc"
     include "video.inc"
@@ -92,6 +119,8 @@ step:
     include "diablotin.inc"
     include "journal.inc"
     include "lieux.inc"
+    include "arsenal.inc"
+    include "gravure.inc"
     ifd DUEL
 duelstart:
     incbin "finale.ref"

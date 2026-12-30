@@ -1,10 +1,12 @@
-# Reconstruire M93 et reproduire les essais
+# Reconstruire M200 et reproduire les essais
 
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
 
 **English overview.** The Linux build requires IR68 and the external dependencies listed below. Run the build in a fresh copy of Sources. Geolith integration tests require the instrumented core and your own BIOS files. Only use disposable copies of memory cards.
 
-## Construction dans IR68-PC
+## Construction dans IR68-PC · Building in IR68-PC
+
+Start in a fresh copy of Sources on Linux. All directories below are specific to the development bench. The external IR68 kit, host libraries, SDK adapters, audio driver, assemblers and cross-tools are required. The repository alone cannot rebuild the game on a stock Linux installation. You can play a release ROM in Geolith without these tools.
 
 Travailler sous Linux dans une copie neuve de Sources. Le script écrit ses intermédiaires dans le répertoire courant. Le kit installé dans l’atelier reste nécessaire. La livraison ne comprend ni le SDK IR68 ni les BIOS.
 
@@ -23,6 +25,7 @@ set -e
 export IR68_KIT=/srv/ir68/atelier
 export PD_ASSETS="$PWD/assets"
 unset DUEL FAST CODE CABINET
+sha256sum -c ASSETS-SHA256.txt
 bash build.sh
 cp demo.neo campagne.neo
 DUEL=1 FAST=1 CODE=1 bash build.sh
@@ -30,10 +33,10 @@ cp demo.neo duel.neo
 CABINET=1 FAST=1 CODE=1 bash build.sh
 cp demo.neo arcade.neo
 cp campagne.neo demo.neo
-sha256sum demo.neo duel.neo arcade.neo
+python3 -B audit194.py demo.neo duel.neo arcade.neo
 ```
 
-La commande sans option recompile aussi le convertisseur de tuiles, les écrans et le son. FAST conserve le convertisseur hôte. CODE conserve les données converties. Ne réutiliser ces options qu’après une première construction complète et sans modification des ressources. Le programme P1 est complété après le passage de packneo. Dans le dossier local, comparer les empreintes avec Validation/empreintes.txt. Dans le dépôt GitHub, utiliser Validation/ROM-SHA256.txt ou le fichier SHA256SUMS.txt fourni avec les ROM. Les lignes sont dans l’ordre campagne libre, finale et arcade. Le nom demo.neo du banc désigne la campagne libre.
+La commande sans option recompile aussi le convertisseur de tuiles, les écrans et le son. FAST conserve le convertisseur hôte. CODE conserve les données converties. Ne réutiliser ces options qu’après une première construction complète et sans modification des ressources. Le programme P1 est complété après le passage de packneo. Comparer les sorties avec [les empreintes de la version](Validation/ROM-SHA256.txt). Les lignes sont dans l’ordre campagne libre, finale et arcade. Le nom demo.neo du banc désigne la campagne libre.
 
 ### Références du pilote employé
 
@@ -42,196 +45,52 @@ La commande sans option recompile aussi le convertisseur de tuiles, les écrans 
 c800be976eba11e2c2dcf17c4d275f4f617e6e9beee9bf16e32fda243e9f7c03  ir68_audio/ym2610.asm
 ```
 
-## Essais sur ser5-infra
 
-Créer un répertoire de banc privé sous ~/neo-atelier-temp. Copier les scripts Python, les quatre .mcr du dossier Cartes, les cinq .mcr de Cartes/Gardiens et les quatre .mcr de Cartes/Armures et les paires .mcr et .ref de Cartes/Import et Cartes/Reprise, tous à côté des scripts, et les trois ROM. Nommer la campagne demo.neo, la finale duel.neo et la version à crédits arcade.neo. Fournir localement le cœur instrumenté de l’atelier geo28.so et les BIOS autorisés aes.zip et neogeo.zip. Les scripts sont destinés à ce banc. Ils utilisent des cartes de travail qu’ils peuvent écraser ou corrompre volontairement pour contrôler les refus.
+The first build converts the graphics and sounds. Reuse FAST and CODE only after a full build and with the same resources. The final audit checks cartridge size, IDs and common data across campaign, finale and arcade, in that order. Compare its output with [the published hashes](Validation/ROM-SHA256.txt). The intermediate file produced by the kit precedes final packaging. Use the final .neo hash.
 
-### Rejouer la qualification publiée
+## Contrôles sur PC · Host checks
 
-Validation/bilan.txt donne les scénarios dans leur ordre d’exécution. Chaque ligne commence par le nom du script sans extension, suivi des arguments et du code de sortie. Par exemple, la ligne « classes mvs ram 0 » correspond à la commande « python3 -Bu classes.py mvs ram » qui a réussi. Le dernier code de sortie par scénario fait foi en cas de reprise. Les commandes ci-dessous forment un catalogue étendu. Certains essais historiques ou combinaisons supplémentaires ne font pas partie de cette qualification.
+Depuis une copie de Sources, les commandes suivantes contrôlent le catalogue des scénarios, le modèle des plans et les passages. Le dernier programme utilise six processus pour examiner les 65 536 graines et les 26 profondeurs. Laisser les assertions Python actives.
 
-```bash
-(
-  flock -w 1800 9 || exit 1
-  set -e
-  for b in aes mvs; do
-    python3 -Bu checks.py "$b"
-    python3 -Bu pad.py "$b"
-    python3 -Bu limites.py "$b"
-    python3 -Bu dose.py "$b"
-    python3 -Bu tenues.py "$b"
-    python3 -Bu classes.py "$b"
-    python3 -Bu bilan.py "$b"
-    python3 -Bu repas.py "$b"
-    python3 -Bu chasse.py "$b"
-    python3 -Bu cartographie.py "$b"
-    python3 -Bu titre.py "$b"
-    python3 -Bu obstacle.py "$b"
-    python3 -Bu plantes83.py "$b" 1
-    python3 -Bu terre.py "$b" 1
-    python3 -Bu racine.py "$b" 1
-    python3 -Bu diagonale.py "$b"
-    python3 -Bu lancer.py "$b"
-    python3 -Bu memoire.py "$b"
-    python3 -Bu dernier.py "$b"
-    python3 -Bu carnet.py "$b"
-    python3 -Bu effets.py "$b"
-    python3 -Bu rosee.py "$b"
-    python3 -Bu legende.py "$b"
-    python3 -Bu royaume.py "$b"
-    python3 -Bu lames.py "$b"
-    python3 -Bu fumee.py "$b"
-    python3 -Bu fusion.py "$b"
-    python3 -Bu bond.py "$b"
-    python3 -Bu armure.py "$b"
-    python3 -Bu guide.py "$b"
-    python3 -Bu reperes.py "$b"
-    python3 -Bu torche.py "$b"
-    python3 -Bu bibliotheque.py "$b"
-    python3 -Bu jardin.py "$b" 1
-    python3 -Bu jardin.py "$b" 2
-    python3 -Bu ambiance.py "$b"
-    python3 -Bu equipement.py "$b"
-    python3 -Bu journal.py "$b"
-    python3 -Bu purifier.py "$b"
-    python3 -Bu maudit.py "$b"
-    python3 -Bu diablotin.py "$b"
-    python3 -Bu reprise.py "$b"
-    python3 -Bu impact.py "$b"
-    python3 -Bu interruption.py "$b"
-    python3 -Bu scorpion.py "$b"
-    python3 -Bu surprise.py "$b"
-    python3 -Bu sommeil.py "$b" 0
-    python3 -Bu sommeil.py "$b" 2
-
-    python3 -Bu trempe.py "$b"
-    python3 -Bu forge.py "$b"
-    python3 -Bu plan.py "$b"
-    python3 -Bu eau.py "$b"
-    python3 -Bu vivants.py "$b"
-    python3 -Bu expedition.py "$b" detours
-    for s in 1 2; do python3 -Bu anneau.py "$b" "$s"; done
-    for s in 1 2; do python3 -Bu coffre.py "$b" "$s"; done
-    python3 -Bu menace.py "$b"
-    python3 -Bu bandeau.py "$b"
-    python3 -Bu gestes.py "$b"
-    for s in 1 2; do python3 -Bu baguette.py "$b" "$s"; done
-    python3 -Bu salles.py "$b"
-    python3 -Bu examiner.py "$b"
-    python3 -Bu projectile.py "$b"
-    for j in 0 1 2 3; do python3 -Bu frappe.py "$b" "$j"; done
-    python3 -Bu raccourcis.py "$b"
-    python3 -Bu parchemins.py "$b"
-    python3 -Bu alchimie.py "$b"
-    python3 -Bu plantes.py "$b"
-    python3 -Bu herbe.py "$b"
-    python3 -Bu secrets.py "$b"
-    python3 -Bu expedition.py "$b"
-    python3 -Bu mimique.py "$b"
-    for j in 0 1 2 3; do python3 -Bu maitrise.py "$b" "$j"; done
-    python3 -Bu antidote.py "$b"
-    python3 -Bu fantome.py "$b"
-    python3 -Bu puits.py "$b"
-    python3 -Bu pieges.py "$b"
-    python3 -Bu sac.py "$b"
-    python3 -Bu faune.py "$b"
-    python3 -Bu potions.py "$b"
-    python3 -Bu upgrade.py "$b"
-    python3 -Bu guardians.py "$b"
-    python3 -Bu repos.py "$b"
-    python3 -Bu xp.py "$b"
-    python3 -Bu shop.py "$b"
-    python3 -Bu provisions.py "$b"
-    python3 -Bu faim.py "$b"
-    python3 -Bu armes.py "$b"
-    python3 -Bu persistence.py "$b"
-    python3 -Bu cold.py "$b"
-    python3 -Bu pins.py "$b"
-    python3 -Bu checks.py "$b" duel
-    python3 -Bu m7.py "$b" libre
-    python3 -Bu m7.py "$b" arcade
-  done
-  python3 -Bu options.py mvs arcade
-  python3 -Bu options.py mvs arcade mute
-  python3 -Bu borne.py mvs arcade ram
-  python3 -Bu expedition.py aes detours film48
-  python3 -Bu expedition.py mvs detours maille
-  python3 -Bu reference.py
-  python3 -Bu extrait.py aes
-  python3 -Bu balance.py aes 2 1 0
-  python3 -Bu balance.py mvs 3 2 0
-  python3 -Bu balance.py aes 4 3 0
-  python3 -Bu balance.py mvs 1 0 1
-) 9>"$HOME/neo-atelier-temp/.vgr-essais.lock"
-```
-
-L’ordre est important. checks.py produit les cartes retour, surface et cite nécessaires à pad.py. persistence.py produit le fichier de cold.py. Les noms internes M6 de ces deux scripts sont conservés. Les captures portant le même nom sont remplacées au passage suivant. Les journaux identifient la ROM par son SHA-256, sauf pour la variation des paramètres qui possède sa propre empreinte.
-
-Les essais utilisent des séquences d’entrées du port 1 et lisent la RAM du jeu. Les simulations de retrait et de corruption concernent les broches ou les données de la carte virtuelle. options.py change uniquement les valeurs par défaut des quatre options dans une copie volatile de la ROM avant le démarrage du BIOS. Le fichier .neo sur disque reste inchangé.
-
-extrait.py capture une image BGRA 320 × 224 sur deux, sous forme de flux zlib continu, et le PCM stéréo du cœur dans jeu.wav. Pour obtenir la vidéo, décompresser le flux, afficher 420 images sur la durée exacte du WAV avec un agrandissement au plus proche voisin, puis encoder la vidéo en H.264 et le son en AAC. Le son provient du jeu.
-
-Avec M93, python3 -Bu balance.py aes 1 0 0 sans conserve les parchemins, ce qui donne un témoin sans amélioration. Les autres parcours dépensent les cinq parchemins au fil de la descente. Pour comparer à graine constante, rejouer la commande sans le dernier argument, puis faire varier la classe entre 0 et 3.
-Exécuter aussi python3 -Bu validite.py aes et python3 -Bu validite.py mvs dans le répertoire du banc.
-Pour compat.py, copier les paires .mcr et .ref fournies dans Cartes/Import au même niveau que le script. Exécuter python3 -Bu compat.py aes puis python3 -Bu compat.py mvs dans une copie de travail.
-Copier aussi les cinq images de Cartes/Gardiens dans le répertoire du banc pour python3 -Bu anciens.py aes et python3 -Bu anciens.py mvs.
-Exécuter aussi python3 -B passages.py pour le contrôle des 259 graines sur hôte.
-Exécuter également python3 -Bu appat.py aes puis python3 -Bu appat.py mvs pour tester le passage d’un ennemi sur la fleur de feu.
-raccourcis.py accepte après le BIOS un indice de classe de 0 à 3. Le scénario par défaut emploie le guerrier.
-
-## Contrôle des reprises de M49 à M53
-
-Copier les dix fichiers du sous-dossier Cartes/Reprise à côté du script reprise.py sur le banc. Ce sont cinq cartes produites par Geolith et les cinq états de référence au moment de la sauvegarde. Le test ouvre chaque fichier en lecture et transfère son contenu à la carte émulée. Comme pour les autres contrôles d’écriture, utiliser une instance de test indépendante de la partie personnelle.
-
-Les commandes balance.py prennent ensuite la graine, le numéro de classe de 0 à 3 et le défi de 0 à 1. La suite à graine fixe joue 1 0 0, 1 1 0, 1 2 0, 1 3 0 et 1 0 1. Le test de scorpion ramène le héros à l’entrée après la succube, soigne le personnage avant la mesure et contourne le piège de feu en case 494.
-
-Copier aussi les quatre cartes Roi0.mcr à Roi3.mcr de Cartes/Armures au même niveau que armure.py. Elles proviennent des parcours de M54 juste après le quatrième gardien, dans l’ordre guerrier, mage, voleur et chasseuse.
-
-## Campagnes avec technique de classe
-
-Dans une copie de travail du banc, une fois les quatre cartes en place, lancer les commandes suivantes.
-
-    python3 -Bu royaume.py aes 0
-    python3 -Bu royaume.py mvs 1
-    python3 -Bu royaume.py aes 2
-    python3 -Bu royaume.py mvs 3 arcade ram
-
-Le dernier parcours prend un seul crédit et émule une borne sans lecteur. Les sauvegardes des trois premiers essais se font sur la carte de travail.
-
-Pour isoler le bonus de garde, exécuter python3 -Bu garde.py aes puis python3 -Bu garde.py mvs. Le scénario lit une copie de Cite.mcr de M7.
-
-Pour vérifier le rappel après reprise, lancer également la variante de borne sans lecteur avec python3 -Bu memoire.py mvs arcade ram. Le scénario memoire.py mvs teste la carte en mode MVS domestique du banc.
-
-### Contrôles supplémentaires des classes
-
-Avant les essais, préparer aussi Cartes/Armures et Cartes/Reprise comme indiqué plus haut. Les cas supplémentaires de la qualification comparent le lecteur et la mémoire de session.
+In a copy of Sources, run these checks with Python assertions enabled. The last script uses six processes to test all 65,536 seeds at all 26 depths. It checks the Python model, including the geometry after a hidden passage opens. It does not launch Geolith.
 
 ```bash
-python3 -Bu classes.py mvs ram
-python3 -Bu titre.py mvs arcade ram
-python3 -Bu m7.py mvs arcade
+python3 -B qualifier.py
+python3 -B reference.py
+python3 -B passages.py
+python3 -B exhaustif.py
 ```
 
-## Vérifier les tenues et le bilan de M93
+[Résultats de géométrie · Geometry results](Validation/Geometry.txt)
 
-Sur le banc préparé avec les cartes Roi0 à Roi3 et la campagne, lancer les commandes suivantes. Le test de la tenue royale parcourt les quatre classes et lit les références des tuiles dans la VRAM émulée. Le test dose.py vérifie le soin sans plafonnement. Le test bilan.py contrôle les chiffres affichés à la mort et à la victoire.
+## Lire une partie · Inspect a save
 
-```bash
-for b in aes mvs
-do
-    python3 -Bu royale92.py "$b"
-    python3 -Bu dose.py "$b"
-    python3 -Bu bilan.py "$b"
-done
-```
+Depuis la racine du dépôt, ces commandes lisent les fichiers sans les modifier. La première carte est au premier étage avec l’Amulette et la seconde au 25e sans l’Amulette. Le lecteur accepte aussi les images brutes de 832 octets et les cartes dont les blocs sont dispersés. Le CRC IEEE couvre les plages 0 à 55 et 60 à 831 incluses. Il est stocké aux octets 56 à 59, poids fort en premier.
 
-Le lecteur hors ligne fonctionne sans dépendance externe à Python 3. Depuis la racine de la distribution, utiliser par exemple la commande suivante.
+Run these commands from the project root for read-only inspection. The first card should show floor 1 with the Amulet and the second floor 25 without it. The reader accepts raw 832-byte records and fragmented 2 KiB Geolith cards. The IEEE CRC covers bytes 0–55 and 60–831 inclusive. Bytes 56–59 store it in big-endian order.
 
 ```bash
 python3 Sources/lire_carte.py Cartes/Surface.mcr Cartes/Yog.mcr
+python3 Sources/lire_carte.py --en Cartes/Surface.mcr Cartes/Yog.mcr
 ```
 
-La première carte doit donner l’étage 1 avec l’Amulette, la seconde l’étage 25 sans l’Amulette. La position du fichier est l’octet 67 multiplié par 64 dans les cartes de test de 2 048 octets. L’image logique contient 832 octets. Le CRC IEEE porte sur les octets 0 à 55 et 60 à 831 inclus. La somme elle-même occupe les octets 56 à 59, poids fort en premier. La lecture de la première entrée seule ne couvre pas les cartes contenant plusieurs jeux dans un ordre arbitraire.
+## Essais sur le SER5 · SER5 integration tests
+
+**Uniquement dans une copie jetable du banc.** Les tests simulent des retraits, des cartes pleines et des données corrompues. Ne jamais utiliser un répertoire de sauvegardes personnelles. Créer un dossier vide sur le SER5. Y placer les scripts Python, scenarios.txt et CARDS-SHA256.txt de Sources, puis les copies des 34 fichiers .mcr et 21 fichiers .ref de Cartes, tous sous leur nom d’origine au même niveau. Ajouter les trois ROM sous les noms internes du script de construction, le cœur instrumenté privé geo28.so et les BIOS autorisés aes.zip et neogeo.zip. Le banc dépend de cette interface et du nom d’hôte ser5-infra.
+
+**Disposable bench copies only.** Tests intentionally simulate removal, full media and damaged records. Never point them at personal saves. Use a fresh directory on the SER5. Copy the Python scripts, scenarios.txt and CARDS-SHA256.txt from Sources and all 34 .mcr and 21 .ref fixtures from Cartes into that directory, without subdirectories. Add demo.neo, duel.neo, arcade.neo, the private instrumented core geo28.so and your authorized aes.zip and neogeo.zip BIOS files. Integration tests depend on that core interface and the ser5-infra hostname.
+
+```bash
+set -e
+sha256sum -c CARDS-SHA256.txt
+python3 -B audit194.py demo.neo duel.neo arcade.neo
+python3 -B qualifier.py
+python3 -Bu qualifier.py --run
+```
+
+Le [catalogue](Sources/scenarios.txt) fixe l’ordre d’exécution. Certains scénarios fabriquent la carte utilisée par le suivant. Ainsi, persistence précède cold, checks précède pad et le parcours de la graine 36402 précède appel191. Le lanceur crée bilan.txt et un journal par commande. Chaque ligne du [bilan publié](Validation/bilan.txt) se termine par le code de sortie. En cas de reprise, lire la dernière occurrence. Les erreurs ne sont pas effacées.
+
+The [manifest](Sources/scenarios.txt) preserves dependencies between tests. For example, persistence prepares the card for cold, checks precedes pad, and the seed 36402 run prepares the card for appel191. The runner creates a new bilan.txt and a log per scenario. The last number on each [result line](Validation/bilan.txt) is the exit code. For retries use the last occurrence. The scripts drive player 1, observe work RAM and VRAM, and use copies of the virtual card. The options test changes the soft DIP defaults in a volatile ROM copy.
 
 ## Repères du kit de compilation
 
@@ -248,31 +107,13 @@ a3fa745bc84264a9a779532d03a1e1fa58e15c3e5f65a1c2cf93ed2fb34e8c0e  tmp/phare17-r3
 c1ff48bc00ab219830e51c87cfa8d4e819556ec27eba9d5a7c4db2fd5b27a908  tmp/phare17-r31/commun/port/ir68_fps/lib.rs
 f9802b499a0ce1d3dbf1eba1c4f1e9e9c9c900ea7872b65a137c8bf51e6c535f  tmp/phare17-r31/commun/port/ir68_3d/lib.rs
 c800be976eba11e2c2dcf17c4d275f4f617e6e9beee9bf16e32fda243e9f7c03  tmp/phare17-r31/commun/port/ir68_audio/ym2610.asm
-```
-
-## Contrôle du générateur sur l’hôte
-
-Ces deux vérifications fonctionnent dans Sources avec Python 3, sans émulation.
-
-```bash
-python3 -B passages.py
-python3 -B reference.py
-```
-
-Sous IR68-PC, passages.py a contrôlé les graines 1 à 256 puis 0, 65534 et 65535. Sur 4 901 passages et 20 plans déjà complets, 525 ouvertures raccourcissent le trajet vers la sortie. Le gain maximal est de 42 pas dans ce modèle à quatre directions.
-
-reference.py a parcouru les 26 étages pour chacune des graines 1 à 1 024. Il vérifie l’accessibilité des points de jeu et trouve 20 482 plans distincts hors temple, 432 configurations de liaisons et des trajets de 10 à 82 pas entre les deux escaliers. Ces mesures concernent le modèle Python. Les comparaisons entre ce modèle et la ROM sur les parcours joués sont réalisées séparément par checkmap dans Geolith.
-
-Pour le passage du compteur de graine de 00000 à 65535 puis son retour à zéro, les commandes du banc sont les suivantes.
-
-```bash
-python3 -Bu limites.py aes
-python3 -Bu limites.py mvs ram
+46d5dd98c1988b97bfe1b0efcd247a690f8f9133b149b715d45cb19f77155a3d  tmp/phare17-r31/commun/console/packneo.py
+3fe05aa1e56fd115fb4706d2c58f44985d90fe429ad0fdb4fb68d88e6afea8b9  tmp/phare17-r31/commun/port/ir68_codegen/compiler.py
 ```
 
 ## Ressources et provenance
 
-Les 38 fichiers PNG et les 18 bruitages MP3 dans Sources/assets sont identiques octet pour octet aux fichiers de même nom du dossier assets de l’archive de Pixel Dungeon fournie pour ce portage. La licence livrée correspond à LICENSE.txt de cette archive. Les droits de l’œuvre originale sont attribués à Oleg Dolya (Watabou), © 2012–2015. Le portage Neo Geo de décembre 2026 adapte la logique de jeu, les commandes, les écrans, la sauvegarde et le rendu pour IR68.
+Les 38 fichiers PNG et les 29 bruitages MP3 dans Sources/assets sont identiques octet pour octet aux fichiers de même nom du dossier assets de l’archive de Pixel Dungeon fournie pour ce portage. La licence livrée correspond à LICENSE.txt de cette archive. Les droits de l’œuvre originale sont attribués à Oleg Dolya (Watabou), © 2012–2015. Le portage Neo Geo de décembre 2026 adapte la logique de jeu, les commandes, les écrans, la sauvegarde et le rendu pour IR68.
 
 Depuis Sources, vérifier les ressources avant une construction complète avec la commande suivante.
 
@@ -281,3 +122,5 @@ sha256sum -c ASSETS-SHA256.txt
 ```
 
 art.py et atlas.rs convertissent les planches en palettes et tuiles. fx.py traite les bruitages pour le pilote YM2610. Les musiques de la version Android ne font pas partie de cette adaptation.
+
+The [asset directory](Sources/assets/README.md) contains 38 PNG images and 29 sound effects from the original Pixel Dungeon archive. Music and BIOS files are excluded.

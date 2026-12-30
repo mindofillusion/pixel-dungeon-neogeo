@@ -27,8 +27,28 @@ stock29:
  moveq #0,d3
  move.b (a1,d4.w),d3
  sub.w d3,d0
+ bmi.s .empty
+ moveq #0,d1
+ move.b 278(a0),d1
+ lsr.w d4,d1
+ btst #0,d1
+ beq.s .dagger
+ subq.w #1,d0
+.dagger:
+ btst #2,d1
+ beq.s .mace
+ subq.w #1,d0
+.mace:
+ btst #4,d1
+ beq.s .done
+ subq.w #1,d0
+.done:
+ tst.w d0
+.empty:
  rts
 validate29:
+ jsr validate140.l
+ bne.s .bad
  moveq #1,d4
  bsr stock29
  bmi.s .bad
@@ -43,6 +63,10 @@ validate29:
 choose29:
  move.w S+116,d4
  sub.w #28,d4
+ cmpi.w #180,d4
+ blo.s .index140
+ sub.w #180,d4
+.index140:
  move.w seed,d2
  eor.w d4,d2
  and.w #1,d2
@@ -59,50 +83,13 @@ use29:
  tst.w d2
  beq.s .teleport
  bsr reveal10
+ bsr map143
  move.w #269,d0
  bra.w .consume
 .teleport:
- tst.w boss5
- bne.w .blocked
- cmpi.w #26,depth
- beq.w .blocked
- tst.w amulet
- bne.w .blocked
- ; Ne pas perturber le tirage du combat ni celui de la generation.
- moveq #0,d0
- move.w seed,d0
- add.w depth,d0
- add.w player,d0
- add.w d3,d0
- divu.w #9,d0
- swap d0
- add.w d0,d0
- lea centres(pc),a0
- lea terrain,a1
- moveq #8,d1
-.scan:
- move.w (a0,d0.w),d2
- cmp.w player,d2
- beq.s .skip
- cmp.w pos27,d2
- beq.s .skip
- cmpi.b #1,(a1,d2.w)
- bne.s .skip
- cmp.w mobs,d2
- beq.s .skip
- cmp.w mobs+2,d2
- beq.s .skip
- cmp.w mobs+4,d2
- beq.s .skip
- cmp.w mobs+6,d2
+ bsr destination144
+ tst.w d2
  bne.s .jump
-.skip:
- addq.w #2,d0
- cmpi.w #18,d0
- blo.s .again
- moveq #0,d0
-.again:
- dbra d1,.scan
 .blocked:
  move.w #271,d0
  bra.s refuse29
@@ -162,6 +149,16 @@ overlay29:
  beq.s .show
  addq.w #1,d0
  add.w d2,d0
+ tst.w d2
+ bne.s .show
+ tst.w d5
+ beq.s .show
+ bsr choose29
+ bsr destination144
+ move.w #538,d0
+ tst.w d2
+ bne.s .show
+ move.w #271,d0
 .show:
  lea panel+160,a1
  bsr line7
@@ -171,3 +168,104 @@ overlay29:
 .end:
  rts
 
+
+; M143. La magie révèle les secrets. Les cartes des boutiques gardent
+; l'effet de plan seul. Les états 1 et 2 des dalles restent intacts.
+map143:
+ tst.w boss5
+ bne.s .end
+ cmpi.w #21,depth
+ beq.s .end
+ cmpi.w #26,depth
+ beq.s .end
+ move.w d4,-(sp)
+ tst.w wall25
+ beq.s .traps
+ bsr open25
+.traps:
+ jsr record4.l
+ tst.b 5(a0)
+ bne.s .next
+ move.b #1,5(a0)
+.next:
+ tst.b 6(a0)
+ bne.s .ready
+ move.b #1,6(a0)
+.ready:
+ bsr traps4
+ move.w (sp)+,d4
+.end:
+ rts
+
+; M144. Même recherche pour la marque T et la lecture. d3 nombre lu.
+destination144:
+ tst.w boss5
+ bne.w .blocked
+ cmpi.w #26,depth
+ beq.w .blocked
+ tst.w amulet
+ bne.w .blocked
+ ; Ne pas perturber le tirage du combat ni celui de la generation.
+ moveq #0,d0
+ move.w seed,d0
+ add.w depth,d0
+ add.w player,d0
+ add.w d3,d0
+ divu.w #9,d0
+ swap d0
+ add.w d0,d0
+ lea centres(pc),a0
+ lea terrain,a1
+ moveq #8,d1
+.scan:
+ move.w (a0,d0.w),d2
+ cmp.w player,d2
+ beq.s .skip
+ cmp.w pos27,d2
+ beq.s .skip
+ cmpi.b #1,(a1,d2.w)
+ bne.s .skip
+ cmp.w mobs,d2
+ beq.s .skip
+ cmp.w mobs+2,d2
+ beq.s .skip
+ cmp.w mobs+4,d2
+ beq.s .skip
+ cmp.w mobs+6,d2
+ bne.s .jump
+.skip:
+ addq.w #2,d0
+ cmpi.w #18,d0
+ blo.s .again
+ moveq #0,d0
+.again:
+ dbra d1,.scan
+.blocked:
+ moveq #0,d2
+.jump:
+ rts
+
+target144:
+ cmpi.w #28,S+116
+ blo.s .end
+ cmpi.w #29,S+116
+ bhi.s .end
+ bsr choose29
+ tst.w d0
+ beq.s .end
+ tst.w d3
+ beq.s .end
+ tst.w d2
+ bne.s .end
+ bsr destination144
+ tst.w d2
+ beq.s .end
+ move.w d2,d0
+ and.w #30,d0
+ and.w #$3c0,d2
+ lsr.w #1,d2
+ add.w d2,d0
+ lea mapbuf,a0
+ move.w #$5054,(a0,d0.w)
+.end:
+ rts

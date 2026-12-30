@@ -42,7 +42,7 @@ monsters:
  blo.s .usual51
  cmpi.w #24,depth
  bhi.s .usual51
- bsr shoot51
+ jsr shoot51.l
  tst.w hp
  beq.w .end51
  bra.w .next
@@ -51,8 +51,38 @@ monsters:
  beq.w .next
  lea vision,a1
  tst.b (a1,d3.w)
+ bne.s .visible191
+ ; En défi, les survivants hors champ rejoignent le point d'arrivée.
+ tst.w amulet
  beq.w .next
- bsr wake49
+ tst.w hard
+ beq.w .next
+ cmpi.b #10,layout34
+ blo.w .next
+ jsr wake49.l
+ bne.w .next
+ lea call191.l,a0
+ moveq #0,d0
+ move.b (a0,d3.w),d0
+ beq.w .next
+ moveq #-32,d2
+ cmpi.w #1,d0
+ beq.s .try191
+ moveq #32,d2
+ cmpi.w #2,d0
+ beq.s .try191
+ moveq #-1,d2
+ cmpi.w #4,d0
+ beq.s .try191
+ moveq #1,d2
+.try191:
+ bsr canwalk
+ bne.w .next
+ cmp.w player,d2
+ beq.w .next
+ bra.w .move
+.visible191:
+ jsr wake49.l
  bne.w .next
  move.w player,d4
  move.w d3,d0
@@ -156,6 +186,25 @@ monsters:
  move.w #2,mode
  rts
 .pursue:
+ ; M121. Vol en diagonale, sans franchir deux angles fermes.
+ bsr flying122
+ bne.s .axes
+ tst.w d5
+ beq.s .axes
+ tst.w d6
+ beq.s .axes
+ move.w d5,d2
+ bsr canwalk
+ beq.s .flight
+ move.w d6,d2
+ bsr canwalk
+ bne.s .axes
+.flight:
+ move.w d5,d2
+ add.w d6,d2
+ bsr canwalk
+ beq.s .move
+.axes:
  ; Priorité à l'axe le plus long, puis essai du second.
  lsl.w #5,d1
  cmp.w d4,d1
@@ -167,15 +216,74 @@ monsters:
  beq.s .move
  move.w d6,d2
  bsr canwalk
+ beq.s .move
+ bsr flank123
  bne.s .next
 .move:
  bsr crab17
+ bsr flying122
+ beq.s .next
+ bsr snare113
  bsr mob27
+ tst.w hp
+ ble.w revive
 .next:
  addq.l #2,a4
  dbra d7,.m
 .end51:
  rts
+; M123. Le gnoll aligne peut contourner un obstacle par un flanc
+; qui offre aussi une case d'avance. Aucune diagonale gratuite.
+flank123:
+ cmpi.w #3,depth
+ bne.s .no
+ tst.w d6
+ bne.s .no
+ tst.w d7
+ bne.s .direction
+ tst.w mimic23
+ bne.s .no
+.direction:
+ moveq #1,d4
+ move.w d5,d0
+ and.w #1,d0
+ beq.s .first
+ moveq #32,d4
+.first:
+ bsr.s .test
+ beq.s .yes
+ neg.w d4
+.test:
+ move.w (a4),d3
+ move.w d4,d2
+ bsr canwalk
+ bne.s .no
+ move.w d2,d3
+ move.w d5,d2
+ bsr canwalk
+ bne.s .no
+ move.w d3,d2
+ move.w (a4),d3
+ moveq #0,d0
+.yes:
+ rts
+.no:
+ moveq #1,d0
+ rts
+
+; Z si chauve-souris. Le quatrième emplacement peut être un mimique.
+flying122:
+ cmpi.w #2,region5
+ bne.s .end
+ tst.w d7
+ bne.s .yes
+ tst.w mimic23
+ rts
+.yes:
+ moveq #0,d0
+.end:
+ rts
+
 canwalk:
  tst.w d2
  beq.s .no
@@ -185,6 +293,8 @@ canwalk:
  cmp.b #4,d0
  beq.s .no
  cmp.b #5,d0
+ beq.s .no
+ cmp.b #12,d0
  beq.s .no
  cmp.w entrance,d2
  beq.s .no
@@ -249,7 +359,7 @@ update:
 .still:
  cmpi.w #4,mode
  beq.s .menu
- bsr archive53
+ jsr archive53.l
 .menu:
  bsr prepare
  tst.w pending6

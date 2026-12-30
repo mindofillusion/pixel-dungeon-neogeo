@@ -80,6 +80,64 @@ rays64:
 .end:
  rts
 
+; M161. Treize cellules autour du joueur. Sol visible uniquement.
+halo161:
+ bsr lamp64
+ cmpi.w #2,d0
+ blt.s .end
+ move.w player,d6
+ move.w d6,d7
+ and.w #31,d6
+ lsr.w #5,d7
+ sub.w baseX,d6
+ sub.w baseY,d7
+ lea buffer,a1
+ lea offsets161(pc),a0
+ moveq #12,d5
+.loop:
+ move.w (a0)+,d1
+ move.w (a0)+,d2
+ add.w d6,d1
+ cmpi.w #21,d1
+ bhs.s .next
+ add.w d7,d2
+ cmpi.w #13,d2
+ bhs.s .next
+ mulu.w #52,d1
+ lsl.w #2,d2
+ add.w d2,d1
+ cmpi.l #$0066cd00,(a1,d1.w)
+ bne.s .next
+ move.w #$6700,2(a1,d1.w)
+.next:
+ dbra d5,.loop
+.end:
+ rts
+offsets161:
+ dc.w 0,-2,-1,-1,0,-1,1,-1,-2,0,-1,0,0,0,1,0,2,0,-1,1,0,1,1,1,0,2
+
+; M162. Palette réservée au sol chaud, huit ambiances sans changement de tuile.
+flicker162:
+ cmpi.w #22,depth
+ blo.s .end
+ move.w ticks,d0
+ and.w #7,d0
+ bne.s .end
+ bsr lamp64
+ cmpi.w #2,d0
+ blt.s .end
+ move.w ticks,d0
+ and.w #56,d0
+ lsl.w #2,d0
+ lea $50db0.l,a0
+ adda.w d0,a0
+ lea $400ce0.l,a1
+ rept 8
+ move.l (a0)+,(a1)+
+ endr
+.end:
+ rts
+
 overlay64:
  tst.w mode
  bne.s .end
@@ -88,6 +146,13 @@ overlay64:
  bmi.s .end
  cmpi.w #1,d0
  bhi.s .on
+ tst.w english170
+ beq.s .dark177
+ move.l #$40444041,panel+66
+ move.l #$4052404b,panel+70
+ move.l #$40204020,panel+74
+ rts
+.dark177:
  move.l #$404f404d,panel+66
  move.l #$40424052,panel+70
  move.l #$40454020,panel+74

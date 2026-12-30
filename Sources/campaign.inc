@@ -163,6 +163,12 @@ take5:
  clr.w acid
  bsr route5
  moveq #68,d0
+ tst.w hard
+ beq.s .notify192
+ cmpi.b #10,layout34
+ blo.s .notify192
+ move.w #585,d0
+.notify192:
  bra.w notice4
 .taken:
  moveq #71,d0
@@ -206,20 +212,39 @@ reward5:
 
 ; Champ de directions vers la remontée. File de 1024 mots, chaque case
 ; est insérée au plus une fois. La logique Rust exécute les pas ordinaires.
+call191 equ $106c00
 route5:
  tst.w amulet
  beq.w .end
  move.b d0,$300001
+ tst.w hard
+ beq.s .hero
+ cmpi.b #10,layout34
+ blo.s .hero
+ tst.w boss5
+ bne.s .hero
+ move.l mobs,d0
+ or.l mobs+4,d0
+ beq.s .hero
+ ; L'appel part de l'escalier par lequel le héros remonte.
+ lea call191,a1
+ move.w exitpos,d0
+ bsr.s .fill
+.hero:
  lea $106000,a1
+ move.w entrance,d0
+.fill:
+ move.w d0,-(sp)
+ move.l a1,-(sp)
  move.w #255,d0
 .zero:
  clr.l (a1)+
  dbra d0,.zero
- lea $106000,a1
+ movea.l (sp)+,a1
  lea $106400,a2
  move.l a2,a3
  lea terrain,a4
- move.w entrance,d0
+ move.w (sp),d0
  move.w d0,(a3)+
  move.b #16,(a1,d0.w)
 .loop:
@@ -245,7 +270,7 @@ route5:
  bsr.s .visit
  bra.s .loop
 .stop:
- move.w entrance,d0
+ move.w (sp)+,d0
  clr.b (a1,d0.w)
 .end:
  rts
@@ -264,6 +289,14 @@ route5:
 peaceful5:
  rts
 bosslabel5:
+ tst.w english170
+ beq.s .names177
+ cmpi.w #4,boss5
+ bne.s .names177
+ move.l #$004b004e,(a0)+
+ move.w #$0047,(a0)+
+ rts
+.names177:
  lea names5(pc),a1
  move.w boss5,d0
  mulu.w #6,d0

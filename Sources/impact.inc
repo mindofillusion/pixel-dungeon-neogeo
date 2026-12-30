@@ -58,7 +58,7 @@ impact53:
  beq.s .blank
  move.w #$0091,(a0)+
  move.w #$0030,d1
- bsr decimal
+ jsr decimal.l
  bra.s .health
 .blank:
  move.l #$10201020,(a0)+
@@ -69,12 +69,12 @@ impact53:
  bmi.s .plus
  move.w #$302d,(a0)+
  move.w #$3030,d1
- bra.w decimal
+ jmp decimal.l
 .plus:
  neg.w d0
  move.w #$202b,(a0)+
  move.w #$2030,d1
- bra.w decimal
+ jmp decimal.l
 .zero:
  move.l #$10201020,(a0)+
  move.w #$1020,(a0)+

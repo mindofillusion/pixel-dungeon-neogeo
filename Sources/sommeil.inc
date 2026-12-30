@@ -39,6 +39,13 @@ wake49:
  sub.w d7,d1
  btst d1,d0
  beq.s .awake
+ tst.w amulet
+ beq.s .base191
+ tst.w hard
+ beq.s .base191
+ cmpi.b #10,layout34
+ bhs.s .wake
+.base191:
  tst.w S+42
  beq.s .near
  cmp.w S+56,d3

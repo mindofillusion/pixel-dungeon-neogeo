@@ -44,9 +44,32 @@ locate43:
  move.w d4,(a3,d2.w)
  bra.w .next
 .live49:
+ cmpi.w #108,d3
+ blo.s .rat163
+ cmpi.w #109,d3
+ bhi.s .rat163
+ sub.w #108,d3
+ add.w d3,d3
+ add.w #3438,d3
+ bra.s .animated152
+.rat163:
+ cmpi.w #22,d3
+ bne.s .plain152
+ cmpi.w #2,d7
+ bne.s .plain152
+ cmpi.b #5,quest21
+ bne.s .plain152
+ cmpi.w #2,depth
+ bne.s .plain152
+ move.w #3434,(a3,d2.w)
+ move.w #$fb00,2(a3,d2.w)
+ move.w #3264,d3
+ bra.s .animated152
+.plain152:
  add.w d3,d3
  move.w (a2,d3.w),d3
  beq.w .next
+.animated152:
  addq.w #1,d0
  lsl.w #6,d0
  add.w d1,d1
@@ -69,11 +92,27 @@ animate43:
  lea seq43.l,a0
  adda.w d1,a0
  lea slots43,a1
- moveq #0,d2
 .loop:
+ moveq #0,d2
  move.w (a1)+,(a5)
  move.w (a1)+,d3
+ cmpi.w #3438,d3
+ blo.s .seq163
+ move.w d3,d2
+ moveq #0,d4
+ move.w ticks,d4
+ divu.w #90,d4
+ swap d4
+ cmpi.w #60,d4
+ blo.s .send152
+ addq.w #1,d2
+ bra.s .send152
+.seq163:
  move.b (a0,d3.w),d2
+ cmpi.w #3264,d3
+ blo.s .send152
+ add.w #3434,d2
+.send152:
  move.w d2,2(a5)
  dbra d0,.loop
 .end:

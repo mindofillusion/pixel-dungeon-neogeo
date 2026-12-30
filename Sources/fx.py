@@ -3,7 +3,8 @@ from pathlib import Path
 import os,sys,struct,subprocess,runpy
 root=Path(os.environ['PD_ASSETS'])
 encode=runpy.run_path(str(Path(sys.argv[1])/'ir68_audio.py'))['encode_pcm']
-sounds="step water door_open click hit gold blast trap drink death descend item alert miss unlock zap shatter bones".split()
+sounds="step water door_open click hit gold blast trap drink death descend item alert miss unlock zap shatter bones eat read plant teleport secret mimic ghost burning lightning rocks puff".split()
+assert len(sounds)<=29, 'IR68 R31 accepts 29 ADPCM-A commands, IDs 32 through 60'
 m=bytearray(Path("driver.bin").read_bytes())
 assert len(m)<=0x700
 m.extend(bytes(0x800-len(m)))

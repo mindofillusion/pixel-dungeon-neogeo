@@ -74,6 +74,12 @@ alert39:
  tst.b (a0,d0.w)
  beq.s .end
  move.w #321,d0
+ cmpi.w #3,boss5
+ bne.s .count146
+ tst.b gas12
+ beq.s .count146
+ move.w #542,d0
+.count146:
  sub.w pump,d0
  lea panel+240,a1
  bra.w line7

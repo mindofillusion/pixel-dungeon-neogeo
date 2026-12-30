@@ -9,7 +9,7 @@ def poses(key,label):
   go(1,key if i<3 else 0)
   tile,attr=struct.unpack('<HH',C.string_at(d.vram()+2*1408,4))
   idx=tile-(3271+50*j)
-  assert 0<=idx<10 and attr>>8 in ([21,101] if j==0 else [221+8*j]),(j,idx,attr>>8)
+  assert 0<=idx<10 and attr>>8 in ([21,101] if j==0 else [221+8*j,102]),(j,idx,attr>>8)
   if idx not in seq and idx>=2:snap(str(j)+label+str(idx))
   seq.append(idx)
  print(j,label,seq)

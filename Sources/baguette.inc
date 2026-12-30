@@ -27,7 +27,7 @@ talk35:
 .offer:
  move.w #22,S+116
  move.w #1,dirty
- bra.w update
+ jmp update.l
 
 pick35:
  move.b #2,craft35
@@ -45,11 +45,6 @@ reward35:
  bra.w spend21
 
 magic35:
- cmpi.b #3,craft35
- bne.s .green
- addq.w #2,d0
- rts
-.green:
  cmpi.b #4,craft35
  bne.s .end
  addq.w #2,hp
