@@ -1,6 +1,8 @@
 ; M18. Sept lignes FIX dans le volet libre du sac. Calcul hors VBlank.
 inventory18 equ $104900
 bag18:
+ cmpi.w #220,S+116
+ bhs.w show205
  cmpi.w #200,S+116
  bhs.w .normal38
  cmpi.w #180,S+116

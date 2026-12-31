@@ -43,6 +43,7 @@ spring19:
  move.w #198,d0
  rts
 .fire:
+ record205 4,#1
  subq.w #1,hp
  move.w #603,pending201
  move.w #3,burn19
@@ -50,6 +51,7 @@ spring19:
  rts
 .shock:
  move.w #604,pending201
+ record205 5,#4
  subq.w #4,hp
  move.w #197,d0
  rts
@@ -204,6 +206,7 @@ tick19:
  beq.s .fire
  move.w #595,pending201
  subq.w #1,poison19
+ record205 0,#1
  subq.w #1,hp
  move.w #9,hurt
 .fire:
@@ -225,6 +228,7 @@ tick19:
  move.w #596,pending201
 .burn201:
  subq.w #1,burn19
+ record205 1,#1
  subq.w #1,hp
  move.w #9,hurt
 .done:

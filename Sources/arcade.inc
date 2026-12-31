@@ -326,6 +326,7 @@ menu7:
 erase7:
  clr.w idle7
  clr.w timer7
+ jsr clear205.l
  lea campaign,a0
  lea slot,a1
  lea checkpoint,a2

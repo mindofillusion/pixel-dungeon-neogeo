@@ -186,6 +186,7 @@ monsters:
  beq.w .next
  bsr hit23
  move.w #601,pending201
+ record205 43,d0
  sub.w d0,hp
  bhi.s .next
  clr.w hp

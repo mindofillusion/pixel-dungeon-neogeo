@@ -19,7 +19,7 @@ skill68:
  bne.w fail68
  sub.w #90,d0
  cmpi.w #39,d0
- bhi.s fail68
+ bhi.w fail68
  divu.w #10,d0
  add.w d0,d0
  lea steps68(pc),a0
@@ -47,6 +47,7 @@ pay68:
  moveq #0,d1
  move.w hp,d1
  divu.w #3,d1
+ record205 13,d1
  sub.w d1,hp
  bra.w spend21
 steps68: dc.w -32,32,-1,1

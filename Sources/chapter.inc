@@ -160,6 +160,7 @@ chapterturn:
 .burn:
  move.w #597,pending201
  subq.w #1,acid
+ record205 2,#1
  subq.w #1,hp
 .act:
  tst.w hp
@@ -469,6 +470,7 @@ gooturn:
  moveq #1,d2
 .guarded:
  move.w #9,hurt
+ record205 40,d2
  sub.w d2,hp
  ble.w revive
 .done:

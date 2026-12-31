@@ -80,6 +80,8 @@ overlay130:
  cmpi.w #1,mode
  bne.s .end
  move.w S+116,d0
+ cmpi.w #220,d0
+ bhs.s .end
  cmpi.w #200,d0
  blo.s .end
  cmpi.w #208,d0

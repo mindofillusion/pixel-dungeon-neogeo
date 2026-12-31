@@ -214,7 +214,7 @@ destination144:
  divu.w #9,d0
  swap d0
  add.w d0,d0
- lea centres(pc),a0
+ lea centres.l,a0
  lea terrain,a1
  moveq #8,d1
 .scan:

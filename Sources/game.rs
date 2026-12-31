@@ -431,6 +431,10 @@ pub unsafe extern "C" fn ir68_frame() {
         else if press & 10 != 0 { p(58,10+((g(58)-9)&3)); }
         return;
     }
+    if mode == 1 && g(58)>=220 {
+        if press & 240 != 0 { p(58,g(58)-170); refresh(); }
+        return;
+    }
     if mode == 1 && g(58)>=208 {
         if press & 32 != 0 { p(58,g(58)-180); }
         else if press & 16 != 0 { p(59,50); }
@@ -497,6 +501,7 @@ pub unsafe extern "C" fn ir68_frame() {
     }
     if mode == 1 && g(58)>=50 {
         if press & 160 != 0 { p(58,g(58)-(if g(58)>=60 {30} else {20})); refresh(); }
+        else if press & 16 != 0 && g(58)<60 { p(58,g(58)+170); refresh(); }
         else if press & 16 != 0 && g(58)>=60 && rd(0x1020b5 as *const u8)>=4 { p(58,g(58)+20); refresh(); }
         else if press & 64 != 0 { p(58,g(58)+90);refresh(); }
         else if press & 15 != 0 { p(58,if g(58)>=60 {g(58)-10} else {g(58)+10}); refresh(); }

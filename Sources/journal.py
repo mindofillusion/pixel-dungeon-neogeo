@@ -15,7 +15,9 @@ def journal(label,first):
  print(label,book)
  assert book[0]=='MISSIONS' and book[2]==first and book[3:6]==['.'*14]*3
  snap(label)
- tap(16);tap(4);assert state()[58]==q+30
+ tap(16);assert state()[58]==q+190
+ tap(32);assert state()[58]==q+20 and rows()==book
+ tap(4);assert state()[58]==q+30
  tap(8);assert state()[58]==q+20 and rows()==book
  tap(128);assert state()[58]==q
  tap(128);tap(32);assert state()[58]==q

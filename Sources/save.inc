@@ -303,6 +303,7 @@ manage:
  bne.w invalid
  bsr consistency6
  bne.w invalid
+ jsr clear205.l
  lea campaign,a1
  bsr copy3
  move.w job,S+120

@@ -361,7 +361,8 @@ for mask in range(16):
    font[(128+mask)*32+[16,24,0,8][x//2]+y]|=v<<(4*(x&1))
 Path("s1.bin").write_bytes(font)
 scene=bytearray();pals=[]
-def scene73(data,cols):
+late205=bytearray()
+def scene73(data,cols,late=False):
  # Regrouper les nuanciers sans changer les indices deja affectes.
  for i,group in enumerate(pals):
   if len(set(group).union(cols))<=15:break
@@ -371,7 +372,10 @@ def scene73(data,cols):
  p=(list(range(104,144))+list(range(6,16))+list(range(24,32))+[251])[i]
  mapping=[0]+[group.index(c)+1 for c in cols]
  palette(p,group)
- scene.extend(struct.pack('>HB',len(raw)//256,p));raw.extend(mapping[x] for x in data)
+ # Append extra panels after existing animation indices in the C ROM.
+ dest=late205 if late else raw
+ scene.extend(struct.pack('>HB',(6426 if late else 0)+len(dest)//256,p))
+ dest.extend(mapping[x] for x in data)
 def panels175(en):
  global txt,note,im,d
  start=len(scene)
@@ -466,8 +470,10 @@ def panels175(en):
  EFFECTS|TURNS LEFT|A NOTES|B OR C BACK
  NOTES|KNOWN EFFECTS|A PLANTS|B OR C BACK
  PLANTS|STAND STILL TO GUARD|B OR C BACK|'''.splitlines()]
- assert len(foot73)==21
- for lines in foot73:
+ foot73.append(('DAMAGE','NEWEST FIRST','A OR B BACK','') if en else
+               ('DEGATS','RECENTS EN HAUT','A OU B RETOUR',''))
+ assert len(foot73)==22
+ for index205,lines in enumerate(foot73):
   im=bag73.copy();d=ImageDraw.Draw(im)
   for k,line in enumerate(lines):
    assert len(line)<=20
@@ -475,7 +481,7 @@ def panels175(en):
   for x in range(10,19):
    for y in range(8,12):
     data,cols=convert(im.crop((x*16,y*16,x*16+16,y*16+16)))
-    scene73(data,cols)
+    scene73(data,cols,index205>=21)
 panels175(False)
 # M91. Quatre vues du meme ecran, un transfert ordinaire a chaque changement.
 def title170(selected,en):
@@ -666,6 +672,8 @@ for step in range(4):
 # Terrain.INACTIVE_TRAP = 23. One shared palette for the spent plate.
 assert not any(pal[142*32:143*32])
 sprite(part(tiles,23),142)
+assert len(raw)==6426*256 and len(late205)==72*256
+raw.extend(late205)
 Path('c.raw').write_bytes(raw)
 Path('pal.bin').write_bytes(pal)
 # Suite de rayons dirigés vers le bord d'un carré de rayon 7. Tout
@@ -923,7 +931,7 @@ msg.extend([('ANNEAU MAUDIT   TIR +3   FAIM +1',3),('GARDER TON ANNEAU ET RECEVO
 assert len(msg)==363
 msg.extend([('A ACHAT   B SORTIR   D PURIFIER',1),('LEVER LA MALEDICTION POUR 30 OR',0),('TIR +3   FAIM NORMALE   A OUI   B NON',2),('ANNEAU PURIFIE   TIR +3',2),('PURIFICATION   30 OR NECESSAIRES',3)])
 assert len(msg)==368
-msg.extend([('JOURNAL   MISSIONS ACCEPTEES',2),('B OU D   RETOUR AUX RACCOURCIS',1)])
+msg.extend([('JOURNAL   MISSIONS ACCEPTEES',2),('A DEGATS   C EFFETS   B OU D RETOUR',1)])
 book58=[
  ('MISSIONS',0),('----------------',4),('ETAGE / OBJECTIF',5),('..............',4),
  ('02 ROSE CENTRE',1),('02 QUATRE RATS',1),('02 AU FANTOME',0),('02 ARME +1',2),('02 ARMURE +1',2),
@@ -937,7 +945,7 @@ book58.extend([('EQUIPEMENT',0),('ARME +0 ARMURE+0',1),('FORGE   AUCUNE',4),('LA
  ('FAIM +1 PAR TOUR',3),('BOUTIQUE  30 OR',0),('TIR BONUS +0',1)])
 assert len(book58)==41
 book58.extend([('A ARMURE ROYALE',2),('ARMURE ROYALE',0),('GUERRIER',1),('MAGE',1),('VOLEUR',1),('CHASSEUSE',1),('COUT    00 PV   ',3),('GARDE +1',2),('AU CONTACT',1),('APRES   00 PV   ',2),('B EQUIPEMENT',1),('PV INSUFFISANTS',3),('3 PV MINIMUM',3)])
-msg[369]=('STICK EQUIPEMENT   B OU D RETOUR',1)
+msg[369]=('A DEGATS   STICK EQUIPEMENT   B RETOUR',1)
 msg.extend([('OBJETS EQUIPES   BONUS PERMANENTS',2),('STICK MISSIONS   B OU D RETOUR',1)])
 assert len(book58)==54
 book58.extend([('EFFETS EN TOURS',0),('VUE 00  GAZ 00  ',2)])
@@ -1155,6 +1163,7 @@ msg.extend([(s,3) for s in (
  'POISON ET BRULURE  -2 PV',
  'PIEGE A POISON   4 TOURS',
  '')])
+msg.extend([('SIX DERNIERES PERTES DE PV',2),('A OU B   RETOUR AU JOURNAL',1)])
 fx=bytearray(len(msg))
 fx[474]=33
 fx[466:469]=bytes([39])*3

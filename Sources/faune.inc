@@ -104,6 +104,7 @@ burst17:
  bsr dist12
  cmpi.w #1,d0
  bhi.s .end
+ record205 6,#2
  subq.w #2,hp
  move.w #9,hurt
  move.w #189,msg
@@ -139,6 +140,7 @@ fall125:
  bsr dist12
  cmpi.w #1,d0
  bhi.s .notice
+ record205 6,#2
  subq.w #2,hp
  move.w #9,hurt
  move.w #488,d4

@@ -52,7 +52,7 @@ select30:
 .rest:
  cmpi.w #13,d0
  beq.w sleep14
- bra.w update
+ jmp update.l
 actions30: dc.b 16,28,24,14,22,7,13,9
 
 overlay30:
@@ -61,6 +61,15 @@ overlay30:
  move.w S+116,d0
  cmpi.w #30,d0
  blo.w .end
+ cmpi.w #220,d0
+ blo.s .normal205
+ move.w #608,d0
+ lea panel+160,a1
+ bsr line7
+ move.w #609,d0
+ lea panel+240,a1
+ bra.w line7
+.normal205:
  cmpi.w #180,d0
  blo.s .prior83
  move.w #444,d0

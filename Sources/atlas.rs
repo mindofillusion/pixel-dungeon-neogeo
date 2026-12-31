@@ -19,7 +19,7 @@ fn main() {
             v.extend(w.to_be_bytes())
         }
     }
-    let panels = v.split_off(v.len()-7392);
+    let panels = v.split_off(v.len() - (4 * 273 + 22 * 36) * 4);
     fs::write("panelsen.bin", panels).unwrap();
     let english = v.split_off(v.len()-4368);
     fs::write("heroesen.bin", english).unwrap();

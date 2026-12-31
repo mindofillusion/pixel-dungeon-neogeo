@@ -58,6 +58,7 @@ shoot51:
  beq.s .cancel
  move.w #9,hurt
  move.w #346,msg
+ record205 12,d0
  sub.w d0,hp
  bhi.s .notice
  clr.w hp

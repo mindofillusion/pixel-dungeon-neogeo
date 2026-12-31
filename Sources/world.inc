@@ -108,6 +108,7 @@ generate:
  move.b d0,$300001
  cmpi.w #3,request
  bne.w .keep
+ jsr clear205.l
  clr.w failcard
  lea campaign,a0
  move.w #207,d0

@@ -8,7 +8,7 @@ footer73:
  cmpi.w #80,d0
  bhs.s .armor
  cmpi.w #70,d0
- bhs.s .guide
+ bhs.w .guide
  cmpi.w #60,d0
  bhs.s .gear
  cmpi.w #50,d0
@@ -21,6 +21,11 @@ footer73:
  move.b (a0,d0.w),d0
  bra.s .strip
 .armor:
+ cmpi.w #220,d0
+ blo.s .engraving205
+ moveq #21,d0
+ bra.s .strip
+.engraving205:
  cmpi.w #208,d0
  blo.s .below140
  moveq #8,d0

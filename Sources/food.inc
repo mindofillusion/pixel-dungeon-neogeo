@@ -120,6 +120,7 @@ hunger9:
  blo.s .end
  sub.w #10,pain9
  move.w #602,pending201
+ record205 3,#1
  subq.w #1,hp
  moveq #58,d0
  bra.w notice4

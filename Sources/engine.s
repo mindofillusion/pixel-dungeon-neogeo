@@ -1,4 +1,12 @@
     org $30000
+; Source, amount before deduction. Keep the original SUB flags.
+record205 macro
+ movem.l d0-d2/a0,-(sp)
+ move.w \2,d1
+ moveq #\1,d0
+ jsr loss205.l
+ movem.l (sp)+,d0-d2/a0
+ endm
 swing31 equ $100460
 flight32 equ $100462
 target32 equ $100464
@@ -126,6 +134,7 @@ step:
     include "feedback201.inc"
     include "compact203.inc"
     include "clock204.inc"
+    include "history205.inc"
     ifd DUEL
 duelstart:
     incbin "finale.ref"
