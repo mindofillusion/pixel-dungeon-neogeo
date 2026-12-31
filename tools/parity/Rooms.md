@@ -41,7 +41,26 @@ Le flux Java complet occupe 38 192 136 octets et son empreinte SHA-256 est `416e
 
 La colonne boutique inclut les cas sans paire. Dans l’original, Dungeon.shopOnLevel concerne les étages 6, 11 et 16. La ligne à 6 pour la boutique est donc un essai de contrainte supplémentaire. La campagne Neo Geo conserve aussi un magasin au 21. Les états du tableau sont des entrées du banc. Ils ne désignent pas des parties M206 bloquées.
 
-**Décision pour la suite**. Conserver le rejet de plans de RegularLevel.build. Alimenter une nouvelle tentative depuis le flux de génération indépendant du combat et du butin. Mesurer le pire nombre de tentatives avec les chemins, les boutiques et les salles spéciales en place avant de fixer une borne. Vérifier ensuite les 65 536 graines à chacune des 26 profondeurs du nouveau générateur. L’audit de [la campagne existante](../../Sources/exhaustif.py) porte sur un autre générateur.
+### Relancer le découpage sans changer la graine de partie
+
+[Level.create](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/levels/Level.java) relance la construction quand elle échoue. Pour évaluer le coût de ce choix sur Neo Geo, le mode `--retry` de [l’outil d’analyse](access.py) lit l’état final de chaque découpage refusé et l’utilise comme état initial de la tentative suivante. Il n’ajoute aucun tirage. Le graphe des rejets permet de détecter un cycle avant de conclure à une borne finie. Le [test automatisé](test_access.py) inclut une boucle sur place, un cycle à deux états, une boutique qui couperait le trajet et un raccourci qui rend les escaliers trop proches.
+
+| Minimum et condition | Un essai | Deux essais | Trois essais | Exemple du cas le plus long |
+|---|---:|---:|---:|---|
+| 7, escaliers | 65 535 | 1 | 0 | 21 339 → 40 918 |
+| 7, avec boutique | 65 532 | 4 | 0 | 3 125 → 2 110 |
+| 6, escaliers | 65 496 | 40 | 0 | 395 → 61 110 |
+| 6, avec boutique | 65 314 | 221 | 1 | 28 149 → 23 413 → 35 929 |
+
+[Résultats de l’analyse sur SER5](../../Validation/M206/diagnostics/retry207.log) · [Contrôle des cartouches](../../Validation/M206/diagnostics/proof206.txt)
+
+Chaque ligne porte sur les mêmes 65 536 états pour son minimum. On compte la tentative initiale. La quatrième ligne est un essai de contrainte supplémentaire. Le nombre d’essais n’a pas à être sauvegardé si l’étage se régénère depuis le même état local avec la même version des règles. Les 156 octets réservés de M6 restent libres. Aucun de ces compteurs n’est encore utilisé dans la ROM jouable.
+
+Cette simulation sur ordinateur rejette seulement les impossibilités géométriques avant de tirer des salles. Dans le jeu Java, le choix des salles et les essais infructueux peuvent déjà avoir consommé des nombres aléatoires. Le nombre maximal de trois ne s’applique donc ni au jeu Java ni à la future génération complète.
+
+### Prochaine étape
+
+Conserver le rejet de plans de RegularLevel.build. Alimenter une nouvelle tentative depuis le flux de génération indépendant du combat et du butin. Mesurer le pire nombre de tentatives avec les chemins, les boutiques et les salles spéciales en place avant de fixer une borne. Vérifier ensuite les 65 536 graines à chacune des 26 profondeurs du nouveau générateur. L’audit de [la campagne existante](../../Sources/exhaustif.py) porte sur un autre générateur.
 
 ## Reproduction
 
@@ -51,7 +70,8 @@ Reprendre les variables B, P et T de la [procédure principale](README.md). Util
 Q=tools/parity/partition.py
 python3 -B "$Q" reference /path/to/pixel-dungeon-master.zip "$T/rooms.bin"
 python3 -B "$Q" stats "$T/rooms.bin"
-python3 -B tools/parity/access.py "$T/rooms.bin"
+python3 -B tools/parity/test_access.py
+python3 -B tools/parity/access.py "$T/rooms.bin" --retry
 python3 -B "$Q" build "$B/sdk/vasmm68k_mot" "$B/rom/Pixel-Dungeon-M201.neo" "$T/rooms.neo"
 for system in aes mvs; do
   python3 -B "$Q" run "$system" "$T/rooms.neo" "$HOME/bios" "$P/input/bench.so" --trace "$T/rooms.bin"
@@ -62,4 +82,4 @@ done
 
 This is a separate diagnostic for the first stage of M207. It exercises the original split, room initialization and adjacency methods against a bounded 68000 implementation. The external Rect and Random helpers use the explicit conventions above. Both size profiles cover every 16-bit initial state. The trace compares coordinates, final random state and all potential neighbors. Android seeds are not interchangeable with test seeds.
 
-Every contact graph was connected. However, one partition with minimum size 7 and forty with minimum 6 had no eligible entrance and exit far enough apart. A deterministic retry is required. Actual door selection, weighted paths, decoration, special rooms and save integration remain future work. M206 still uses the established campaign generator.
+Every contact graph was connected. However, one partition with minimum size 7 and forty with minimum 6 had no eligible entrance and exit far enough apart. The host-side retry experiment resumes at the final random state of each rejected partition. All impossible stair layouts found a feasible pair on the second attempt. With an additional shop constraint and minimum size 6, one case required three attempts (28149 → 23413 → 35929). This is only a geometry precheck. Room selection itself can consume random draws in Java. No bound has been established for the complete generator. Actual door selection, weighted paths, decoration, special rooms and save integration remain future work. M206 still uses the established campaign generator.

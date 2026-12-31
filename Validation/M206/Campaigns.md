@@ -69,9 +69,41 @@ run_panel plate "$rom" --plate
 
 Pour isoler l’indice 7, ajouter `--start 7 --stop 8` à la commande de collecte et `--indices 7` au classement, puis comparer uniquement cette ligne. Pour exécuter des tranches, fournir tous leurs dossiers au même classement, sans doublons. Les TSV retirent la durée murale. Les champs phase, étage, PV, or, potions et images décrivent **la dernière entrée d’étage enregistrée**. Seule la colonne finale indique le résultat du parcours.
 
+## Contrôle avec une armure intermédiaire
+
+Après publication, les onze cas difficiles sélectionnés ont été rejoués avec le cuir au lieu de la plaque sur la même ROM M206. [Résultats du SER5](leather-ser5.tsv). En partant du tissu, la séquence est **B, C, droite, C, droite, A** au deuxième étage après les deux coffres. Le pilote vérifie la sélection du cuir avant de valider, puis l’équipement effectif en mémoire. Il dépense le même tour d’équipement qu’avec la plaque.
+
+| Variante | Surfaces sur les onze cas | Décès |
+|---|---:|---|
+| Armure de départ | 5 | 4 au 20, 1 au 24, 1 au 25 |
+| Cuir | 2 | 1 au 19, 7 au 20, 1 au 25 |
+| Plaque | 11 | Aucun |
+
+Le cuir ramène les indices 53 et 97 à la surface. Les onze lignes correspondent au second poste. L’ajout de l’option cuir a aussi été vérifié en rejouant les onze cas avec la plaque sur le poste de compilation. Les relevés précédents restent identiques. Les cas ont été choisis **parce qu’au moins une des deux premières stratégies avait échoué**. Ils ne permettent pas de classer les armures sur l’ensemble du jeu. Avant de modifier une valeur, il reste à comparer les pertes au contact, les dards et les ressources disponibles à l’entrée du combat du 20. Un tour d’équipement et des combats différents modifient aussi la suite des événements.
+
+### Rejouer le sous-ensemble avec le cuir
+
+Les outils de cette section sont dans la branche principale après le tag M206. Ils utilisent la ROM publiée sans modification. Avec les variables ci-dessus et les onze indices dans le même ordre, exécuter ce bloc dans un répertoire T neuf.
+
+```bash
+indices=(1 7 23 53 57 61 63 79 87 97 103)
+dirs=()
+for i in "${indices[@]}"; do
+    dest="$T/leather-$i"
+    dirs+=("$dest")
+    python3 -B tools/geolith/survey.py "$P/input" "$HOME/bios" \
+      "$P/input/Pixel-Dungeon-M206.neo" "$dest" --leather --start "$i" --stop "$((i+1))" ||
+      { rc=$?; if [ "$rc" -ne 1 ]; then exit "$rc"; fi; }
+done
+python3 -B tools/geolith/outcomes.py "$T/leather.tsv" "${dirs[@]}" --indices "${indices[@]}" &&
+cmp "$T/leather.tsv" Validation/M206/leather-ser5.tsv
+```
+
 ## English summary
 
 On SER5, M201 cleared all 128 direct campaigns. M206 cleared all 64 normal and 58 of 64 hard campaigns. Four losses occurred on floor 20. Across the 58 shared hard successes the pilot returned to floor 1 with 7.0 potions on average in M201 and 3.3 in M206. The M206 direct panel matched the local run. Two local variants searched twice near ordinary floor entrances (except 1 and 21) or equipped plate on floor 2. The table above lists all eleven hard cases where either the direct or search strategy died. Numbers are death floors. SER5 reproduced all 22 selected search and plate reruns. This fixed automated sample cannot predict human win rates.
+
+A post-release check on the same ROM compared leather and plate on those eleven selected hard cases. Leather finished two, starting armor five and plate all eleven. Both equipment variants spend one turn changing armor. These selected runs cannot establish the best equipment for the full game. The post-tag tools on main include the `--leather` option. Use the command block above with a fresh T.
 
 Try Huntress, hard, seed 1 or 3. Open both regular floor 2 chests. From starting armor press **B, C, right, C, left**, check **PLATE** and confirm with **A**. Equipping takes one turn.
 

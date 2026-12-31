@@ -27,7 +27,7 @@ def panel():
                 yield ("aes" if (i+job+hard)%2==0 else "mvs", seed, job, hard)
 
 
-def survey(bench, bios, rom, output, lock, start, stop, careful=False, plate=False):
+def survey(bench, bios, rom, output, lock, start, stop, careful=False, plate=False, leather=False):
     output.mkdir()
     work = output / "game"
     work.mkdir()
@@ -35,11 +35,11 @@ def survey(bench, bios, rom, output, lock, start, stop, careful=False, plate=Fal
         if f.is_file() and f.suffix not in (".neo", ".zip"):
             shutil.copyfile(f, work / f.name)
     shutil.copyfile(rom, work / "demo.neo")
-    if plate:
+    if plate or leather:
         shutil.copyfile(Path(__file__).with_name("plate.py"), work / "plate.py")
     digest = hashlib.sha256(rom.read_bytes()).hexdigest()
     (output / "ROM.sha256").write_text(digest+"  game/demo.neo\n")
-    policy = "plate" if plate else "careful" if careful else "direct"
+    policy = "leather" if leather else "plate" if plate else "careful" if careful else "direct"
     (output / "policy.txt").write_text(policy+"\n")
     env = dict(os.environ, PD_BIOS=str(bios.resolve()), PD_BENCH=str(work.resolve()),
                TZ="UTC", PYTHONDONTWRITEBYTECODE="1")
@@ -52,8 +52,10 @@ def survey(bench, bios, rom, output, lock, start, stop, careful=False, plate=Fal
                 continue
             if (output / "stop").exists():
                 break
-            script = "plate.py" if plate else "balance.py"
+            script = "plate.py" if plate or leather else "balance.py"
             cmd = [sys.executable, "-Bu", script, *map(str, case)]
+            if leather:
+                cmd.append("--leather")
             if careful:
                 cmd.append("careful")
             if lock:
@@ -91,6 +93,7 @@ if __name__ == "__main__":
     choice = cli.add_mutually_exclusive_group()
     choice.add_argument("--careful", action="store_true", help="search twice near entrances")
     choice.add_argument("--plate", action="store_true", help="M206 only, equip plate on floor 2")
+    choice.add_argument("--leather", action="store_true", help="M206 only, equip leather on floor 2")
     cli.add_argument("--start", type=int, default=0)
     cli.add_argument("--stop", type=int, default=128)
     args = cli.parse_args()

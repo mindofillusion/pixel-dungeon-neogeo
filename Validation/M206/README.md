@@ -4,6 +4,16 @@
 
 **Préversion de développement du 31 décembre 2026.** Les trois ROM de [la révision 4c7f85b](https://github.com/mindofillusion/pixel-dungeon-neogeo/tree/4c7f85b81052ec508606779053031f5fe04212e6) sont reproductibles depuis les sources publiques, avec le compilateur IR68 épinglé à 73d962b. Les [empreintes SHA-256](ROM-SHA256.txt) correspondent à la reconstruction depuis les objets Git dans un environnement Debian 13 amd64 isolé. Les outils supplémentaires et la documentation ne modifient pas les ROM. Conserver une copie de la carte avant de changer de version.
 
+## Vérification depuis GitHub après publication
+
+Le 31 décembre 2026, deux nouveaux clones complets du [jeu au tag M206](https://github.com/mindofillusion/pixel-dungeon-neogeo/tree/5c2b646643a60891371d38333e3a814490c526d9) et d’[IR68](https://github.com/mindofillusion/ir68/tree/66bb646bebd8c97d8ccbf876d7a0363a1b8bfe61) ont permis de reconstruire les trois ROM M206 et les trois M201 dans un environnement isolé Debian 13. Le script sélectionne lui-même les révisions d’IR68 épinglées. Les six empreintes sont exactes. Les huit contrôles de suivi amont, les cinq tests du format de sauvegarde et les 1 593 références issues du ZIP Watabou ont été revérifiés sur le poste de compilation.
+
+Le script public de préparation a téléchargé le cœur Geolith et les ROM publiées. Les trois empreintes concordent avec le manifeste du dépôt et le fichier de la distribution. Le nouveau banc a été transféré sur le SER5, où les BIOS ont été fournis séparément.
+
+- De 21 h 51 min 08 s à 22 h 22 min 32 s UTC, les **311 scénarios** ont réussi en 31 min 24 s. Le bilan, le TSV d’étages et le manifeste des 1 884 captures sont identiques octet pour octet à ceux du premier passage M206. Il s’agit d’une répétition des mêmes tests.
+- De 22 h 23 min 04 s à 22 h 29 min 01 s UTC, les deux cartouches de diagnostic reconstruites ont reproduit sur chaque BIOS les 1 593 vecteurs et les 131 072 découpages avec leur liste de voisinage. La trace Java complète a été fournie pour la comparaison.
+- [Relevé de contrôle après publication](diagnostics/proof206.txt) et [analyse des relances](diagnostics/retry207.log). Le calcul de relance s’exécute en Python sur la trace et son résultat est identique sur le poste de compilation et le SER5. La ROM jouable reste celle du tag.
+
 ## Résultats
 
 Le [banc Geolith public](../../GEOLITH.md) utilise les BIOS de l’utilisateur. Le cœur de la qualification est inchangé. Le SHA-256 de la bibliothèque de test employée est `b056f76089ba3760e15ce7113fbd97610b33d1cc560aa248b582023ec6f84b01`. Les contrôles portent sur l’émulation sans écran avec entrées du port 1. Le frontal Windows, une manette physique et le matériel AES et MVS restent à essayer.
@@ -100,7 +110,7 @@ python3 -B Sources/exhaustif.py
 
 ## English summary
 
-**Development preview, tested on SER5 under headless Geolith.** The 311 scenarios passed in 31 minutes 27 seconds. The 16 complete runs, 816 floor records and 1,884 screenshot hashes matched the local reference. The earlier M201 baseline also passed all 288 cases. Hardware, Windows UI and the feel of a physical controller remain unverified.
+**Development preview, tested on SER5 under headless Geolith.** After publication, fresh public clones reproduced all six M201 and M206 ROMs. The downloaded M206 release passed a second run of all 311 cases in 31 min 24 s with byte-identical result manifests. The [post-release log](diagnostics/proof206.txt) also covers both diagnostic cartridges. The first M206 run took 31 min 27 s. The 16 complete runs, 816 floor records and 1,884 screenshot hashes matched the local reference. The earlier M201 baseline also passed all 288 cases. Hardware, Windows UI and the feel of a physical controller remain unverified.
 
 New campaigns use the 832-byte M6 format. Keep a backup of your card. Loading an M5 campaign preserves the old rules and format. The cross-version test ran in both BIOS directions. M201 rejected M6 and left the card and both RAM slots unchanged. The separate player tests distinguish holding B for the log from tapping B to end a paid session.
 

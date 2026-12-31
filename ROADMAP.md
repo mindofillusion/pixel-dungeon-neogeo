@@ -13,7 +13,7 @@ La [préversion M206](Fidelity.md) livre des améliorations des cinq premiers ja
 | M204 · Temps | Demi-tours de trois espèces, deux flux de combat, reprise sur 1 000 attentes | Coûts de toutes les actions, arbitrage des égalités, reprise en plein combat mixte |
 | M205 · Combat | Précision, esquive, protection au contact et six pertes consultables | Tir, dégâts bruts, progression, équipement et gardiens à rapprocher ensemble |
 | M206 · Survie | Poison par profondeur, brûlure simultanée et rinçage | Huit familles de pièges, résistance, feu, gaz, eau, vol et repos |
-| M207 · Génération | [Découpage et voisinages](tools/parity/Rooms.md) sur cartouche de diagnostic. Générateur M201 conservé en campagne | Connexions, chutes, clés, secrets et parcours sur les 1 703 936 couples graine et étage |
+| M207 · Génération | [Découpage et voisinages](tools/parity/Rooms.md) sur cartouche de diagnostic. Relance déterministe étudiée hors jeu pour les escaliers et les boutiques. Générateur M201 conservé en campagne | Connexions, chutes, clés, secrets et parcours sur les 1 703 936 couples graine et étage |
 | M208 · Créatures | À venir | Tables pondérées, sommeil, fuite, réapparition et saturation des emplacements |
 | M209 · Objets et héros | À venir | Objets distincts, sac plein, identification, dépôt, achats, ventes, classes et voies |
 | M210 · Quêtes et arènes | À venir | Variantes des PNJ, reprise à chaque phase des gardiens et solutions de repli |

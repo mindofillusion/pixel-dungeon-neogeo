@@ -51,7 +51,7 @@ def inspect(sources, output, indices=None):
                 row.pop("seconds")
                 row["outcome"]=outcome
                 rows[i] = row
-    if len(policies) != 1 or not policies <= {"direct", "careful", "plate"}:
+    if len(policies) != 1 or not policies <= {"direct", "careful", "plate", "leather"}:
         raise ValueError("Mixed or unknown strategies")
     if len(hashes) != 1 or set(rows) != required:
         raise ValueError("Expected one ROM and all requested cases")

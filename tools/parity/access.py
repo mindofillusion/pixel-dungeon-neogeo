@@ -55,13 +55,34 @@ def feasible(rectangles, adj):
     return len(rooms),pairs,shop_pairs
 
 
-def main(trace):
+def retries(rejected):
+    """Count the initial split and every retry up to the first admissible split."""
+    histogram = Counter({1: 65536-len(rejected)})
+    longest = []
+    for initial in sorted(rejected):
+        chain = []
+        current = initial
+        while current in rejected:
+            if current in chain:
+                raise ValueError(f"No valid partition reachable from {initial}: {chain}")
+            chain.append(current)
+            current = rejected[current]
+        chain.append(current)
+        histogram[len(chain)] += 1
+        if len(chain) > len(longest):
+            longest = chain
+    assert sum(histogram.values()) == 65536
+    return dict(sorted(histogram.items())), longest
+
+
+def main(trace, retry=False):
     data = Path(trace).read_bytes()
     if hashlib.sha256(data).hexdigest()!=DIGEST:
         raise ValueError("Wrong partition trace")
     pos = 0
     for minimum in (7,6):
         result = Counter()
+        rejected = {"ordered pairs": {}, "shop pairs": {}}
         for expected in range(65536):
             m, seed, rng, count, links = HEADER.unpack_from(data,pos)
             assert m == minimum and seed == expected
@@ -80,6 +101,8 @@ def main(trace):
                 result[name,"sum"]+=value
                 if value==0:
                     result[name,"none"]+=1
+                    if retry and name in rejected:
+                        rejected[name][seed] = rng
                 if seed==0 or value<result[name,"min"]:
                     result[name,"min"]=value
                     result[name,"witness"]=seed
@@ -88,10 +111,20 @@ def main(trace):
             print(minimum,name,"min",result[name,"min"],"seed",result[name,"witness"],
                   "mean",result[name,"sum"]/65536,"max",result[name,"max"],
                   "none",result[name,"none"],flush=True)
+        if retry:
+            for name, states in rejected.items():
+                histogram, witness = retries(states)
+                print(minimum, name, "attempts", histogram, "witness", witness, flush=True)
     assert pos==len(data)
 
 
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
-    main(sys.argv[1])
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("trace")
+    parser.add_argument("--retry", action="store_true",
+                        help="restart rejected splits at the post-split RNG state")
+    args = parser.parse_args()
+    main(args.trace, args.retry)
