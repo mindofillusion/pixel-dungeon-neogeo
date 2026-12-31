@@ -23,8 +23,11 @@ def check(label,on):
     assert a>>8!=103
     continue
    gx=x+word(0x2b2);gy=y+word(0x2b4)
-   lit=on and abs(gx-p%32)+abs(gy-p//32)<=2
-   assert a>>8==(103 if lit else 205),(gx,gy,tile,a>>8,p)
+   # Tile 102 is now kept in fog. Its palette must follow actual sight.
+   visible=C.c_ubyte.from_address(w+0x3400+gy*32+gx).value!=0
+   lit=visible and on and abs(gx-p%32)+abs(gy-p//32)<=2
+   expected=103 if lit else 205 if visible else 13
+   assert a>>8==expected,(gx,gy,tile,a>>8,expected,p)
    if lit:tiles.append((gx,gy))
  print(label,p,tiles)
  assert bool(tiles)==on

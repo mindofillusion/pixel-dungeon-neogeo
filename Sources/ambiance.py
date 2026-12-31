@@ -21,5 +21,5 @@ for seed in range(1,6):
 assert d.geo_savedata_load(2,b'M49.mcr')==1
 tap(32);go(22)
 assert ram()==Path('M49.ref').read_bytes() and ram()[169]==1
-assert all(terrain()[i]==v for i,v in enumerate(make(1,1,1)[0]) if v==1 and i!=170)
+assert all(terrain()[i]==v for i,v in enumerate(make(1,1,1,first_traps=True)[0]) if v==1 and i!=170)
 print('OK deux ambiances',frames,deltas,d.errors25())

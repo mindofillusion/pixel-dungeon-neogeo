@@ -53,7 +53,8 @@ if sys.argv[2]=='sewers':
   tap(9)
  assert not state()[32]
  cloud=effects(8)
- assert state()[1]==826 and meta(122)==4 and 'POISON' in row(28)
+ assert state()[1]==826 and meta(122)==4 and 'POISON' in row(27) and '4 TOURS' in row(27)
+ assert 'DUREE RESTANTE' in row(28)
  assert {x[0] for x in cloud}==set(range(6421,6425)) and all(x[1]==15 for x in cloud)
  tap(4)
  print('spent',cell(826))
@@ -61,7 +62,7 @@ if sys.argv[2]=='sewers':
  for left in (3,2,1,0):
   if left<3:tap(128)
   print('poison',meta(122),row(28))
-  assert meta(122)==left and 'POISON' in row(28) and str(left) in row(28)
+  assert meta(122)==left and row(28).endswith('TOURS RESTANTS '+str(left)) and 'POISON' in row(28)
  snap('spent')
 elif sys.argv[2]=='legacy':
  if not aes:go(48,128);go(12)
@@ -73,6 +74,7 @@ elif sys.argv[2]=='legacy':
  for i,k in enumerate((4,4,8,4),1):
   tap(k)
   assert state()[3]==hp-i and meta(122)==4-i and 'POISON' in row(28)
+  assert (('TURNS LEFT' in row(28)) if not aes else ('TOURS RESTANTS' in row(28)))
  snap('poison')
 elif sys.argv[2]=='yog':
  assert state()[2]==25

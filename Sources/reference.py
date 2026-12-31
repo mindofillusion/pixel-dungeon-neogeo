@@ -1,6 +1,6 @@
 """Modèle hôte indépendant des décisions du générateur de M5."""
 import collections
-def make(seed,depth,modern=10,*,bends=None,shapes=None,regional=None):
+def make(seed,depth,modern=10,*,first_traps=False,bends=None,shapes=None,regional=None):
  if shapes is None:shapes=modern>=7
  if regional is None:regional=modern>=8
  if bends is None:bends=modern>=6
@@ -74,7 +74,7 @@ def make(seed,depth,modern=10,*,bends=None,shapes=None,regional=None):
   return m,[652,338],[463,0,0,0],[0]*12
  if depth in (6,11,16,21):m[up-1]=27
  if depth==21:mobs=[0]*4
- elif depth>1:m[up+1]=m[494]=24
+ elif depth>1 or first_traps:m[up+1]=m[494]=24
  if depth in (3,4,8,9,13,14,18,19,23,24) and depth%5==3+((seed>>(depth//5))&1):mobs[3]=0
  if depth in (3,8,13,18,23):m[up+32]=32
  if depth==2:m[824]=3

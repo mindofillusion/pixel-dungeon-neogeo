@@ -21,7 +21,7 @@ if 'ram' not in sys.argv:
   op(2,27)
   assert ram()==Path(base+'.ref').read_bytes() and ram()[169]==5 and state()[8]==seed
   checkmap()
-  assert terrain()!=make(seed,1,6)[0]
+  assert terrain()!=make(seed,1,6,first_traps=True)[0]
   if seed==1:assert state()[44]==170 and terrain()[170]==5
   print('ancien plan',seed,state()[44:56])
 print('OK coudes',frames,deltas,d.errors25())

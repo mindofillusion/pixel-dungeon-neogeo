@@ -61,7 +61,7 @@ print('init',state()[32:42])
 
 from reference import make,paths
 def checkmap():
- m,ch,mobs,gates=make(state()[8],state()[2],ram()[169])
+ m,ch,mobs,gates=make(state()[8],state()[2],ram()[169],first_traps=ram()[169]<10)
  dif=[(i,x,y) for i,(x,y) in enumerate(zip(m,terrain())) if x!=y]
  assert not dif,(len(dif),dif[:10])
  assert tuple(ch)==state()[40:42]
