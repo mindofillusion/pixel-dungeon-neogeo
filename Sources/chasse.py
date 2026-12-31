@@ -1,7 +1,7 @@
 """M87. La chasseuse boit et lance, a equipement constant."""
 dew=open('rosee.py').read().split("op(2,27);verify('goutte')")[0]
 exec(dew.replace("name+='-rosee'","name+='-chasse';tap(4)").replace("math.ceil(cap/20)","1+math.ceil(cap/20)"))
-assert meta(36)==3 and s[3]<word(0x448) and d.errors25()==0
+assert meta(36)==3 and gain==3 and s[3]<word(0x448) and d.errors25()==0
 src=open('potions.py').read()
 import itertools
 exec(src[src.index('def line(i)'):src.index('tap(16)\ndrink(0)')])

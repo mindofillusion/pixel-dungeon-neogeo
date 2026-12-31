@@ -49,6 +49,7 @@ step:
     bsr publish
     bsr input7
     bsr restpad14
+    jsr prepare205.l
     ; M96. Hors menu, le compteur du maintien de B sert de tampon.
     ; Aucun autre bouton n'est rejoué. Une commande différente annule B.
     tst.w mode
@@ -135,6 +136,8 @@ step:
     include "compact203.inc"
     include "clock204.inc"
     include "history205.inc"
+    include "rules202.inc"
+    include "contact205.inc"
     ifd DUEL
 duelstart:
     incbin "finale.ref"

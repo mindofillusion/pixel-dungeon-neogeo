@@ -133,6 +133,8 @@ monsters:
  bne.w .next
 .bite:
  jsr swing204.l
+ jsr roll205.l
+ beq.w .next
  move.w combat+2,d0
  mulu.w #25173,d0
  add.w #13849,d0

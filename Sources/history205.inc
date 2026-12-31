@@ -26,34 +26,8 @@ loss205:
  beq.s .second
  cmpi.w #42,d0
  beq.s .first
- ; Ordinary monster. d7 is reverse order, zero denotes slot four.
- moveq #26,d0
- tst.w d7
- bne.s .species
- tst.w mimic23
- bne.s .store
-.species:
- move.w region5,d0
- bne.s .regional
- moveq #19,d0
- cmpi.w #2,depth
- bne.s .normal
- cmpi.b #5,quest21
- bne.s .normal
- cmpi.w #2,d7
- bne.s .normal
- moveq #27,d0
- bra.s .store
-.normal:
- cmpi.w #3,depth
- blo.s .store
- addq.w #1,d0
- cmpi.w #4,depth
- blo.s .store
- addq.w #1,d0
- bra.s .store
-.regional:
- add.w #21,d0
+ bsr.w kind205
+ add.w #19,d0
  bra.s .store
 .boss:
  move.w boss5,d0

@@ -1164,6 +1164,7 @@ msg.extend([(s,3) for s in (
  'PIEGE A POISON   4 TOURS',
  '')])
 msg.extend([('SIX DERNIERES PERTES DE PV',2),('A OU B   RETOUR AU JOURNAL',1)])
+msg.extend([('ATTAQUE MANQUEE',1),('ESQUIVE',2)])
 fx=bytearray(len(msg))
 fx[474]=33
 fx[466:469]=bytes([39])*3

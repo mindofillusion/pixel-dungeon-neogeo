@@ -155,6 +155,19 @@ unsafe fn hit(i: usize) {
     if g(56)!=0 { p(28,g(32+i)); p(57,2); turn(); return; }
     p(21, 10);
     p(28, g(32 + i));
+    // Commit the projected draw only for an actual ordinary melee attack.
+    // Previewing a target or cancelling a menu must never spend RNG.
+    if rd(0x102018 as *const u16)==6 {
+        // One aligned big-endian projection, next RNG state then miss bits.
+        // LLVM 19 may widen a volatile word followed by a variable BTST.
+        let roll=rd(0x107004 as *const u32);
+        wr(0x1002a4 as *mut u16,(roll >> 16) as u16);
+        if roll & (1u32<<i) != 0 {
+            message(610);
+            turn();
+            return;
+        }
+    }
     let mut power = 4 + (g(14) & 1);
     let mut mark=0u8;
     if g(60)==0 { power += 1; }

@@ -12,6 +12,11 @@ def line():
  return ''.join(chr(C.string_at(d.vram()+2*(0x701b+32*x),1)[0]) for x in range(40))
 open74();snap('vide');tap(16)
 assert state()[9]==419 and state()[14]==0
+# M205: let the adjacent rat deal enough damage for an uncapped dew heal.
+for _ in range(12):
+ if state()[3]<=word(0x448)-4:break
+ tap(128)
+assert 0<state()[3]<=word(0x448)-4
 tap(9);tap(9);walk(195)
 assert ram()[158]==1
 save('goutte')

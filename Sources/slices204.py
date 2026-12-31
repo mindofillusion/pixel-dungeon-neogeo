@@ -25,11 +25,11 @@ modern('10-Tengu')
 if state()[32]:fight()
 walk(state()[23]);tap(16)
 assert state()[2]==11 and state()[32]==134
-old=word(0x2a6)
+old=word(0x2a4)
 tap(2)
-print('bat',state()[:40],meta(184),old,word(0x2a6))
+print('bat',state()[:40],meta(184),old,word(0x2a4))
 assert state()[1]==197 and state()[32]==166 and meta(184)&8
-assert word(0x2a6)==attack(old)
+assert word(0x2a4)==attack(attack(old))
 save('late')
 assert unpack(extraire(card()))==ram()
 for i in range(3):
@@ -39,14 +39,14 @@ for i in range(3):
  tap(6)
  print('resumed',i,state()[32],meta(184))
  assert state()[1]==228 and state()[32]==197 and not meta(184)&8
- assert word(0x2a6)==attack(old)
+ assert word(0x2a4)==attack(attack(old))
 modern('15-DM300')
 if state()[32]:fight()
 walk(state()[23]);tap(16)
 assert state()[2]==16
-old=word(0x2a6)
+old=word(0x2a4)
 tap(128)
-print('monk',state()[:40],old,word(0x2a6),meta(184))
-assert word(0x2a6)==attack(attack(old))
+print('monk',state()[:40],old,word(0x2a4),meta(184))
+assert word(0x2a4)==attack(attack(attack(attack(old))))
 assert meta(184)==0 and not d.errors25()
 print('OK half-turn move, attack, RAM and card',frames)

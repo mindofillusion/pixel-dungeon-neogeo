@@ -140,6 +140,8 @@ generate:
  move.w #99,food
  bsr init9
  move.l #$9ab42017,combat
+ move.w seed,d0
+ eor.w d0,combat
 .keep:
  cmpi.w #4,request
  beq.s .resume
