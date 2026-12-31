@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Supplied ca458a2 methods plus explicit stand-ins for the external engine.
+import java.util.*;
+import java.io.*;
+
+class Partition {
+    static int rng;
+    static int next() { return rng=(25173*rng+13849)&65535; }
+    static class Math {
+        static double random() {return (next()+0.5)/65536.0;}
+    }
+    static class Random {
+        static float Float() {return next()/65536f;}
+        static int Int(int lo,int hi) {
+            if (hi<lo) throw new AssertionError();
+            return hi==lo ? lo : lo+(next()*(hi-lo)>>>16);
+        }
+    }
+    static class Rect {
+        int left,top,right,bottom;
+        Rect(){}
+        Rect(int l,int t,int r,int b){left=l;top=t;right=r;bottom=b;}
+        Rect set(Rect r){left=r.left;top=r.top;right=r.right;bottom=r.bottom;return this;}
+        int width(){return right-left;}
+        int height(){return bottom-top;}
+        int square(){return width()*height();}
+        Rect intersect(Rect r) {
+            return new Rect(Integer.max(left,r.left), Integer.max(top,r.top),
+                            Integer.min(right,r.right),Integer.min(bottom,r.bottom));
+        }
+    }
+    static class Room extends Rect {
+        Rect set(Rect r){order.add(this);return super.set(r);}
+        HashSet<Room> neigbours = new HashSet<>();
+        @@levels/Room:public void addNeigbour(@@
+    }
+    final int WIDTH=32, HEIGHT=32;
+    int minRoomSize, maxRoomSize=9;
+    HashSet<Room> rooms;
+    @@levels/RegularLevel:protected void split(@@
+    @@levels/RegularLevel:protected boolean initRooms(@@
+
+    // Restore insertion order for trace serialization independently of HashSet.
+    // These identities come from Rect.set before insertion.
+    static ArrayList<Room> order=new ArrayList<>();
+    void emit(int min,int seed,DataOutputStream out) throws IOException {
+        minRoomSize=min;
+        rng=seed;
+        order.clear();
+        if (!initRooms()) throw new AssertionError();
+        if (order.size()!=rooms.size()) throw new AssertionError();
+        int edges=0;
+        for(Room r:order)edges+=r.neigbours.size();
+        out.writeShort(min);
+        out.writeShort(seed);
+        out.writeShort(rng);
+        out.writeShort(order.size());
+        out.writeShort(edges/2);
+        for(Room r:order){
+            out.writeByte(r.left);out.writeByte(r.top);
+            out.writeByte(r.right);out.writeByte(r.bottom);
+        }
+        for(int i=0;i<order.size();i++)for(int j=i+1;j<order.size();j++)
+            if(order.get(i).neigbours.contains(order.get(j))){
+                out.writeByte(i);out.writeByte(j);
+            }
+    }
+    public static void main(String[] args) throws IOException {
+        Partition p=new Partition();
+        try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(System.out))){
+            for(int min=7;min>=6;min--)for(int seed=0;seed<65536;seed++)p.emit(min,seed,out);
+        }
+    }
+}

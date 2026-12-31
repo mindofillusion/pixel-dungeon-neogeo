@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 REFERENCE = ROOT / "watabou.tsv"
 
 
-def fixture(archive):
+def fixture(archive, template_name="Oracle.java.in"):
     # Independent of the mutable upstream.json used to review a future ZIP.
     import io
     content = Path(archive).read_bytes()
@@ -36,7 +36,7 @@ def fixture(archive):
         # Methods close at one tab in this exact upstream revision.
         return text[start:text.index("\n\t}", start) + 3]
 
-    template = (ROOT / "Oracle.java.in").read_text(encoding="utf-8")
+    template = (ROOT / template_name).read_text(encoding="utf-8")
     return re.sub(r"@@([^@\n]+):([^@\n]+)@@", extract, template)
 
 
