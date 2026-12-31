@@ -1,4 +1,4 @@
-"""Verify boot hashes, complete routes and the archived M201 reference outputs."""
+"""Verify boot hashes, complete routes and the archived M206 reference outputs."""
 if not __debug__:
     raise SystemExit("Assertions required")
 from pathlib import Path
@@ -6,7 +6,7 @@ from collections import Counter
 import hashlib,sys,re
 evidence=Path(sys.argv[1])
 manifest=(evidence/'scenarios.txt').read_text().splitlines()
-assert len(set(manifest))==len(manifest)==288
+assert len(set(manifest))==len(manifest)==311
 known={f:hashlib.sha256((evidence/f).read_bytes()).hexdigest() for f in ('demo.neo','duel.neo','arcade.neo')}
 results={}
 for row in (evidence/'bilan.txt').read_text().splitlines():
@@ -57,4 +57,4 @@ reference=Path(__file__).with_name('expected.sha256')
 expected={name:digest for digest,name in
           (row.split('  ',1) for row in reference.read_text().splitlines())}
 assert digests==expected, [name for name in outputs if digests[name]!=expected.get(name)]
-print(f'M201 OK: 288 scenarios, 16 routes, {len(images)} PNG')
+print(f'M206 OK: 311 scenarios, 16 routes, {len(images)} PNG')

@@ -1,4 +1,4 @@
-"""Run a prepared M201 bench in a new private directory on every invocation."""
+"""Run a prepared M206 bench in a new private directory on every invocation."""
 from pathlib import Path
 import hashlib
 import os
@@ -35,10 +35,10 @@ for src in (base / "input").iterdir():
 for manifest in ["legacy.sha256", "CARDS-SHA256.txt", "ROM-SHA256.txt"]:
     subprocess.run(["sha256sum", "--quiet", "-c", manifest], cwd=work, check=True)
 for suffix, alias in [("", "demo"), ("-Finale", "duel"), ("-Arcade", "arcade")]:
-    (work / f"Pixel-Dungeon-M201{suffix}.neo").rename(work / f"{alias}.neo")
+    (work / f"Pixel-Dungeon-M206{suffix}.neo").rename(work / f"{alias}.neo")
 if hashlib.sha256((work / "scenarios.txt").read_bytes()).hexdigest() != (
-        "83973160a1a2b8ceb49140f885a8173e7e969c22f9b52bb9204baf20b6914ec1"):
-    raise SystemExit("Unexpected M201 scenario list")
+        "f4a67c582dc40181a8bd053abe5e5ac6cdedf07d170a65f9fc7c542f1756688a"):
+    raise SystemExit("Unexpected M206 scenario list")
 subprocess.run([sys.executable, "-Bu", "qualifier.py", "--run"],
                cwd=work, env=env, check=True)
 subprocess.run([sys.executable, "-IB", base / "audit.py", work],

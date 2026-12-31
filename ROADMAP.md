@@ -2,6 +2,26 @@
 
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Résultats · Results](Validation/README.md)
 
+## M202 à M212 · Fidélité à Watabou
+
+La [préversion M206](Fidelity.md) livre des améliorations des cinq premiers jalons de cette feuille de route. Les numéros indiquent les sujets en cours. Les critères ci-dessous guident la suite. Les anciens jalons et leurs bilans restent consultables plus bas.
+
+| Jalon | État dans la préversion | Vérification encore attendue |
+|---|---|---|
+| M202 · Référence | ZIP épinglé, routage complet, 1 593 comparaisons par BIOS | Étendre les séquences à plusieurs acteurs et confronter une nouvelle archive |
+| M203 · Mémoire | 156 octets réservés dans les copies M6, lecture et écriture M5 | Borner les objets, les piles et le terrain dynamique dans une partie maximale |
+| M204 · Temps | Demi-tours de trois espèces, deux flux de combat, reprise sur 1 000 attentes | Coûts de toutes les actions, arbitrage des égalités, reprise en plein combat mixte |
+| M205 · Combat | Précision, esquive, protection au contact et six pertes consultables | Tir, dégâts bruts, progression, équipement et gardiens à rapprocher ensemble |
+| M206 · Survie | Poison par profondeur, brûlure simultanée et rinçage | Huit familles de pièges, résistance, feu, gaz, eau, vol et repos |
+| M207 · Génération | [Découpage et voisinages](tools/parity/Rooms.md) sur cartouche de diagnostic. Générateur M201 conservé en campagne | Connexions, chutes, clés, secrets et parcours sur les 1 703 936 couples graine et étage |
+| M208 · Créatures | À venir | Tables pondérées, sommeil, fuite, réapparition et saturation des emplacements |
+| M209 · Objets et héros | À venir | Objets distincts, sac plein, identification, dépôt, achats, ventes, classes et voies |
+| M210 · Quêtes et arènes | À venir | Variantes des PNJ, reprise à chaque phase des gardiens et solutions de repli |
+| M211 · Victoire et défis | À venir | Retour facultatif, statistiques, sept défis et 128 combinaisons au démarrage |
+| M212 · Présentation | À venir | Aide FR et EN, lisibilité, son, timings et qualification physique AES et MVS |
+
+Pour chaque ensemble de règles, commencer par les égouts et Goo, puis étendre aux autres régions après comparaison. Garder la campagne jouable et les cartes antérieures lisibles. Documenter les écarts volontaires liés à la manette et à la mémoire dans le [suivi des sources](UPSTREAM.md).
+
 ## M201 · Corrections après essais à la manette
 
 - [Rapport et captures](Validation/M201/README.md) · [Guide de mise à jour depuis les sources originales](UPSTREAM.md).

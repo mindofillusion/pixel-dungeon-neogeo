@@ -1,26 +1,28 @@
-# Pixel Dungeon sur Neo Geo · M201
+# Pixel Dungeon sur Neo Geo · M206
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
-[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Historique M200](Validation/Reconstruction-M200.md) · [Rejouer les 288 tests avec ses BIOS](GEOLITH.md)
+[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Historique M200](Validation/Reconstruction-M200.md) · [Rejouer les 311 tests avec ses BIOS](GEOLITH.md)
 
-[Corrections et résultats M201](Validation/M201/README.md) · [Suivre les mises à jour de Watabou](UPSTREAM.md)
+[Validation M206](Validation/M206/README.md) · [Suivre les mises à jour de Watabou](UPSTREAM.md)
 
-**M201 est une version candidate pour la 1.0, jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
+**M206 est une préversion de développement jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
-**Pour commencer, télécharge [Pixel-Dungeon-M201.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Pour recompiler le jeu, utiliser les deux clones Git complets.
+**Pour commencer, télécharge [Pixel-Dungeon-M206.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Pour recompiler le jeu, utiliser les deux clones Git complets.
 
-**Nouveautés M201** · Les nouvelles parties commencent sans piège au premier étage. Le tir du poing de Yog est visible, le poison affiche un décompte et les murs gardent leur apparence dans la pénombre. Le message de serrure est réservé aux vrais coffres verrouillés.
+**Nouveautés M206** · En partie neuve, les coups au contact peuvent rater, l’armure peut absorber le coup entier et le poison dépend de la profondeur. Les crabes et les chauves-souris se déplacent par demi-tours. Le moine peut frapper deux fois. Pour consulter les six dernières pertes de PV, maintiens **B**, relâche, puis appuie sur **D** et sur **A**. Sur borne payante, confirme uniquement depuis les missions. Si tu vois « FIN DU CREDIT », annule avec **B**. Consulte [les correspondances avec Watabou et les écarts restants](Fidelity.md).
+
+La [version candidate M201](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201) reste disponible. Copie ta carte avant de changer de version.
 
 ## Ce qui fonctionne et ce qui reste à tester
 
 - Les nouvelles parties proposent des couloirs coudés, des salles annexes et des réserves secrètes. Tu peux lancer une graine sur un piège révélé, y attirer un monstre ou le désarmer avec D.
 - Les deux premiers étages donnent accès à des armes et armures. Tu peux graver une arme avec une rune. En défi, l’Amulette réveille les ennemis survivants.
 - Au titre, maintiens **D seul** une demi-seconde pour passer en anglais ou revenir en français. Une pression courte change la difficulté.
-- Le [banc public Geolith](Validation/M201/README.md) a été testé sur le SER5. Le frontal Windows, le confort sur manette physique et le fonctionnement sur Neo Geo réelle restent à vérifier.
+- Le [banc public Geolith](Validation/M206/README.md) a été testé sur le SER5. Le frontal Windows, le confort sur manette physique et le fonctionnement sur Neo Geo réelle restent à vérifier.
 - Les combats, objets, quêtes et déplacements sont adaptés au stick et aux quatre boutons. Les règles diffèrent par endroits de la version Android. Ses sauvegardes sont incompatibles. Les 29 bruitages sont inclus, la musique et les BIOS sont absents.
 
-![Sélection du héros](Validation/M201/aes-titre-0.png)
+![Sélection du héros](Validation/M206/aes-titre-0.png)
 
 ## Lancer le jeu sous Geolith
 
@@ -30,11 +32,11 @@
 
 | ROM | Usage |
 |---|---|
-| [Campagne](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201.neo) | Jeu libre sur AES ou MVS, depuis le premier étage. |
-| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201-Arcade.neo) | En MVS, insère un crédit puis presse Start ou A. En AES, le jeu reste libre. |
-| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201-Finale.neo) | Départ devant Yog au niveau 25, puis accès à l’Amulette et à la remontée. Aucune carte requise. |
+| [Campagne](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo) | Jeu libre sur AES ou MVS, depuis le premier étage. |
+| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206-Arcade.neo) | En MVS, insère un crédit puis presse Start ou A. En AES, le jeu reste libre. |
+| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206-Finale.neo) | Départ devant Yog au niveau 25, puis accès à l’Amulette et à la remontée. Aucune carte requise. |
 
-Les [empreintes SHA-256](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/SHA256SUMS.txt) permettent de vérifier les téléchargements.
+Les [empreintes SHA-256](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/SHA256SUMS.txt) permettent de vérifier les téléchargements.
 
 - [Commandes, progression et reprise](Jouer.md)
 - [Changements et limites du jalon M200](Rapport-M200.md)
@@ -70,7 +72,7 @@ Une partie occupe **832 octets**, soit 13 blocs de carte. Il faut 13 blocs libre
 
 **Sur borne payante**, B puis D puis A termine le crédit et efface les points RAM. Après environ 80 secondes d’inactivité, appuie sur Start pendant le décompte de dix secondes pour rester en jeu. À expiration, la borne efface la session. À la mort, tu disposes d’environ dix secondes pour continuer avec un crédit et Start ou C. La reprise par C au titre est désactivée. Le chargement réussi d’une carte au titre coûte un crédit.
 
-**Anciennes parties et cartes de test.** M201 conserve le format PD68 M5 et le tracé des anciennes parties. Les 34 cartes témoins couvrent quatre versions de plan. Conserve une copie avant de réécrire une ancienne carte. Pour essayer les fichiers .mcr fournis, utilise un nom de ROM distinct et une copie de la carte. Voir les [instructions de reprise et les messages d’erreur](Jouer.md#sauvegarde-et-reprise).
+**Anciennes parties et cartes de test.** La [sauvegarde M6](Storage.md) utilise toujours 832 octets. La reprise d’une carte M5 conserve son format, ses règles et son tracé. M201 ne lit pas M6. Les 34 cartes témoins couvrent quatre versions de plan. Conserve une copie avant de réécrire une ancienne carte. Pour essayer les fichiers .mcr fournis, utilise un nom de ROM distinct et une copie de la carte. Voir les [instructions de reprise et les messages d’erreur](Jouer.md#sauvegarde-et-reprise).
 
 ## Signaler un problème
 
@@ -78,7 +80,7 @@ Dans les [issues du projet](https://github.com/mindofillusion/pixel-dungeon-neog
 
 ## Validation
 
-La [suite de tests](Sources/scenarios.txt) regroupe 288 scénarios. Le [bilan brut](Validation/M201/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Consulte les [empreintes des trois ROM](Validation/M201/ROM-SHA256.txt), le [rapport technique](Rapport-M200.md) et le [carnet de développement](Journal-M200.md).
+La [suite de tests](Sources/scenarios.txt) regroupe 311 scénarios. Le [bilan brut](Validation/M206/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Consulte les [empreintes des trois ROM](Validation/M206/ROM-SHA256.txt), le [rapport technique](Rapport-M200.md) et le [carnet de développement](Journal-M200.md).
 
 ## Explorer le dépôt
 

@@ -27,7 +27,7 @@ def panel():
                 yield ("aes" if (i+job+hard)%2==0 else "mvs", seed, job, hard)
 
 
-def survey(bench, bios, rom, output, lock, start, stop):
+def survey(bench, bios, rom, output, lock, start, stop, careful=False, plate=False):
     output.mkdir()
     work = output / "game"
     work.mkdir()
@@ -35,8 +35,12 @@ def survey(bench, bios, rom, output, lock, start, stop):
         if f.is_file() and f.suffix not in (".neo", ".zip"):
             shutil.copyfile(f, work / f.name)
     shutil.copyfile(rom, work / "demo.neo")
+    if plate:
+        shutil.copyfile(Path(__file__).with_name("plate.py"), work / "plate.py")
     digest = hashlib.sha256(rom.read_bytes()).hexdigest()
     (output / "ROM.sha256").write_text(digest+"  game/demo.neo\n")
+    policy = "plate" if plate else "careful" if careful else "direct"
+    (output / "policy.txt").write_text(policy+"\n")
     env = dict(os.environ, PD_BIOS=str(bios.resolve()), PD_BENCH=str(work.resolve()),
                TZ="UTC", PYTHONDONTWRITEBYTECODE="1")
     failures = 0
@@ -48,7 +52,10 @@ def survey(bench, bios, rom, output, lock, start, stop):
                 continue
             if (output / "stop").exists():
                 break
-            cmd = [sys.executable, "-Bu", "balance.py", *map(str, case)]
+            script = "plate.py" if plate else "balance.py"
+            cmd = [sys.executable, "-Bu", script, *map(str, case)]
+            if careful:
+                cmd.append("careful")
             if lock:
                 cmd = ["flock", str(lock.resolve()), *cmd]
             t = time.monotonic()
@@ -81,6 +88,9 @@ if __name__ == "__main__":
     for name in ("bench", "bios", "rom", "output"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--lock", type=Path)
+    choice = cli.add_mutually_exclusive_group()
+    choice.add_argument("--careful", action="store_true", help="search twice near entrances")
+    choice.add_argument("--plate", action="store_true", help="M206 only, equip plate on floor 2")
     cli.add_argument("--start", type=int, default=0)
     cli.add_argument("--stop", type=int, default=128)
     args = cli.parse_args()

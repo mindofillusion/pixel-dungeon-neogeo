@@ -1,0 +1,817 @@
+scenario	phase	floor	tile	hp	gold	potions	keys	amulet	frame
+chargeur aes	DESCENTE	1	165	30	0	1	0	0	40
+chargeur aes	DESCENTE	2	825	30	24	3	0	0	964
+chargeur aes	DESCENTE	3	165	26	50	5	0	0	2148
+chargeur aes	DESCENTE	4	825	35	76	7	0	0	2698
+chargeur aes	DESCENTE	5	655	33	108	8	0	0	3328
+chargeur aes	DESCENTE	6	825	39	108	8	1	0	3702
+chargeur aes	DESCENTE	7	165	34	98	10	1	0	4422
+chargeur aes	DESCENTE	8	825	15	112	11	1	0	4992
+chargeur aes	DESCENTE	9	165	18	122	11	1	0	5582
+chargeur aes	DESCENTE	10	655	37	132	9	1	0	6232
+chargeur aes	DESCENTE	11	165	35	132	8	2	0	6636
+chargeur aes	DESCENTE	12	825	44	120	11	2	0	7276
+chargeur aes	DESCENTE	13	165	47	132	13	2	0	7896
+chargeur aes	DESCENTE	14	825	24	142	14	2	0	8466
+chargeur aes	DESCENTE	15	655	40	152	11	2	0	9116
+chargeur aes	DESCENTE	16	825	31	152	12	3	0	9480
+chargeur aes	DESCENTE	17	165	24	142	6	3	0	10530
+chargeur aes	DESCENTE	18	825	25	154	6	3	0	11160
+chargeur aes	DESCENTE	19	165	25	162	6	3	0	11760
+chargeur aes	DESCENTE	20	655	30	172	2	3	0	12560
+chargeur aes	DESCENTE	21	165	80	172	1	4	0	13096
+chargeur aes	DESCENTE	22	825	80	156	3	4	0	13850
+chargeur aes	DESCENTE	23	165	80	164	3	4	0	14460
+chargeur aes	DESCENTE	24	825	39	174	3	4	0	15080
+chargeur aes	DESCENTE	25	655	43	182	3	4	0	15730
+chargeur aes	RETOUR	26	132	90	182	3	5	1	16424
+chargeur aes	RETOUR	25	335	90	182	3	5	1	16464
+chargeur aes	RETOUR	24	166	90	182	3	5	1	16574
+chargeur aes	RETOUR	23	824	90	182	3	5	1	17014
+chargeur aes	RETOUR	22	164	90	182	3	5	1	17414
+chargeur aes	RETOUR	21	824	90	182	3	5	1	17834
+chargeur aes	RETOUR	20	335	90	182	3	5	1	18274
+chargeur aes	RETOUR	19	824	90	182	3	5	1	18384
+chargeur aes	RETOUR	18	196	90	182	3	5	1	18784
+chargeur aes	RETOUR	17	826	90	182	3	5	1	19194
+chargeur aes	RETOUR	16	196	90	182	3	5	1	19614
+chargeur aes	RETOUR	15	335	85	182	3	5	1	20084
+chargeur aes	RETOUR	14	164	86	182	3	5	1	20194
+chargeur aes	RETOUR	13	826	90	182	3	5	1	20614
+chargeur aes	RETOUR	12	196	86	182	3	5	1	21034
+chargeur aes	RETOUR	11	824	90	182	3	5	1	21444
+chargeur aes	RETOUR	10	335	90	182	3	5	1	21844
+chargeur aes	RETOUR	9	858	90	182	3	5	1	21954
+chargeur aes	RETOUR	8	164	90	182	3	5	1	22384
+chargeur aes	RETOUR	7	826	90	182	3	5	1	22804
+chargeur aes	RETOUR	6	166	86	182	3	5	1	23224
+chargeur aes	RETOUR	5	335	90	182	3	5	1	23644
+chargeur aes	RETOUR	4	166	90	182	3	5	1	23754
+chargeur aes	RETOUR	3	826	90	184	3	5	1	24214
+chargeur aes	RETOUR	2	198	90	184	3	5	1	24654
+chargeur aes	RETOUR	1	856	90	184	3	5	1	25104
+english179 aes	DESCENTE	1	165	30	0	1	0	0	112
+english179 aes	DESCENTE	2	825	30	24	3	0	0	892
+english179 aes	DESCENTE	3	165	27	50	5	0	0	1962
+english179 aes	DESCENTE	4	825	25	76	7	0	0	2552
+english179 aes	DESCENTE	5	655	35	108	7	0	0	3222
+english179 aes	DESCENTE	6	825	40	108	7	1	0	3596
+english179 aes	DESCENTE	7	165	38	98	9	1	0	4366
+english179 aes	DESCENTE	8	825	19	112	10	1	0	5026
+english179 aes	DESCENTE	9	165	24	122	10	1	0	5636
+english179 aes	DESCENTE	10	655	40	132	9	1	0	6276
+english179 aes	DESCENTE	11	165	38	132	8	2	0	6680
+english179 aes	DESCENTE	12	825	38	120	11	2	0	7340
+english179 aes	DESCENTE	13	165	37	132	13	2	0	8010
+english179 aes	DESCENTE	14	825	17	142	14	2	0	8570
+english179 aes	DESCENTE	15	655	29	152	11	2	0	9280
+english179 aes	DESCENTE	16	825	28	152	11	3	0	9654
+english179 aes	DESCENTE	17	165	16	142	9	3	0	10534
+english179 aes	DESCENTE	18	825	19	154	8	3	0	11334
+english179 aes	DESCENTE	19	165	26	162	7	3	0	11984
+english179 aes	DESCENTE	20	655	40	172	4	3	0	12684
+english179 aes	DESCENTE	21	165	41	172	2	4	0	13220
+english179 aes	DESCENTE	22	825	46	156	4	4	0	13830
+english179 aes	DESCENTE	23	165	41	164	4	4	0	14530
+english179 aes	DESCENTE	24	825	18	174	3	4	0	15190
+english179 aes	DESCENTE	25	655	34	182	1	4	0	15920
+english179 aes	RETOUR	26	132	90	182	1	5	1	16614
+english179 aes	RETOUR	25	335	90	182	1	5	1	16654
+english179 aes	RETOUR	24	166	90	182	1	5	1	16764
+english179 aes	RETOUR	23	824	90	182	1	5	1	17204
+english179 aes	RETOUR	22	164	90	182	1	5	1	17604
+english179 aes	RETOUR	21	824	90	182	1	5	1	18024
+english179 aes	RETOUR	20	335	90	182	1	5	1	18464
+english179 aes	RETOUR	19	824	90	182	1	5	1	18574
+english179 aes	RETOUR	18	196	90	182	1	5	1	18974
+english179 aes	RETOUR	17	826	90	182	1	5	1	19384
+english179 aes	RETOUR	16	196	90	182	1	5	1	19804
+english179 aes	RETOUR	15	335	87	182	1	5	1	20274
+english179 aes	RETOUR	14	164	88	182	1	5	1	20384
+english179 aes	RETOUR	13	826	90	182	1	5	1	20804
+english179 aes	RETOUR	12	196	87	182	1	5	1	21224
+english179 aes	RETOUR	11	824	90	182	1	5	1	21634
+english179 aes	RETOUR	10	335	90	182	1	5	1	22034
+english179 aes	RETOUR	9	858	90	182	1	5	1	22144
+english179 aes	RETOUR	8	164	90	182	1	5	1	22574
+english179 aes	RETOUR	7	826	90	182	1	5	1	22994
+english179 aes	RETOUR	6	166	86	182	1	5	1	23414
+english179 aes	RETOUR	5	335	90	182	1	5	1	23834
+english179 aes	RETOUR	4	166	90	182	1	5	1	23944
+english179 aes	RETOUR	3	826	90	184	1	5	1	24404
+english179 aes	RETOUR	2	198	90	184	1	5	1	24844
+english179 aes	RETOUR	1	856	90	184	1	5	1	25294
+royaume aes 0	DESCENTE	1	165	30	0	1	0	0	50
+royaume aes 0	DESCENTE	2	825	30	24	3	0	0	830
+royaume aes 0	DESCENTE	3	165	27	50	5	0	0	1900
+royaume aes 0	DESCENTE	4	825	25	76	7	0	0	2490
+royaume aes 0	DESCENTE	5	655	35	108	7	0	0	3160
+royaume aes 0	DESCENTE	6	825	40	108	7	1	0	3534
+royaume aes 0	DESCENTE	7	165	38	98	9	1	0	4304
+royaume aes 0	DESCENTE	8	825	19	112	10	1	0	4964
+royaume aes 0	DESCENTE	9	165	24	122	10	1	0	5574
+royaume aes 0	DESCENTE	10	655	40	132	9	1	0	6214
+royaume aes 0	DESCENTE	11	165	38	132	8	2	0	6618
+royaume aes 0	DESCENTE	12	825	38	120	11	2	0	7278
+royaume aes 0	DESCENTE	13	165	37	132	13	2	0	7948
+royaume aes 0	DESCENTE	14	825	17	142	14	2	0	8508
+royaume aes 0	DESCENTE	15	655	29	152	11	2	0	9218
+royaume aes 0	DESCENTE	16	825	28	152	11	3	0	9592
+royaume aes 0	DESCENTE	17	165	16	142	9	3	0	10472
+royaume aes 0	DESCENTE	18	825	19	154	8	3	0	11272
+royaume aes 0	DESCENTE	19	165	26	162	7	3	0	11922
+royaume aes 0	DESCENTE	20	655	40	172	4	3	0	12622
+royaume aes 0	DESCENTE	21	165	28	172	2	4	0	13358
+royaume aes 0	DESCENTE	22	825	33	156	4	4	0	13968
+royaume aes 0	DESCENTE	23	165	28	164	4	4	0	14668
+royaume aes 0	DESCENTE	24	825	17	174	2	4	0	15348
+royaume aes 0	DESCENTE	25	655	40	182	0	4	0	15988
+royaume aes 0	RETOUR	26	132	90	182	1	5	1	16672
+royaume aes 0	RETOUR	25	335	90	182	1	5	1	16712
+royaume aes 0	RETOUR	24	166	90	182	1	5	1	16822
+royaume aes 0	RETOUR	23	824	90	182	1	5	1	17262
+royaume aes 0	RETOUR	22	164	90	182	1	5	1	17662
+royaume aes 0	RETOUR	21	824	90	182	1	5	1	18082
+royaume aes 0	RETOUR	20	335	90	182	1	5	1	18522
+royaume aes 0	RETOUR	19	824	90	182	1	5	1	18632
+royaume aes 0	RETOUR	18	196	90	182	1	5	1	19032
+royaume aes 0	RETOUR	17	826	90	182	1	5	1	19442
+royaume aes 0	RETOUR	16	196	90	182	1	5	1	19862
+royaume aes 0	RETOUR	15	335	88	182	1	5	1	20332
+royaume aes 0	RETOUR	14	164	89	182	1	5	1	20442
+royaume aes 0	RETOUR	13	826	90	182	1	5	1	20862
+royaume aes 0	RETOUR	12	196	86	182	1	5	1	21282
+royaume aes 0	RETOUR	11	824	90	182	1	5	1	21692
+royaume aes 0	RETOUR	10	335	90	182	1	5	1	22092
+royaume aes 0	RETOUR	9	858	90	182	1	5	1	22202
+royaume aes 0	RETOUR	8	164	90	182	1	5	1	22632
+royaume aes 0	RETOUR	7	826	90	182	1	5	1	23052
+royaume aes 0	RETOUR	6	166	86	182	1	5	1	23472
+royaume aes 0	RETOUR	5	335	90	182	1	5	1	23892
+royaume aes 0	RETOUR	4	166	90	182	1	5	1	24002
+royaume aes 0	RETOUR	3	826	90	184	1	5	1	24462
+royaume aes 0	RETOUR	2	198	90	184	1	5	1	24902
+royaume aes 0	RETOUR	1	856	90	184	1	5	1	25352
+royaume mvs 1	DESCENTE	1	165	30	0	1	0	0	334
+royaume mvs 1	DESCENTE	2	825	30	24	3	0	0	1114
+royaume mvs 1	DESCENTE	3	165	27	50	5	0	0	2184
+royaume mvs 1	DESCENTE	4	825	25	76	7	0	0	2774
+royaume mvs 1	DESCENTE	5	655	35	108	7	0	0	3444
+royaume mvs 1	DESCENTE	6	825	36	108	8	1	0	3758
+royaume mvs 1	DESCENTE	7	165	34	98	10	1	0	4528
+royaume mvs 1	DESCENTE	8	825	16	112	11	1	0	5188
+royaume mvs 1	DESCENTE	9	165	21	122	11	1	0	5798
+royaume mvs 1	DESCENTE	10	655	31	132	10	1	0	6438
+royaume mvs 1	DESCENTE	11	165	43	132	9	2	0	6822
+royaume mvs 1	DESCENTE	12	825	43	120	12	2	0	7482
+royaume mvs 1	DESCENTE	13	165	42	132	14	2	0	8152
+royaume mvs 1	DESCENTE	14	825	22	142	15	2	0	8712
+royaume mvs 1	DESCENTE	15	655	29	152	12	2	0	9432
+royaume mvs 1	DESCENTE	16	825	32	152	12	3	0	9796
+royaume mvs 1	DESCENTE	17	165	19	142	10	3	0	10676
+royaume mvs 1	DESCENTE	18	825	20	154	10	3	0	11396
+royaume mvs 1	DESCENTE	19	165	20	162	7	3	0	12236
+royaume mvs 1	DESCENTE	20	655	39	172	3	3	0	12966
+royaume mvs 1	DESCENTE	21	165	41	172	4	4	0	13392
+royaume mvs 1	DESCENTE	22	825	47	156	6	4	0	14002
+royaume mvs 1	DESCENTE	23	165	28	164	6	4	0	14772
+royaume mvs 1	DESCENTE	24	825	19	174	3	4	0	15522
+royaume mvs 1	DESCENTE	25	655	32	182	2	4	0	16162
+royaume mvs 1	RETOUR	26	132	90	182	1	5	1	16746
+royaume mvs 1	RETOUR	25	335	90	182	1	5	1	16786
+royaume mvs 1	RETOUR	24	166	90	182	1	5	1	16896
+royaume mvs 1	RETOUR	23	824	90	182	1	5	1	17336
+royaume mvs 1	RETOUR	22	164	90	182	1	5	1	17736
+royaume mvs 1	RETOUR	21	824	90	182	1	5	1	18156
+royaume mvs 1	RETOUR	20	335	90	182	1	5	1	18596
+royaume mvs 1	RETOUR	19	824	90	182	1	5	1	18706
+royaume mvs 1	RETOUR	18	196	90	182	1	5	1	19106
+royaume mvs 1	RETOUR	17	826	90	182	1	5	1	19516
+royaume mvs 1	RETOUR	16	196	90	182	1	5	1	19936
+royaume mvs 1	RETOUR	15	335	87	182	1	5	1	20406
+royaume mvs 1	RETOUR	14	164	88	182	1	5	1	20516
+royaume mvs 1	RETOUR	13	826	90	182	1	5	1	20936
+royaume mvs 1	RETOUR	12	196	86	182	1	5	1	21356
+royaume mvs 1	RETOUR	11	824	90	182	1	5	1	21766
+royaume mvs 1	RETOUR	10	335	90	182	1	5	1	22166
+royaume mvs 1	RETOUR	9	858	90	182	1	5	1	22276
+royaume mvs 1	RETOUR	8	164	90	182	1	5	1	22706
+royaume mvs 1	RETOUR	7	826	90	182	1	5	1	23126
+royaume mvs 1	RETOUR	6	166	86	182	1	5	1	23546
+royaume mvs 1	RETOUR	5	335	90	182	1	5	1	23966
+royaume mvs 1	RETOUR	4	166	90	182	1	5	1	24076
+royaume mvs 1	RETOUR	3	826	90	184	1	5	1	24536
+royaume mvs 1	RETOUR	2	198	90	184	1	5	1	24976
+royaume mvs 1	RETOUR	1	856	90	184	1	5	1	25426
+royaume aes 2	DESCENTE	1	165	30	45	1	0	0	70
+royaume aes 2	DESCENTE	2	825	30	69	3	0	0	850
+royaume aes 2	DESCENTE	3	165	26	93	5	0	0	1900
+royaume aes 2	DESCENTE	4	825	33	119	7	0	0	2480
+royaume aes 2	DESCENTE	5	655	35	151	7	0	0	3150
+royaume aes 2	DESCENTE	6	825	40	151	7	1	0	3524
+royaume aes 2	DESCENTE	7	165	36	141	9	1	0	4264
+royaume aes 2	DESCENTE	8	825	22	155	10	1	0	4984
+royaume aes 2	DESCENTE	9	165	23	165	10	1	0	5584
+royaume aes 2	DESCENTE	10	655	35	175	9	1	0	6184
+royaume aes 2	DESCENTE	11	165	34	175	7	2	0	6598
+royaume aes 2	DESCENTE	12	825	39	163	10	2	0	7228
+royaume aes 2	DESCENTE	13	165	40	175	12	2	0	7918
+royaume aes 2	DESCENTE	14	825	17	185	13	2	0	8568
+royaume aes 2	DESCENTE	15	655	33	195	10	2	0	9208
+royaume aes 2	DESCENTE	16	825	33	195	10	3	0	9582
+royaume aes 2	DESCENTE	17	165	19	185	7	3	0	10562
+royaume aes 2	DESCENTE	18	825	21	197	7	3	0	11232
+royaume aes 2	DESCENTE	19	165	31	205	7	3	0	11812
+royaume aes 2	DESCENTE	20	655	37	215	5	3	0	12492
+royaume aes 2	DESCENTE	21	165	27	215	3	4	0	13238
+royaume aes 2	DESCENTE	22	825	32	199	5	4	0	13848
+royaume aes 2	DESCENTE	23	165	29	207	5	4	0	14578
+royaume aes 2	DESCENTE	24	825	21	215	2	4	0	15238
+royaume aes 2	DESCENTE	25	655	38	223	1	4	0	15888
+royaume aes 2	RETOUR	26	132	90	223	1	5	1	16502
+royaume aes 2	RETOUR	25	335	90	223	1	5	1	16542
+royaume aes 2	RETOUR	24	166	90	223	1	5	1	16652
+royaume aes 2	RETOUR	23	824	90	223	1	5	1	17092
+royaume aes 2	RETOUR	22	164	90	223	1	5	1	17492
+royaume aes 2	RETOUR	21	824	90	223	1	5	1	17912
+royaume aes 2	RETOUR	20	335	90	223	1	5	1	18352
+royaume aes 2	RETOUR	19	824	90	223	1	5	1	18462
+royaume aes 2	RETOUR	18	196	90	223	1	5	1	18862
+royaume aes 2	RETOUR	17	826	90	223	1	5	1	19272
+royaume aes 2	RETOUR	16	196	90	223	1	5	1	19692
+royaume aes 2	RETOUR	15	335	81	223	1	5	1	20162
+royaume aes 2	RETOUR	14	164	82	223	1	5	1	20272
+royaume aes 2	RETOUR	13	826	86	223	1	5	1	20692
+royaume aes 2	RETOUR	12	196	86	223	1	5	1	21112
+royaume aes 2	RETOUR	11	824	90	223	1	5	1	21522
+royaume aes 2	RETOUR	10	335	90	223	1	5	1	21922
+royaume aes 2	RETOUR	9	858	90	223	1	5	1	22032
+royaume aes 2	RETOUR	8	164	90	223	1	5	1	22462
+royaume aes 2	RETOUR	7	826	90	223	1	5	1	22882
+royaume aes 2	RETOUR	6	166	86	223	1	5	1	23302
+royaume aes 2	RETOUR	5	335	90	223	1	5	1	23722
+royaume aes 2	RETOUR	4	166	90	223	1	5	1	23832
+royaume aes 2	RETOUR	3	826	90	225	1	5	1	24292
+royaume aes 2	RETOUR	2	198	90	225	1	5	1	24732
+royaume aes 2	RETOUR	1	856	90	225	1	5	1	25182
+royaume mvs 3 arcade ram	DESCENTE	1	165	30	0	5	0	0	364
+royaume mvs 3 arcade ram	DESCENTE	2	825	30	24	7	0	0	1144
+royaume mvs 3 arcade ram	DESCENTE	3	165	27	50	9	0	0	2214
+royaume mvs 3 arcade ram	DESCENTE	4	825	25	76	11	0	0	2804
+royaume mvs 3 arcade ram	DESCENTE	5	655	35	108	11	0	0	3474
+royaume mvs 3 arcade ram	DESCENTE	6	825	40	108	11	1	0	3848
+royaume mvs 3 arcade ram	DESCENTE	7	165	38	98	13	1	0	4618
+royaume mvs 3 arcade ram	DESCENTE	8	825	19	112	14	1	0	5278
+royaume mvs 3 arcade ram	DESCENTE	9	165	24	122	14	1	0	5888
+royaume mvs 3 arcade ram	DESCENTE	10	655	35	132	13	1	0	6528
+royaume mvs 3 arcade ram	DESCENTE	11	165	34	132	11	2	0	6942
+royaume mvs 3 arcade ram	DESCENTE	12	825	33	120	14	2	0	7622
+royaume mvs 3 arcade ram	DESCENTE	13	165	32	132	16	2	0	8272
+royaume mvs 3 arcade ram	DESCENTE	14	825	23	142	16	2	0	8842
+royaume mvs 3 arcade ram	DESCENTE	15	655	31	152	13	2	0	9552
+royaume mvs 3 arcade ram	DESCENTE	16	825	37	152	11	3	0	9926
+royaume mvs 3 arcade ram	DESCENTE	17	165	25	142	8	3	0	10886
+royaume mvs 3 arcade ram	DESCENTE	18	825	26	154	9	3	0	11506
+royaume mvs 3 arcade ram	DESCENTE	19	165	20	162	8	3	0	12266
+royaume mvs 3 arcade ram	DESCENTE	20	655	36	172	4	3	0	12996
+royaume mvs 3 arcade ram	DESCENTE	21	165	35	172	2	4	0	13532
+royaume mvs 3 arcade ram	DESCENTE	22	825	41	156	4	4	0	14142
+royaume mvs 3 arcade ram	DESCENTE	23	165	26	164	4	4	0	14972
+royaume mvs 3 arcade ram	DESCENTE	24	825	16	174	1	4	0	15642
+royaume mvs 3 arcade ram	DESCENTE	25	655	27	182	0	4	0	16332
+royaume mvs 3 arcade ram	RETOUR	26	132	90	182	1	5	1	17096
+royaume mvs 3 arcade ram	RETOUR	25	335	90	182	1	5	1	17136
+royaume mvs 3 arcade ram	RETOUR	24	166	90	182	1	5	1	17246
+royaume mvs 3 arcade ram	RETOUR	23	824	90	182	1	5	1	17686
+royaume mvs 3 arcade ram	RETOUR	22	164	90	182	1	5	1	18086
+royaume mvs 3 arcade ram	RETOUR	21	824	90	182	1	5	1	18506
+royaume mvs 3 arcade ram	RETOUR	20	335	90	182	1	5	1	18946
+royaume mvs 3 arcade ram	RETOUR	19	824	90	182	1	5	1	19056
+royaume mvs 3 arcade ram	RETOUR	18	196	90	182	1	5	1	19456
+royaume mvs 3 arcade ram	RETOUR	17	826	90	182	1	5	1	19866
+royaume mvs 3 arcade ram	RETOUR	16	196	90	182	1	5	1	20286
+royaume mvs 3 arcade ram	RETOUR	15	335	87	182	1	5	1	20756
+royaume mvs 3 arcade ram	RETOUR	14	164	88	182	1	5	1	20866
+royaume mvs 3 arcade ram	RETOUR	13	826	90	182	1	5	1	21286
+royaume mvs 3 arcade ram	RETOUR	12	196	86	182	1	5	1	21706
+royaume mvs 3 arcade ram	RETOUR	11	824	90	182	1	5	1	22116
+royaume mvs 3 arcade ram	RETOUR	10	335	90	182	1	5	1	22516
+royaume mvs 3 arcade ram	RETOUR	9	858	90	182	1	5	1	22626
+royaume mvs 3 arcade ram	RETOUR	8	164	90	182	1	5	1	23056
+royaume mvs 3 arcade ram	RETOUR	7	826	90	182	1	5	1	23476
+royaume mvs 3 arcade ram	RETOUR	6	166	86	182	1	5	1	23896
+royaume mvs 3 arcade ram	RETOUR	5	335	90	182	1	5	1	24316
+royaume mvs 3 arcade ram	RETOUR	4	166	90	182	1	5	1	24426
+royaume mvs 3 arcade ram	RETOUR	3	826	90	184	1	5	1	24886
+royaume mvs 3 arcade ram	RETOUR	2	198	90	184	1	5	1	25326
+royaume mvs 3 arcade ram	RETOUR	1	856	90	184	1	5	1	25776
+expedition aes detours film48	DESCENTE	1	165	30	0	1	0	0	190
+expedition aes detours film48	DESCENTE	2	825	30	24	3	0	0	1165
+expedition aes detours film48	DESCENTE	3	165	30	50	5	0	0	2785
+expedition aes detours film48	DESCENTE	4	825	28	76	7	0	0	4139
+expedition aes detours film48	DESCENTE	5	655	29	125	9	0	0	6536
+expedition aes detours film48	DESCENTE	6	825	35	125	9	1	0	6910
+expedition aes detours film48	DESCENTE	7	165	37	119	11	1	0	7760
+expedition aes detours film48	DESCENTE	8	825	45	133	12	1	0	9418
+expedition aes detours film48	DESCENTE	9	165	47	155	13	1	0	10098
+expedition aes detours film48	DESCENTE	10	655	43	180	13	1	0	11122
+expedition aes detours film48	DESCENTE	11	165	35	180	13	2	0	11546
+expedition aes detours film48	DESCENTE	12	825	38	168	16	2	0	12236
+expedition aes detours film48	DESCENTE	13	165	58	184	18	2	0	14793
+expedition aes detours film48	DESCENTE	14	825	35	206	20	2	0	15463
+expedition aes detours film48	DESCENTE	15	655	29	233	20	2	0	16587
+expedition aes detours film48	DESCENTE	16	825	39	233	20	3	0	16941
+expedition aes detours film48	DESCENTE	17	165	15	227	18	3	0	17871
+expedition aes detours film48	DESCENTE	18	825	75	213	14	3	0	21553
+expedition aes detours film48	DESCENTE	19	165	69	233	15	3	0	22183
+expedition aes detours film48	DESCENTE	20	655	34	260	15	3	0	23437
+expedition aes detours film48	DESCENTE	21	165	30	260	16	4	0	23853
+expedition aes detours film48	DESCENTE	22	825	36	244	18	4	0	24463
+expedition aes detours film48	DESCENTE	23	165	90	254	16	4	0	25545
+expedition aes detours film48	DESCENTE	24	825	39	276	17	4	0	26295
+expedition aes detours film48	DESCENTE	25	655	47	301	17	4	0	27729
+expedition aes detours film48	RETOUR	26	132	95	301	17	5	1	28283
+expedition aes detours film48	RETOUR	25	335	95	301	17	5	1	28323
+expedition aes detours film48	RETOUR	24	166	95	301	17	5	1	28433
+expedition aes detours film48	RETOUR	23	824	95	301	17	5	1	28873
+expedition aes detours film48	RETOUR	22	164	95	301	17	5	1	29273
+expedition aes detours film48	RETOUR	21	824	95	301	17	5	1	29693
+expedition aes detours film48	RETOUR	20	335	95	301	17	5	1	30133
+expedition aes detours film48	RETOUR	19	824	95	301	17	5	1	30243
+expedition aes detours film48	RETOUR	18	196	95	301	17	5	1	30643
+expedition aes detours film48	RETOUR	17	826	95	301	17	5	1	31053
+expedition aes detours film48	RETOUR	16	196	95	301	17	5	1	31473
+expedition aes detours film48	RETOUR	15	335	95	301	17	5	1	31903
+expedition aes detours film48	RETOUR	14	164	95	301	17	5	1	32013
+expedition aes detours film48	RETOUR	13	826	95	301	17	5	1	32433
+expedition aes detours film48	RETOUR	12	196	91	301	17	5	1	32853
+expedition aes detours film48	RETOUR	11	824	95	301	17	5	1	33263
+expedition aes detours film48	RETOUR	10	335	95	301	17	5	1	33663
+expedition aes detours film48	RETOUR	9	858	95	301	17	5	1	33773
+expedition aes detours film48	RETOUR	8	164	95	301	17	5	1	34203
+expedition aes detours film48	RETOUR	7	826	95	301	17	5	1	34623
+expedition aes detours film48	RETOUR	6	166	95	301	17	5	1	35043
+expedition aes detours film48	RETOUR	5	335	95	301	17	5	1	35463
+expedition aes detours film48	RETOUR	4	166	95	301	17	5	1	35573
+expedition aes detours film48	RETOUR	3	826	95	301	17	5	1	35993
+expedition aes detours film48	RETOUR	2	198	95	301	17	5	1	36433
+expedition aes detours film48	RETOUR	1	856	95	301	17	5	1	36883
+expedition mvs detours maille	DESCENTE	1	165	30	0	1	0	0	324
+expedition mvs detours maille	DESCENTE	2	825	30	24	3	0	0	1204
+expedition mvs detours maille	DESCENTE	3	165	30	50	5	0	0	2824
+expedition mvs detours maille	DESCENTE	4	825	28	76	7	0	0	4054
+expedition mvs detours maille	DESCENTE	5	655	29	125	9	0	0	6099
+expedition mvs detours maille	DESCENTE	6	825	35	125	9	1	0	6473
+expedition mvs detours maille	DESCENTE	7	165	37	119	11	1	0	7323
+expedition mvs detours maille	DESCENTE	8	825	45	133	12	1	0	8843
+expedition mvs detours maille	DESCENTE	9	165	47	155	13	1	0	9523
+expedition mvs detours maille	DESCENTE	10	655	43	180	13	1	0	10547
+expedition mvs detours maille	DESCENTE	11	165	35	180	13	2	0	10971
+expedition mvs detours maille	DESCENTE	12	825	38	168	16	2	0	11661
+expedition mvs detours maille	DESCENTE	13	165	58	184	18	2	0	14005
+expedition mvs detours maille	DESCENTE	14	825	41	206	20	2	0	14745
+expedition mvs detours maille	DESCENTE	15	655	35	233	20	2	0	15979
+expedition mvs detours maille	DESCENTE	16	825	42	233	21	3	0	16293
+expedition mvs detours maille	DESCENTE	17	165	15	227	22	3	0	17293
+expedition mvs detours maille	DESCENTE	18	825	75	281	19	3	0	19333
+expedition mvs detours maille	DESCENTE	19	165	74	301	20	3	0	20053
+expedition mvs detours maille	DESCENTE	20	655	41	328	20	3	0	21367
+expedition mvs detours maille	DESCENTE	21	165	44	328	21	4	0	21793
+expedition mvs detours maille	DESCENTE	22	825	50	312	23	4	0	22403
+expedition mvs detours maille	DESCENTE	23	165	90	322	23	4	0	23447
+expedition mvs detours maille	DESCENTE	24	825	45	344	24	4	0	24177
+expedition mvs detours maille	DESCENTE	25	655	63	369	24	4	0	25581
+expedition mvs detours maille	RETOUR	26	132	95	369	25	5	1	26135
+expedition mvs detours maille	RETOUR	25	335	95	369	25	5	1	26175
+expedition mvs detours maille	RETOUR	24	166	95	369	25	5	1	26285
+expedition mvs detours maille	RETOUR	23	824	95	369	25	5	1	26725
+expedition mvs detours maille	RETOUR	22	164	95	369	25	5	1	27125
+expedition mvs detours maille	RETOUR	21	824	95	369	25	5	1	27545
+expedition mvs detours maille	RETOUR	20	335	95	369	25	5	1	27985
+expedition mvs detours maille	RETOUR	19	824	95	369	25	5	1	28095
+expedition mvs detours maille	RETOUR	18	196	95	369	25	5	1	28495
+expedition mvs detours maille	RETOUR	17	826	95	369	25	5	1	28905
+expedition mvs detours maille	RETOUR	16	196	95	369	25	5	1	29325
+expedition mvs detours maille	RETOUR	15	335	95	369	25	5	1	29795
+expedition mvs detours maille	RETOUR	14	164	95	369	25	5	1	29905
+expedition mvs detours maille	RETOUR	13	826	95	369	25	5	1	30325
+expedition mvs detours maille	RETOUR	12	196	91	369	25	5	1	30745
+expedition mvs detours maille	RETOUR	11	824	95	369	25	5	1	31155
+expedition mvs detours maille	RETOUR	10	335	95	369	25	5	1	31555
+expedition mvs detours maille	RETOUR	9	858	95	369	25	5	1	31665
+expedition mvs detours maille	RETOUR	8	164	95	369	25	5	1	32095
+expedition mvs detours maille	RETOUR	7	826	95	369	25	5	1	32515
+expedition mvs detours maille	RETOUR	6	166	95	369	25	5	1	32935
+expedition mvs detours maille	RETOUR	5	335	95	369	25	5	1	33355
+expedition mvs detours maille	RETOUR	4	166	95	369	25	5	1	33465
+expedition mvs detours maille	RETOUR	3	826	95	369	25	5	1	33885
+expedition mvs detours maille	RETOUR	2	198	95	369	25	5	1	34325
+expedition mvs detours maille	RETOUR	1	856	95	369	25	5	1	34775
+checks aes	DESCENTE	1	165	30	0	1	0	0	50
+checks aes	DESCENTE	2	825	30	24	3	0	0	830
+checks aes	DESCENTE	3	165	27	50	5	0	0	1900
+checks aes	DESCENTE	4	825	25	76	7	0	0	2490
+checks aes	DESCENTE	5	655	35	108	7	0	0	3160
+checks aes	DESCENTE	6	825	40	108	7	1	0	3534
+checks aes	DESCENTE	7	165	38	98	9	1	0	4304
+checks aes	DESCENTE	8	825	19	112	10	1	0	4964
+checks aes	DESCENTE	9	165	24	122	10	1	0	5574
+checks aes	DESCENTE	10	655	40	132	9	1	0	6214
+checks aes	DESCENTE	11	165	38	132	8	2	0	6618
+checks aes	DESCENTE	12	825	38	120	11	2	0	7278
+checks aes	DESCENTE	13	165	37	132	13	2	0	7948
+checks aes	DESCENTE	14	825	17	142	14	2	0	8508
+checks aes	DESCENTE	15	655	29	152	11	2	0	9218
+checks aes	DESCENTE	16	825	28	152	11	3	0	9592
+checks aes	DESCENTE	17	165	16	142	9	3	0	10472
+checks aes	DESCENTE	18	825	19	154	8	3	0	11272
+checks aes	DESCENTE	19	165	26	162	7	3	0	11922
+checks aes	DESCENTE	20	655	40	172	4	3	0	12622
+checks aes	DESCENTE	21	165	41	172	2	4	0	13158
+checks aes	DESCENTE	22	825	46	156	4	4	0	13768
+checks aes	DESCENTE	23	165	41	164	4	4	0	14468
+checks aes	DESCENTE	24	825	18	174	3	4	0	15128
+checks aes	DESCENTE	25	655	34	182	1	4	0	15858
+checks aes	RETOUR	26	132	90	182	1	5	1	16552
+checks aes	RETOUR	25	335	90	182	1	5	1	16592
+checks aes	RETOUR	24	166	90	182	1	5	1	16702
+checks aes	RETOUR	23	824	90	182	1	5	1	17142
+checks aes	RETOUR	22	164	90	182	1	5	1	17542
+checks aes	RETOUR	21	824	90	182	1	5	1	17962
+checks aes	RETOUR	20	335	90	182	1	5	1	18402
+checks aes	RETOUR	19	824	90	182	1	5	1	18512
+checks aes	RETOUR	18	196	90	182	1	5	1	18912
+checks aes	RETOUR	17	826	90	182	1	5	1	19322
+checks aes	RETOUR	16	196	90	182	1	5	1	19742
+checks aes	RETOUR	15	335	87	182	1	5	1	20212
+checks aes	RETOUR	14	164	88	182	1	5	1	20322
+checks aes	RETOUR	13	826	90	182	1	5	1	20742
+checks aes	RETOUR	12	196	87	182	1	5	1	21162
+checks aes	RETOUR	11	824	90	182	1	5	1	21572
+checks aes	RETOUR	10	335	90	182	1	5	1	21972
+checks aes	RETOUR	9	858	90	182	1	5	1	22082
+checks aes	RETOUR	8	164	90	182	1	5	1	22512
+checks aes	RETOUR	7	826	90	182	1	5	1	22932
+checks aes	RETOUR	6	166	86	182	1	5	1	23352
+checks aes	RETOUR	5	335	90	182	1	5	1	23772
+checks aes	RETOUR	4	166	90	182	1	5	1	23882
+checks aes	RETOUR	3	826	90	184	1	5	1	24342
+checks aes	RETOUR	2	198	90	184	1	5	1	24782
+checks aes	RETOUR	1	856	90	184	1	5	1	25232
+checks mvs	DESCENTE	1	165	30	0	1	0	0	324
+checks mvs	DESCENTE	2	825	30	24	3	0	0	1104
+checks mvs	DESCENTE	3	165	27	50	5	0	0	2174
+checks mvs	DESCENTE	4	825	25	76	7	0	0	2764
+checks mvs	DESCENTE	5	655	35	108	7	0	0	3434
+checks mvs	DESCENTE	6	825	40	108	7	1	0	3808
+checks mvs	DESCENTE	7	165	38	98	9	1	0	4578
+checks mvs	DESCENTE	8	825	19	112	10	1	0	5238
+checks mvs	DESCENTE	9	165	24	122	10	1	0	5848
+checks mvs	DESCENTE	10	655	40	132	9	1	0	6488
+checks mvs	DESCENTE	11	165	38	132	8	2	0	6892
+checks mvs	DESCENTE	12	825	38	120	11	2	0	7552
+checks mvs	DESCENTE	13	165	37	132	13	2	0	8222
+checks mvs	DESCENTE	14	825	17	142	14	2	0	8782
+checks mvs	DESCENTE	15	655	29	152	11	2	0	9492
+checks mvs	DESCENTE	16	825	28	152	11	3	0	9866
+checks mvs	DESCENTE	17	165	16	142	9	3	0	10746
+checks mvs	DESCENTE	18	825	19	154	8	3	0	11546
+checks mvs	DESCENTE	19	165	26	162	7	3	0	12196
+checks mvs	DESCENTE	20	655	40	172	4	3	0	12896
+checks mvs	DESCENTE	21	165	41	172	2	4	0	13432
+checks mvs	DESCENTE	22	825	46	156	4	4	0	14042
+checks mvs	DESCENTE	23	165	41	164	4	4	0	14742
+checks mvs	DESCENTE	24	825	18	174	3	4	0	15402
+checks mvs	DESCENTE	25	655	34	182	1	4	0	16132
+checks mvs	RETOUR	26	132	90	182	1	5	1	16826
+checks mvs	RETOUR	25	335	90	182	1	5	1	16866
+checks mvs	RETOUR	24	166	90	182	1	5	1	16976
+checks mvs	RETOUR	23	824	90	182	1	5	1	17416
+checks mvs	RETOUR	22	164	90	182	1	5	1	17816
+checks mvs	RETOUR	21	824	90	182	1	5	1	18236
+checks mvs	RETOUR	20	335	90	182	1	5	1	18676
+checks mvs	RETOUR	19	824	90	182	1	5	1	18786
+checks mvs	RETOUR	18	196	90	182	1	5	1	19186
+checks mvs	RETOUR	17	826	90	182	1	5	1	19596
+checks mvs	RETOUR	16	196	90	182	1	5	1	20016
+checks mvs	RETOUR	15	335	87	182	1	5	1	20486
+checks mvs	RETOUR	14	164	88	182	1	5	1	20596
+checks mvs	RETOUR	13	826	90	182	1	5	1	21016
+checks mvs	RETOUR	12	196	87	182	1	5	1	21436
+checks mvs	RETOUR	11	824	90	182	1	5	1	21846
+checks mvs	RETOUR	10	335	90	182	1	5	1	22246
+checks mvs	RETOUR	9	858	90	182	1	5	1	22356
+checks mvs	RETOUR	8	164	90	182	1	5	1	22786
+checks mvs	RETOUR	7	826	90	182	1	5	1	23206
+checks mvs	RETOUR	6	166	86	182	1	5	1	23626
+checks mvs	RETOUR	5	335	90	182	1	5	1	24046
+checks mvs	RETOUR	4	166	90	182	1	5	1	24156
+checks mvs	RETOUR	3	826	90	184	1	5	1	24616
+checks mvs	RETOUR	2	198	90	184	1	5	1	25056
+checks mvs	RETOUR	1	856	90	184	1	5	1	25506
+borne mvs arcade ram	DESCENTE	1	165	30	0	1	0	0	334
+borne mvs arcade ram	DESCENTE	2	825	30	24	3	0	0	1114
+borne mvs arcade ram	DESCENTE	3	165	27	50	5	0	0	2184
+borne mvs arcade ram	DESCENTE	4	825	25	76	7	0	0	2774
+borne mvs arcade ram	DESCENTE	5	655	35	108	7	0	0	3444
+borne mvs arcade ram	DESCENTE	6	825	40	108	7	1	0	3818
+borne mvs arcade ram	DESCENTE	7	165	38	98	9	1	0	4588
+borne mvs arcade ram	DESCENTE	8	825	19	112	10	1	0	5248
+borne mvs arcade ram	DESCENTE	9	165	24	122	10	1	0	5858
+borne mvs arcade ram	DESCENTE	10	655	40	132	9	1	0	6498
+borne mvs arcade ram	DESCENTE	11	165	38	132	8	2	0	6902
+borne mvs arcade ram	DESCENTE	12	825	38	120	11	2	0	7562
+borne mvs arcade ram	DESCENTE	13	165	37	132	13	2	0	8232
+borne mvs arcade ram	DESCENTE	14	825	17	142	14	2	0	8792
+borne mvs arcade ram	DESCENTE	15	655	29	152	11	2	0	9502
+borne mvs arcade ram	DESCENTE	16	825	28	152	11	3	0	9876
+borne mvs arcade ram	DESCENTE	17	165	16	142	9	3	0	10756
+borne mvs arcade ram	DESCENTE	18	825	19	154	8	3	0	11556
+borne mvs arcade ram	DESCENTE	19	165	26	162	7	3	0	12206
+borne mvs arcade ram	DESCENTE	20	655	40	172	4	3	0	12906
+borne mvs arcade ram	DESCENTE	21	165	41	172	2	4	0	13442
+borne mvs arcade ram	DESCENTE	22	825	46	156	4	4	0	14052
+borne mvs arcade ram	DESCENTE	23	165	41	164	4	4	0	14752
+borne mvs arcade ram	DESCENTE	24	825	18	174	3	4	0	15412
+borne mvs arcade ram	DESCENTE	25	655	34	182	1	4	0	16142
+borne mvs arcade ram	RETOUR	26	132	90	182	1	5	1	16836
+borne mvs arcade ram	RETOUR	25	335	90	182	1	5	1	16876
+borne mvs arcade ram	RETOUR	24	166	90	182	1	5	1	16986
+borne mvs arcade ram	RETOUR	23	824	90	182	1	5	1	17426
+borne mvs arcade ram	RETOUR	22	164	90	182	1	5	1	17826
+borne mvs arcade ram	RETOUR	21	824	90	182	1	5	1	18246
+borne mvs arcade ram	RETOUR	20	335	90	182	1	5	1	18686
+borne mvs arcade ram	RETOUR	19	824	90	182	1	5	1	18796
+borne mvs arcade ram	RETOUR	18	196	90	182	1	5	1	19196
+borne mvs arcade ram	RETOUR	17	826	90	182	1	5	1	19606
+borne mvs arcade ram	RETOUR	16	196	90	182	1	5	1	20026
+borne mvs arcade ram	RETOUR	15	335	87	182	1	5	1	20496
+borne mvs arcade ram	RETOUR	14	164	88	182	1	5	1	20606
+borne mvs arcade ram	RETOUR	13	826	90	182	1	5	1	21026
+borne mvs arcade ram	RETOUR	12	196	87	182	1	5	1	21446
+borne mvs arcade ram	RETOUR	11	824	90	182	1	5	1	21856
+borne mvs arcade ram	RETOUR	10	335	90	182	1	5	1	22256
+borne mvs arcade ram	RETOUR	9	858	90	182	1	5	1	22366
+borne mvs arcade ram	RETOUR	8	164	90	182	1	5	1	22796
+borne mvs arcade ram	RETOUR	7	826	90	182	1	5	1	23216
+borne mvs arcade ram	RETOUR	6	166	86	182	1	5	1	23636
+borne mvs arcade ram	RETOUR	5	335	90	182	1	5	1	24056
+borne mvs arcade ram	RETOUR	4	166	90	182	1	5	1	24166
+borne mvs arcade ram	RETOUR	3	826	90	184	1	5	1	24626
+borne mvs arcade ram	RETOUR	2	198	90	184	1	5	1	25066
+borne mvs arcade ram	RETOUR	1	856	90	184	1	5	1	25516
+balance aes 2 1 0	DESCENTE	1	165	30	0	1	0	0	70
+balance aes 2 1 0	DESCENTE	2	825	30	26	3	0	0	920
+balance aes 2 1 0	DESCENTE	3	165	30	52	5	0	0	1480
+balance aes 2 1 0	DESCENTE	4	825	23	86	6	0	0	2180
+balance aes 2 1 0	DESCENTE	5	655	35	112	7	0	0	3050
+balance aes 2 1 0	DESCENTE	6	825	36	112	8	1	0	3364
+balance aes 2 1 0	DESCENTE	7	165	36	102	10	1	0	4024
+balance aes 2 1 0	DESCENTE	8	825	37	114	11	1	0	4624
+balance aes 2 1 0	DESCENTE	9	165	34	122	11	1	0	5194
+balance aes 2 1 0	DESCENTE	10	655	39	132	11	1	0	5774
+balance aes 2 1 0	DESCENTE	11	165	41	132	12	2	0	6138
+balance aes 2 1 0	DESCENTE	12	825	45	120	14	2	0	6828
+balance aes 2 1 0	DESCENTE	13	165	28	134	15	2	0	7498
+balance aes 2 1 0	DESCENTE	14	825	30	142	15	2	0	8098
+balance aes 2 1 0	DESCENTE	15	655	32	152	16	2	0	8738
+balance aes 2 1 0	DESCENTE	16	825	30	152	17	3	0	9052
+balance aes 2 1 0	DESCENTE	17	165	23	140	16	3	0	9802
+balance aes 2 1 0	DESCENTE	18	825	24	154	16	3	0	10582
+balance aes 2 1 0	DESCENTE	19	165	24	162	15	3	0	11242
+balance aes 2 1 0	DESCENTE	20	655	34	168	14	3	0	11842
+balance aes 2 1 0	DESCENTE	21	165	36	168	15	4	0	12268
+balance aes 2 1 0	DESCENTE	22	825	41	152	17	4	0	12868
+balance aes 2 1 0	DESCENTE	23	165	37	162	17	4	0	13638
+balance aes 2 1 0	DESCENTE	24	825	36	170	17	4	0	14238
+balance aes 2 1 0	DESCENTE	25	655	34	180	17	4	0	14918
+balance aes 2 1 0	RETOUR	26	132	90	180	16	5	1	15502
+balance aes 2 1 0	RETOUR	25	335	90	180	16	5	1	15542
+balance aes 2 1 0	RETOUR	24	198	90	180	16	5	1	15652
+balance aes 2 1 0	RETOUR	23	856	90	180	16	5	1	16062
+balance aes 2 1 0	RETOUR	22	196	90	180	16	5	1	16472
+balance aes 2 1 0	RETOUR	21	856	90	180	16	5	1	16902
+balance aes 2 1 0	RETOUR	20	335	90	180	16	5	1	17332
+balance aes 2 1 0	RETOUR	19	856	90	180	16	5	1	17442
+balance aes 2 1 0	RETOUR	18	164	90	180	16	5	1	17872
+balance aes 2 1 0	RETOUR	17	858	90	180	16	5	1	18292
+balance aes 2 1 0	RETOUR	16	164	90	180	16	5	1	18722
+balance aes 2 1 0	RETOUR	15	335	81	182	16	5	1	19212
+balance aes 2 1 0	RETOUR	14	196	82	182	16	5	1	19322
+balance aes 2 1 0	RETOUR	13	858	86	184	16	5	1	19772
+balance aes 2 1 0	RETOUR	12	164	90	184	16	5	1	20202
+balance aes 2 1 0	RETOUR	11	856	90	184	16	5	1	20622
+balance aes 2 1 0	RETOUR	10	335	90	184	16	5	1	21032
+balance aes 2 1 0	RETOUR	9	826	90	184	16	5	1	21142
+balance aes 2 1 0	RETOUR	8	196	86	184	16	5	1	21562
+balance aes 2 1 0	RETOUR	7	858	90	184	16	5	1	22012
+balance aes 2 1 0	RETOUR	6	198	90	184	16	5	1	22442
+balance aes 2 1 0	RETOUR	5	335	90	184	16	5	1	22852
+balance aes 2 1 0	RETOUR	4	198	90	184	16	5	1	22962
+balance aes 2 1 0	RETOUR	3	858	90	184	16	5	1	23392
+balance aes 2 1 0	RETOUR	2	166	90	184	16	5	1	23842
+balance aes 2 1 0	RETOUR	1	824	90	184	16	5	1	24242
+balance mvs 3 2 0	DESCENTE	1	165	30	45	1	0	0	364
+balance mvs 3 2 0	DESCENTE	2	825	30	71	3	0	0	1074
+balance mvs 3 2 0	DESCENTE	3	165	24	97	5	0	0	1684
+balance mvs 3 2 0	DESCENTE	4	825	33	121	7	0	0	2484
+balance mvs 3 2 0	DESCENTE	5	655	33	153	8	0	0	3104
+balance mvs 3 2 0	DESCENTE	6	825	39	153	8	1	0	3478
+balance mvs 3 2 0	DESCENTE	7	165	40	141	10	1	0	4148
+balance mvs 3 2 0	DESCENTE	8	825	34	155	11	1	0	4798
+balance mvs 3 2 0	DESCENTE	9	165	18	165	11	1	0	5498
+balance mvs 3 2 0	DESCENTE	10	655	38	171	10	1	0	6058
+balance mvs 3 2 0	DESCENTE	11	165	31	171	9	2	0	6462
+balance mvs 3 2 0	DESCENTE	12	825	38	159	11	2	0	7122
+balance mvs 3 2 0	DESCENTE	13	165	41	173	13	2	0	7822
+balance mvs 3 2 0	DESCENTE	14	825	51	181	13	2	0	8412
+balance mvs 3 2 0	DESCENTE	15	655	40	191	12	2	0	9042
+balance mvs 3 2 0	DESCENTE	16	825	35	191	13	3	0	9406
+balance mvs 3 2 0	DESCENTE	17	165	24	181	14	3	0	10286
+balance mvs 3 2 0	DESCENTE	18	825	21	195	10	3	0	11106
+balance mvs 3 2 0	DESCENTE	19	165	22	205	6	3	0	11936
+balance mvs 3 2 0	DESCENTE	20	655	37	211	4	3	0	12506
+balance mvs 3 2 0	DESCENTE	21	165	38	211	2	4	0	13042
+balance mvs 3 2 0	DESCENTE	22	825	46	195	4	4	0	13862
+balance mvs 3 2 0	DESCENTE	23	165	47	203	4	4	0	14772
+balance mvs 3 2 0	DESCENTE	24	825	18	211	3	4	0	15382
+balance mvs 3 2 0	DESCENTE	25	655	83	219	0	4	0	15962
+balance mvs 3 2 0	RETOUR	26	132	90	219	1	5	1	16566
+balance mvs 3 2 0	RETOUR	25	335	90	219	1	5	1	16606
+balance mvs 3 2 0	RETOUR	24	198	90	219	1	5	1	16716
+balance mvs 3 2 0	RETOUR	23	856	90	219	1	5	1	17126
+balance mvs 3 2 0	RETOUR	22	196	90	219	1	5	1	17536
+balance mvs 3 2 0	RETOUR	21	856	90	219	1	5	1	18186
+balance mvs 3 2 0	RETOUR	20	335	90	219	1	5	1	18836
+balance mvs 3 2 0	RETOUR	19	856	90	219	1	5	1	18946
+balance mvs 3 2 0	RETOUR	18	164	90	219	1	5	1	19376
+balance mvs 3 2 0	RETOUR	17	858	90	219	1	5	1	19816
+balance mvs 3 2 0	RETOUR	16	164	90	219	1	5	1	20296
+balance mvs 3 2 0	RETOUR	15	335	90	219	1	5	1	20736
+balance mvs 3 2 0	RETOUR	14	196	90	219	1	5	1	20846
+balance mvs 3 2 0	RETOUR	13	858	90	219	1	5	1	21256
+balance mvs 3 2 0	RETOUR	12	164	90	219	1	5	1	21726
+balance mvs 3 2 0	RETOUR	11	856	90	219	1	5	1	22176
+balance mvs 3 2 0	RETOUR	10	335	90	219	1	5	1	22606
+balance mvs 3 2 0	RETOUR	9	826	90	219	1	5	1	22716
+balance mvs 3 2 0	RETOUR	8	196	90	219	1	5	1	23156
+balance mvs 3 2 0	RETOUR	7	858	90	219	1	5	1	23646
+balance mvs 3 2 0	RETOUR	6	198	89	219	1	5	1	24076
+balance mvs 3 2 0	RETOUR	5	335	90	219	1	5	1	24486
+balance mvs 3 2 0	RETOUR	4	198	90	219	1	5	1	24596
+balance mvs 3 2 0	RETOUR	3	858	90	219	1	5	1	25006
+balance mvs 3 2 0	RETOUR	2	166	90	219	1	5	1	25476
+balance mvs 3 2 0	RETOUR	1	824	90	219	1	5	1	25876
+balance aes 4 3 0	DESCENTE	1	165	30	0	5	0	0	110
+balance aes 4 3 0	DESCENTE	2	825	30	26	7	0	0	1000
+balance aes 4 3 0	DESCENTE	3	165	23	52	9	0	0	1630
+balance aes 4 3 0	DESCENTE	4	825	20	84	11	0	0	2520
+balance aes 4 3 0	DESCENTE	5	655	29	110	12	0	0	3130
+balance aes 4 3 0	DESCENTE	6	825	35	110	12	1	0	3504
+balance aes 4 3 0	DESCENTE	7	165	30	100	14	1	0	4234
+balance aes 4 3 0	DESCENTE	8	825	30	114	15	1	0	4894
+balance aes 4 3 0	DESCENTE	9	165	29	122	15	1	0	5554
+balance aes 4 3 0	DESCENTE	10	655	38	132	14	1	0	6174
+balance aes 4 3 0	DESCENTE	11	165	36	132	13	2	0	6578
+balance aes 4 3 0	DESCENTE	12	825	40	120	15	2	0	7288
+balance aes 4 3 0	DESCENTE	13	165	45	134	17	2	0	7988
+balance aes 4 3 0	DESCENTE	14	825	46	146	18	2	0	8608
+balance aes 4 3 0	DESCENTE	15	655	35	156	18	2	0	9238
+balance aes 4 3 0	DESCENTE	16	825	40	156	18	3	0	9612
+balance aes 4 3 0	DESCENTE	17	165	17	146	14	3	0	10802
+balance aes 4 3 0	DESCENTE	18	825	25	160	13	3	0	11562
+balance aes 4 3 0	DESCENTE	19	165	20	166	13	3	0	12162
+balance aes 4 3 0	DESCENTE	20	655	36	176	9	3	0	12932
+balance aes 4 3 0	DESCENTE	21	165	30	176	7	4	0	13468
+balance aes 4 3 0	DESCENTE	22	825	35	160	9	4	0	14058
+balance aes 4 3 0	DESCENTE	23	165	39	170	9	4	0	14718
+balance aes 4 3 0	DESCENTE	24	825	43	178	9	4	0	15578
+balance aes 4 3 0	DESCENTE	25	655	44	188	9	4	0	16358
+balance aes 4 3 0	RETOUR	26	132	90	188	9	5	1	17132
+balance aes 4 3 0	RETOUR	25	335	90	188	9	5	1	17172
+balance aes 4 3 0	RETOUR	24	166	90	188	9	5	1	17282
+balance aes 4 3 0	RETOUR	23	824	90	188	9	5	1	17722
+balance aes 4 3 0	RETOUR	22	164	90	188	9	5	1	18382
+balance aes 4 3 0	RETOUR	21	824	90	188	9	5	1	18802
+balance aes 4 3 0	RETOUR	20	335	90	188	9	5	1	19242
+balance aes 4 3 0	RETOUR	19	824	90	188	9	5	1	19352
+balance aes 4 3 0	RETOUR	18	196	90	188	9	5	1	19752
+balance aes 4 3 0	RETOUR	17	826	90	188	9	5	1	20182
+balance aes 4 3 0	RETOUR	16	196	89	188	9	5	1	20642
+balance aes 4 3 0	RETOUR	15	335	90	188	9	5	1	21052
+balance aes 4 3 0	RETOUR	14	164	90	188	9	5	1	21162
+balance aes 4 3 0	RETOUR	13	826	90	188	9	5	1	21582
+balance aes 4 3 0	RETOUR	12	196	90	188	9	5	1	22022
+balance aes 4 3 0	RETOUR	11	824	90	188	9	5	1	22482
+balance aes 4 3 0	RETOUR	10	335	90	188	9	5	1	22922
+balance aes 4 3 0	RETOUR	9	858	90	188	9	5	1	23032
+balance aes 4 3 0	RETOUR	8	164	90	188	9	5	1	23462
+balance aes 4 3 0	RETOUR	7	826	90	188	9	5	1	23922
+balance aes 4 3 0	RETOUR	6	166	90	188	9	5	1	24372
+balance aes 4 3 0	RETOUR	5	335	90	188	9	5	1	24772
+balance aes 4 3 0	RETOUR	4	166	90	188	9	5	1	24882
+balance aes 4 3 0	RETOUR	3	826	90	188	9	5	1	25302
+balance aes 4 3 0	RETOUR	2	198	90	188	9	5	1	25742
+balance aes 4 3 0	RETOUR	1	856	90	190	9	5	1	26192
+balance mvs 1 0 1 careful	DESCENTE	1	165	30	0	1	0	0	334
+balance mvs 1 0 1 careful	DESCENTE	2	825	30	24	3	0	0	1114
+balance mvs 1 0 1 careful	DESCENTE	3	165	30	50	5	0	0	2204
+balance mvs 1 0 1 careful	DESCENTE	4	825	22	76	7	0	0	2844
+balance mvs 1 0 1 careful	DESCENTE	5	655	35	108	7	0	0	3534
+balance mvs 1 0 1 careful	DESCENTE	6	825	36	108	6	1	0	3918
+balance mvs 1 0 1 careful	DESCENTE	7	165	36	98	8	1	0	4758
+balance mvs 1 0 1 careful	DESCENTE	8	825	19	112	9	1	0	5378
+balance mvs 1 0 1 careful	DESCENTE	9	165	22	122	9	1	0	6038
+balance mvs 1 0 1 careful	DESCENTE	10	655	30	132	8	1	0	6668
+balance mvs 1 0 1 careful	DESCENTE	11	165	29	132	3	2	0	7112
+balance mvs 1 0 1 careful	DESCENTE	12	825	38	120	6	2	0	7812
+balance mvs 1 0 1 careful	DESCENTE	13	165	33	132	8	2	0	8512
+balance mvs 1 0 1 careful	DESCENTE	14	825	22	142	8	2	0	9232
+balance mvs 1 0 1 careful	DESCENTE	15	655	32	152	7	2	0	9962
+balance mvs 1 0 1 careful	DESCENTE	16	825	32	152	3	3	0	10396
+balance mvs 1 0 1 careful	DESCENTE	17	165	2	142	0	3	0	11556
+balance mvs 1 0 1 careful	DESCENTE	18	825	53	154	1	3	0	12246
+balance mvs 1 0 1 careful	DESCENTE	19	165	35	162	1	3	0	12926
+balance mvs 1 0 1 careful	DESCENTE	20	655	38	172	0	3	0	13566
+balance mvs 1 0 1 careful	DESCENTE	21	165	19	172	1	4	0	14052
+balance mvs 1 0 1 careful	DESCENTE	22	825	30	156	3	4	0	14692
+balance mvs 1 0 1 careful	DESCENTE	23	165	31	164	3	4	0	15332
+balance mvs 1 0 1 careful	DESCENTE	24	825	30	174	3	4	0	16072
+balance mvs 1 0 1 careful	DESCENTE	25	655	32	182	3	4	0	16762
+balance mvs 1 0 1 careful	RETOUR	26	132	90	182	2	5	1	17466
+balance mvs 1 0 1 careful	RETOUR	25	335	90	182	2	5	1	17506
+balance mvs 1 0 1 careful	RETOUR	24	166	90	182	2	5	1	17616
+balance mvs 1 0 1 careful	RETOUR	23	824	90	182	2	5	1	18056
+balance mvs 1 0 1 careful	RETOUR	22	164	90	182	2	5	1	18456
+balance mvs 1 0 1 careful	RETOUR	21	824	90	182	2	5	1	18876
+balance mvs 1 0 1 careful	RETOUR	20	335	90	182	2	5	1	19316
+balance mvs 1 0 1 careful	RETOUR	19	824	90	182	2	5	1	19426
+balance mvs 1 0 1 careful	RETOUR	18	196	90	182	2	5	1	19826
+balance mvs 1 0 1 careful	RETOUR	17	826	90	182	2	5	1	20236
+balance mvs 1 0 1 careful	RETOUR	16	196	90	182	2	5	1	20656
+balance mvs 1 0 1 careful	RETOUR	15	335	87	184	2	5	1	21146
+balance mvs 1 0 1 careful	RETOUR	14	164	88	184	2	5	1	21256
+balance mvs 1 0 1 careful	RETOUR	13	826	90	184	2	5	1	21676
+balance mvs 1 0 1 careful	RETOUR	12	196	90	184	2	5	1	22096
+balance mvs 1 0 1 careful	RETOUR	11	824	90	184	2	5	1	22506
+balance mvs 1 0 1 careful	RETOUR	10	335	90	184	2	5	1	22906
+balance mvs 1 0 1 careful	RETOUR	9	858	90	184	2	5	1	23016
+balance mvs 1 0 1 careful	RETOUR	8	164	90	184	2	5	1	23446
+balance mvs 1 0 1 careful	RETOUR	7	826	90	184	2	5	1	23866
+balance mvs 1 0 1 careful	RETOUR	6	166	90	184	2	5	1	24286
+balance mvs 1 0 1 careful	RETOUR	5	335	90	184	2	5	1	24706
+balance mvs 1 0 1 careful	RETOUR	4	166	90	184	2	5	1	24816
+balance mvs 1 0 1 careful	RETOUR	3	826	90	186	2	5	1	25276
+balance mvs 1 0 1 careful	RETOUR	2	198	90	186	2	5	1	25716
+balance mvs 1 0 1 careful	RETOUR	1	856	90	186	2	5	1	26166
+balance aes 36402 0 1 careful	DESCENTE	1	165	30	0	1	0	0	260
+balance aes 36402 0 1 careful	DESCENTE	2	825	30	26	3	0	0	1370
+balance aes 36402 0 1 careful	DESCENTE	3	165	27	52	5	0	0	2170
+balance aes 36402 0 1 careful	DESCENTE	4	825	26	86	7	0	0	2860
+balance aes 36402 0 1 careful	DESCENTE	5	655	33	112	8	0	0	3740
+balance aes 36402 0 1 careful	DESCENTE	6	825	33	112	7	1	0	4124
+balance aes 36402 0 1 careful	DESCENTE	7	165	35	100	9	1	0	4844
+balance aes 36402 0 1 careful	DESCENTE	8	825	31	116	10	1	0	5774
+balance aes 36402 0 1 careful	DESCENTE	9	165	26	128	9	1	0	6734
+balance aes 36402 0 1 careful	DESCENTE	10	655	32	134	9	1	0	7334
+balance aes 36402 0 1 careful	DESCENTE	11	165	36	134	5	2	0	7768
+balance aes 36402 0 1 careful	DESCENTE	12	825	31	124	7	2	0	8498
+balance aes 36402 0 1 careful	DESCENTE	13	165	35	138	8	2	0	9168
+balance aes 36402 0 1 careful	DESCENTE	14	825	41	144	8	2	0	9728
+balance aes 36402 0 1 careful	DESCENTE	15	655	45	154	9	2	0	10378
+balance aes 36402 0 1 careful	DESCENTE	16	825	33	154	9	3	0	10752
+balance aes 36402 0 1 careful	DESCENTE	17	165	27	142	10	3	0	11492
+balance aes 36402 0 1 careful	DESCENTE	18	825	26	156	8	3	0	12302
+balance aes 36402 0 1 careful	DESCENTE	19	165	23	162	8	3	0	12902
+balance aes 36402 0 1 careful	DESCENTE	20	655	31	174	5	3	0	13572
+balance aes 36402 0 1 careful	DESCENTE	21	165	22	174	1	4	0	14108
+balance aes 36402 0 1 careful	DESCENTE	22	825	35	158	3	4	0	14968
+balance aes 36402 0 1 careful	DESCENTE	23	165	33	164	3	4	0	15558
+balance aes 36402 0 1 careful	DESCENTE	24	825	24	174	3	4	0	16528
+balance aes 36402 0 1 careful	DESCENTE	25	655	33	182	1	4	0	17198
+balance aes 36402 0 1 careful	RETOUR	26	132	90	182	1	5	1	17892
+balance aes 36402 0 1 careful	RETOUR	25	335	90	182	1	5	1	17932
+balance aes 36402 0 1 careful	RETOUR	24	166	90	182	1	5	1	18042
+balance aes 36402 0 1 careful	RETOUR	23	824	90	182	1	5	1	18442
+balance aes 36402 0 1 careful	RETOUR	22	164	90	182	1	5	1	19142
+balance aes 36402 0 1 careful	RETOUR	21	824	90	182	1	5	1	19582
+balance aes 36402 0 1 careful	RETOUR	20	335	90	182	1	5	1	20222
+balance aes 36402 0 1 careful	RETOUR	19	824	90	182	1	5	1	20332
+balance aes 36402 0 1 careful	RETOUR	18	196	90	182	1	5	1	20732
+balance aes 36402 0 1 careful	RETOUR	17	826	90	184	1	5	1	21252
+balance aes 36402 0 1 careful	RETOUR	16	196	90	184	1	5	1	21692
+balance aes 36402 0 1 careful	RETOUR	15	335	90	186	1	5	1	22132
+balance aes 36402 0 1 careful	RETOUR	14	164	90	186	1	5	1	22242
+balance aes 36402 0 1 careful	RETOUR	13	826	90	186	1	5	1	22662
+balance aes 36402 0 1 careful	RETOUR	12	196	90	186	1	5	1	23102
+balance aes 36402 0 1 careful	RETOUR	11	824	90	186	1	5	1	23582
+balance aes 36402 0 1 careful	RETOUR	10	335	90	186	1	5	1	24002
+balance aes 36402 0 1 careful	RETOUR	9	858	90	186	1	5	1	24112
+balance aes 36402 0 1 careful	RETOUR	8	164	90	186	1	5	1	24542
+balance aes 36402 0 1 careful	RETOUR	7	826	90	186	1	5	1	25222
+balance aes 36402 0 1 careful	RETOUR	6	166	90	186	1	5	1	25882
+balance aes 36402 0 1 careful	RETOUR	5	335	90	186	1	5	1	26362
+balance aes 36402 0 1 careful	RETOUR	4	166	90	186	1	5	1	26472
+balance aes 36402 0 1 careful	RETOUR	3	826	90	186	1	5	1	26892
+balance aes 36402 0 1 careful	RETOUR	2	198	90	186	1	5	1	27332
+balance aes 36402 0 1 careful	RETOUR	1	856	90	186	1	5	1	27922

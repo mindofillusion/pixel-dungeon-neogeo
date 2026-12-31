@@ -1,0 +1,6 @@
+7 candidates min 13 seed 6249 mean 25.425201416015625 max 38 none 0
+7 ordered pairs min 0 seed 21339 mean 133.88037109375 max 406 none 1
+7 shop pairs min 0 seed 3125 mean 102.53022766113281 max 345 none 4
+6 candidates min 5 seed 14120 mean 23.2520751953125 max 37 none 0
+6 ordered pairs min 0 seed 395 mean 91.3917236328125 max 356 none 40
+6 shop pairs min 0 seed 71 mean 53.02915954589844 max 306 none 222

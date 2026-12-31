@@ -1,0 +1,7 @@
+mem 2048
+boot 288 4b73bf54b0cd17e3cf02913dead1b2899acfad9f9e7d7ecf4bc35dd4771802f1
+depart (26702, 165, 1, 30, 0, 20, 1, 4, 1, 1) errors 0
+init (134, 495, 175, 0, 8, 8, 8, 8, 195, 493)
+paid-history (26702, 493, 1, 28, 4, 368, 1, 1, 1, 28) errors 0
+paid-exit (26702, 493, 1, 28, 4, 422, 1, 1, 1, 28) errors 0
+OK long B keeps credit, short B confirms exit, cleared history and RAM 766

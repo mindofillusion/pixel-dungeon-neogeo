@@ -7,11 +7,11 @@ if [[ $# != 1 || $1 == --help ]]; then
     echo "Usage: bash test-geolith.sh BIOS_DIRECTORY | --prepare"
     exit 2
 fi
-stage=$(mktemp -d "${TMPDIR:-/tmp}/m201.XXXXXXXX")
+stage=$(mktemp -d "${TMPDIR:-/tmp}/m206.XXXXXXXX")
 echo "Bench: $stage"
 rev=b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43
 archive=1abc89ed277bd4b6307edf9987b9dcce5c6cea407859ff549ac21863d881c743
-release=https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201
+release=https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206
 fetch() {
     curl -fsSL --proto '=https' --retry 3 "$1" -o "$2"
 }
@@ -30,18 +30,18 @@ mkdir "$stage/core" "$stage/input"
     cp core/bench.so input/
 )
 while read -r hash file; do
-    if [[ -n ${M201_ROMS:-} ]]; then
-        cp -- "$M201_ROMS/$file" "$stage/input/$file"
+    if [[ -n ${M206_ROMS:-} ]]; then
+        cp -- "$M206_ROMS/$file" "$stage/input/$file"
     else
         fetch "$release/$file" "$stage/input/$file"
     fi
-done < "$root/Validation/M201/ROM-SHA256.txt"
+done < "$root/Validation/M206/ROM-SHA256.txt"
 cp "$root"/Sources/{*.py,scenarios.txt,CARDS-SHA256.txt,finale.ref} "$stage/input/"
 find "$root/Cartes" -type f \( -name '*.mcr' -o -name '*.ref' \) -exec cp -t "$stage/input" {} +
-cp "$root/Validation/M201/ROM-SHA256.txt" "$stage/input/"
+cp "$root/Validation/M206/ROM-SHA256.txt" "$stage/input/"
 cp "$root"/tools/geolith/legacy/{*.mcr,legacy.sha256} "$stage/input/"
 cp "$root"/tools/geolith/{run.py,audit.py} "$stage/"
-cp "$root/Validation/M201/expected.sha256" "$stage/"
+cp "$root/Validation/M206/expected.sha256" "$stage/"
 (
     cd "$stage/input"
     sha256sum -c ROM-SHA256.txt

@@ -1,0 +1,38 @@
+M201, then M206 before CRC optimization
+201 aes
+aes 21947 completed loops
+frames median/p95/p99/max 2 3 3 4
+cycles median/p95/p99/max 17421 209892 242712 474350
+words median/p95/p99/max 211 758 766 1159
+stack median/p95/p99/max 24 60 60 100
+201 mvs
+mvs 21947 completed loops
+frames median/p95/p99/max 2 3 3 4
+cycles median/p95/p99/max 17421 209892 242712 474350
+words median/p95/p99/max 211 758 766 1159
+stack median/p95/p99/max 24 60 60 100
+206 aes
+aes 23008 completed loops
+frames median/p95/p99/max 2 3 3 5
+cycles median/p95/p99/max 18338 212309 242422 572744
+words median/p95/p99/max 211 758 766 1159
+stack median/p95/p99/max 24 60 84 98
+206 mvs
+mvs 23008 completed loops
+frames median/p95/p99/max 2 3 3 5
+cycles median/p95/p99/max 18338 212309 242422 572744
+words median/p95/p99/max 211 758 766 1159
+stack median/p95/p99/max 24 60 84 98
+M206 final
+206 aes
+aes 23035 completed loops
+frames median/p95/p99/max 2 3 3 4
+cycles median/p95/p99/max 18346 212301 242490 500454
+words median/p95/p99/max 211 758 766 1159
+stack median/p95/p99/max 24 60 84 98
+206 mvs
+mvs 23035 completed loops
+frames median/p95/p99/max 2 3 3 4
+cycles median/p95/p99/max 18346 212301 242490 500454
+words median/p95/p99/max 211 758 766 1159
+stack median/p95/p99/max 24 60 84 98

@@ -1,0 +1,2 @@
+7 rooms min/mean/max 23 34.57484436035156 48 edges 35 62.26136779785156 91 disconnected 0
+6 rooms min/mean/max 29 39.34532165527344 53 edges 48 71.28117370605469 98 disconnected 0

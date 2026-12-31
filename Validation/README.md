@@ -1,6 +1,6 @@
 # Geolith sur SER5 / Geolith on SER5
 
-[Version actuelle · M201 / Current release](M201/README.md)
+[Préversion M206 / Development preview](M206/README.md) · [Version candidate M201 / Release candidate](M201/README.md)
 
 ## M200 · Archives
 

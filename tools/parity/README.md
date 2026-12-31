@@ -2,6 +2,8 @@
 
 [Retour au suivi des sources](../../UPSTREAM.md) · [Geolith](../../GEOLITH.md)
 
+[Prototype M207 · Graphe des salles / Room partition and adjacency](Rooms.md)
+
 Les commandes suivantes utilisent le dossier temporaire B indiqué par la construction M201 et le dossier P annoncé par le banc Geolith. Exécuter depuis la racine du dépôt, sous Debian 13 amd64. La vérification Java demande en plus un JDK 21 et l’archive exacte de Watabou (ca458a2, SHA-256 indiqué dans UPSTREAM.md). Les traces de référence sont déjà incluses pour vérifier le 68000 sans JDK. La ROM de diagnostic est temporaire. Ne jamais la distribuer comme version jouable.
 
 Use the temporary build directory B from the M201 build and the prepared bench directory P printed by the scripts below. Run from the repository root on Debian 13 amd64. Only the Java step needs JDK 21 and the exact reviewed Watabou ZIP. The committed traces allow 68000 checks without Java. The diagnostic cartridge is disposable and cannot be played.
@@ -12,10 +14,10 @@ python3 -B tools/oracle.py /path/to/pixel-dungeon-master.zip
 bash rebuild-public.sh ../ir68 m201
 bash test-geolith.sh --prepare
 B=/tmp/pd-m201.REPLACE
-P=/tmp/m201.REPLACE
+P=/tmp/m206.REPLACE
 T=$(mktemp -d)
 python3 -B tools/parity/check.py build "$B/sdk/vasmm68k_mot" \
-  "$P/input/Pixel-Dungeon-M201.neo" "$T/diag.neo"
+  "$B/rom/Pixel-Dungeon-M201.neo" "$T/diag.neo"
 for system in aes mvs; do
   python3 -B tools/parity/check.py run "$system" "$T/diag.neo" "$HOME/bios" "$P/input/bench.so"
 done
@@ -35,17 +37,39 @@ Le diagnostic assemble [rules202.inc](../../Sources/rules202.inc) et [fixture.s]
 | Actor et Char | 4 | Pas, repas de trois unités, report, vitesse et lenteur. Délais Q8.8. Aucun test de départage des acteurs ici |
 | Char.hit | 128 | 8 × 8 couples de tirages imposés, attaque 10, défense 5, magique ou physique |
 | Ballistica.cast | 1 344 | 224 destinations depuis le centre, six configurations. Case d’impact et trace complète, y compris cible répétée, obstacle, occlusion, occupant, prolongement magique et case évitable |
-| Total | 1 553 | Par BIOS |
+| Armor.DR | 40 | Cinq rangs, quatre grades et présence ou absence de glyphe |
+| Total | 1 593 | Par BIOS |
 
 ## Scope
 
-The runner verifies an independent SHA-256 pin before compiling the selected methods with deterministic substitutes for Android and randomness. No unreviewed archive is executed. Use `--print` to inspect rather than update the reference. The diagnostic ROM redirects the engine step in a copy of the M201 campaign and runs one input vector per frame. The host reads RAM to compare outputs. This verifies isolated rules, not their integration into gameplay. The 1,553 cases per BIOS cover 25 XP thresholds, 26 minimum trap counts, 26 unresisted poison sequences, four clock cases, 128 opposed rolls and 1,344 projectile traces.
+The runner verifies an independent SHA-256 pin before compiling the selected methods with deterministic substitutes for Android and randomness. No unreviewed archive is executed. Use `--print` to inspect rather than update the reference. The diagnostic ROM redirects the engine step in a copy of the M201 campaign and runs one input vector per frame. The host reads RAM to compare outputs. This verifies isolated rules, not their integration into gameplay. The 1,593 cases per BIOS cover 40 armor values, 25 XP thresholds, 26 minimum trap counts, 26 unresisted poison sequences, four clock cases, 128 opposed rolls and 1,344 projectile traces.
+
+## Vérification du compilateur / Compiler diagnostic
+
+[IR68 #13](https://github.com/mindofillusion/ir68/pull/13) · [bits.py](bits.py) charge une fonction Rust de 36 octets dans une copie de travail. Fournir dans D les deux fichiers produits par la procédure [BTST-SER5.md](https://github.com/mindofillusion/ir68/blob/2afa9ae395806d02c923da52e9f9f83ea5fe561a/neogeo/BTST-SER5.md) du dépôt IR68 avec le profil de scène 2D. Chaque appel présente deux mots complémentaires à la routine. Le premier contient le masque à lire. Le témoin doit échouer à chacune des 1 048 576 comparaisons et la variante corrigée doit toutes les réussir.
+
+Use the IR68 [BTST-SER5.md](https://github.com/mindofillusion/ir68/blob/2afa9ae395806d02c923da52e9f9f83ea5fe561a/neogeo/BTST-SER5.md) instructions to produce control.bin and guarded.bin in D. The 2D scene profile matters. The unguarded control reads the deliberately inverted neighbor word. The corrected probe must pass all 65,536 masks × 16 positions on each BIOS. These temporary diagnostics are independent of the three playable ROMs.
+
+```bash
+for variant in control guarded; do
+  python3 -B tools/parity/bits.py build "$B/sdk/vasmm68k_mot" \
+    "$B/rom/Pixel-Dungeon-M201.neo" "$D/$variant.bin" "$T/$variant.neo"
+  for system in aes mvs; do
+    python3 -B tools/parity/bits.py run "$system" "$T/$variant.neo" \
+      "$HOME/bios" "$P/input/bench.so" "$variant"
+  done
+done
+```
 
 ## Campagnes appariées / Matched campaigns
 
+[Résultats et variantes de stratégie / Results and alternate strategies](../../Validation/M206/Campaigns.md)
+
 ```bash
 python3 -B tools/geolith/survey.py "$P/input" "$HOME/bios" \
-  "$P/input/Pixel-Dungeon-M201.neo" "$T/panel"
+  "$B/rom/Pixel-Dungeon-M201.neo" "$T/panel201"
+python3 -B tools/geolith/survey.py "$P/input" "$HOME/bios" \
+  "$P/input/Pixel-Dungeon-M206.neo" "$T/panel206"
 ```
 
 Le panel déterministe croise 16 graines, quatre classes et deux difficultés. Les BIOS alternent, avec 64 cas de chaque type. `--start 0 --stop 4` sélectionne les indices 0 à 3. La dernière observation est l’entrée de l’étage indiqué, pas le bilan de victoire. Les 52 observations incluent le sanctuaire et la reprise au 26. Les journaux détaillent l’or, les soins et les PV. Un échec du pilote, dont la stratégie est fixe, doit être examiné avant toute conclusion sur la difficulté.

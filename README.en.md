@@ -1,18 +1,20 @@
-# Pixel Dungeon for Neo Geo · M201
+# Pixel Dungeon for Neo Geo · M206
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 288 tests with your BIOS files](GEOLITH.md#english-instructions)
+[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 311 tests with your BIOS files](GEOLITH.md#english-instructions)
 
-[M201 changes and results](Validation/M201/README.md) · [Tracking Watabou updates](UPSTREAM.md#english-workflow)
+[M206 validation](Validation/M206/README.md) · [Tracking Watabou updates](UPSTREAM.md#english-workflow)
 
-**M201 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
+**M206 is a playable development preview.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
-**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201)
+**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M206)
 
-![The four heroes on the M201 title screen](Validation/M201/aes-guide-lang170-1.png)
+![The four heroes on the M206 title screen](Validation/M206/aes-guide-lang170-1.png)
 
-**New in M201** · New games have no traps on floor one. Shadow shots and poison are visible, dim walls retain the regional tileset and the locked chest prompt only appears on a locked chest.
+**New in M206** · Fresh runs use opposed melee rolls, armor that can completely absorb a hit and depth-dependent poison. Crabs and bats move in half-turns. Monks can strike twice. To review the six most recent HP losses, hold **B**, release, then press **D** and **A**. On paid cabinets, confirm only from the quests page. If you see the end-credit prompt, cancel with **B**. See [what matches Watabou and what still differs](Fidelity.md#english-summary).
+
+The [previous M201 candidate](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201) remains available. Back up your card before switching versions.
 
 ## Development status
 
@@ -22,7 +24,7 @@ New games use angled corridors, side chambers and hidden vaults. Throw a seed on
 
 The stick and four buttons handle all game actions. The maps, enemy groups, equipment and quests have been adapted for Neo Geo. Android saves are incompatible. The game has 29 sound effects and no music. BIOS files are excluded.
 
-The [test suite](Sources/scenarios.txt) covers 288 scenarios on the [public Geolith bench tested on SER5](Validation/M201/README.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
+The [test suite](Sources/scenarios.txt) covers 311 scenarios on the [public Geolith bench tested on SER5](Validation/M206/README.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
 
 ## Run the game in Geolith
 
@@ -32,11 +34,11 @@ The [test suite](Sources/scenarios.txt) covers 288 scenarios on the [public Geol
 
 | Build | Where you start |
 |---|---|
-| [Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201.neo) | Floor 1, free play on AES and MVS. |
-| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201-Arcade.neo) | MVS credit play. Insert a coin and press Start or A. AES stays in free play. |
-| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201-Finale.neo) | Face Yog on floor 25, then pursue the Amulet and return home. No card required. |
+| [Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo) | Floor 1, free play on AES and MVS. |
+| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206-Arcade.neo) | MVS credit play. Insert a coin and press Start or A. AES stays in free play. |
+| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206-Finale.neo) | Face Yog on floor 25, then pursue the Amulet and return home. No card required. |
 
-Check downloads against [SHA256SUMS.txt](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/SHA256SUMS.txt).
+Check downloads against [SHA256SUMS.txt](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/SHA256SUMS.txt).
 
 ## Controls
 
@@ -66,7 +68,7 @@ A run takes **832 bytes**. Writing requires 13 free blocks, which can be scatter
 
 In **paid MVS play**, B, D, A ends the credit and clears RAM saves. After about 80 seconds of inactivity, press Start during the ten-second countdown to keep playing. If time runs out the cabinet clears the session. After death, use a credit and Start or C within about ten seconds to continue. C at the title is disabled. A successful card load at the title costs a credit.
 
-M201 keeps the PD68 M5 save format and the original layout of older runs. The 34 sample cards include four older layout versions. Back up your card before saving over an older run. Try the [sample cards](Cartes/README.md) with a separately named ROM copy. See [save instructions and error messages](Playing.md#saving-and-resuming).
+The [M6 save](Storage.md) still fits in 832 bytes. M5 runs retain their format, rules and layout. M201 cannot read M6. The 34 sample cards include four older layout versions. Back up your card before saving over an older run. Try the [sample cards](Cartes/README.md) with a separately named ROM copy. See [save instructions and error messages](Playing.md#saving-and-resuming).
 
 ## Feedback and source
 

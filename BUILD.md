@@ -1,6 +1,6 @@
-# Construire M201 sans kit privé · Build M201 without a private SDK
+# Construire M206 sans kit privé · Build M206 without a private SDK
 
-[Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/M201/ROM-SHA256.txt)
+[Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/M206/ROM-SHA256.txt)
 
 ## Debian 13 amd64
 
@@ -26,16 +26,16 @@ cd pixel-dungeon-neogeo
 bash rebuild-public.sh ../ir68
 ```
 
-La dernière ligne `Verified ROMs (m201)` indique le dossier de sortie dans `/tmp/pd-m201.XXXXXXXX/rom/`. Chaque exécution crée un nouveau dossier. Conserver les fichiers voulus avant le nettoyage de /tmp.
+La dernière ligne `Verified ROMs (m206)` indique le dossier de sortie dans `/tmp/pd-m206.XXXXXXXX/rom/`. Chaque exécution crée un nouveau dossier. Conserver les fichiers voulus avant le nettoyage de /tmp.
 
 | Fichier | Utilisation |
 |---|---|
-| Pixel-Dungeon-M201.neo | Campagne libre |
-| Pixel-Dungeon-M201-Finale.neo | Départ devant Yog |
-| Pixel-Dungeon-M201-Arcade.neo | Crédits sur MVS |
+| Pixel-Dungeon-M206.neo | Campagne libre |
+| Pixel-Dungeon-M206-Finale.neo | Départ devant Yog |
+| Pixel-Dungeon-M206-Arcade.neo | Crédits sur MVS |
 | SHA256SUMS.txt | Contrôle indépendant avec `sha256sum -c SHA256SUMS.txt` depuis le dossier rom |
 
-Chaque ROM de la version publiée mesure 3 411 968 octets. Le script contrôle les ressources, le format des cartouches et les empreintes des trois fichiers. Un écart provoque un échec. La [procédure d’origine](Reconstruction.md) reste disponible pour consulter l’historique du projet. Le mode `m201` utilise le dossier Sources de HEAD et les [empreintes M201](Validation/M201/ROM-SHA256.txt). Pour reproduire M200, exécuter `bash rebuild-public.sh ../ir68 release`.
+Chaque ROM de la version publiée mesure 3 411 968 octets. Le script contrôle les ressources, le format des cartouches et les empreintes des trois fichiers. Un écart provoque un échec. La [procédure d’origine](Reconstruction.md) reste disponible pour consulter l’historique du projet. Le mode `m206` utilise le dossier Sources de HEAD et les [empreintes M206](Validation/M206/ROM-SHA256.txt). Pour reproduire M200, exécuter `bash rebuild-public.sh ../ir68 release`.
 
 ### 3. Conserver une copie de VASM pour recompiler hors ligne
 
@@ -53,16 +53,17 @@ Le script extrait des objets Git précis dans un dossier temporaire. Il ignore l
 
 | Mode | IR68 utilisé pour compiler le jeu | Attendu |
 |---|---|---|
-| `m201` par défaut | 73d962b | ROM M201 du commit courant |
+| `m206` par défaut | 73d962b | ROM M206 du commit courant |
+| `m201` | 73d962b | ROM M201 du commit bc7ad3b |
 | `release` | [73d962b](https://github.com/mindofillusion/ir68/tree/73d962b97e67491394afe46ae8df6d2de7923fad/neogeo) | ROM M200 publiées |
 | `current` | [4eab496](https://github.com/mindofillusion/ir68/tree/4eab496abd760865fb0e67a4e91391c100b44c4e/neogeo) | Deux octets différents par ROM, file audio Z80 élargie |
 | `control` | 4eab496 avec le pilote Z80 de 73d962b | ROM M200 publiées |
 
 Dans les trois modes historiques M200, le jeu provient du [commit 647a4af](https://github.com/mindofillusion/pixel-dungeon-neogeo/tree/647a4afe35f484bf7345142e41b7658201618830/Sources). Seule la préparation du répertoire d’outils utilise [IR68 3e0e78d](https://github.com/mindofillusion/ir68/blob/3e0e78d5a3563fae05b59db1b59747dff1e58b01/neogeo/DEBIAN.md). Les sources Debian de core et compiler_builtins remplacent les fichiers .rmeta préfabriqués. Le réglage `-Zalways-encode-mir` préserve les implémentations génériques. Le compilateur public pilote directement GNU as avec `--word-guards`. Le script n’importe pas les adaptateurs de l’ancien atelier.
 
-## Vérification de M201
+## Vérification de M206
 
-Les [résultats M201](Validation/M201/README.md) indiquent les trois empreintes obtenues et les contrôles sur SER5. Le format des sauvegardes et la révision du pilote audio sont conservés.
+Les [résultats M206](Validation/M206/README.md) indiquent les trois empreintes obtenues et les contrôles sur SER5. Le pilote audio reste épinglé. Les nouvelles parties utilisent le [format M6](Storage.md).
 
 ## Historique M200 du 31 décembre 2026
 
@@ -83,12 +84,12 @@ Après publication, deux clones neufs de [Pixel Dungeon a23ca35](https://github.
 
 Le contrôle des journaux de démarrage tient compte des deux variantes de réglage MVS. Les [codes de sortie](Validation/bilan.txt), les [816 points des 16 parcours complets](Validation/Runs.tsv) et le manifeste des 1 834 captures ont reproduit les [empreintes de référence](Validation/Reconstruction-M200.md). Les tests ont utilisé des copies jetables de 34 cartes et de 21 fichiers de référence.
 
-Pour [rejouer les 288 essais](GEOLITH.md), fournir ses BIOS et lancer `bash test-geolith.sh "$HOME/bios"`. Le script compile Geolith et récupère les trois ROM. Définir `M201_ROMS` pour tester ses propres fichiers identiques à la publication. Cette vérification ne couvre pas une console physique.
+Pour [rejouer les 311 essais](GEOLITH.md), fournir ses BIOS et lancer `bash test-geolith.sh "$HOME/bios"`. Le script compile Geolith et récupère les trois ROM. Définir `M206_ROMS` pour tester ses propres fichiers identiques à la publication. Cette vérification ne couvre pas une console physique.
 
 ## English instructions
 
 Use Debian 13 on x86_64 with an executable /tmp. Install the packages in step 1 as root. As an ordinary user, run the two full Git clones and the build command in step 2. No private kit, prebuilt Rust metadata, ROM download, BIOS or emulator is required. The script uses pinned Git objects and ignores local source edits. It builds and verifies the three release ROMs in a new temporary directory. Save the contents of the printed rom directory before /tmp is cleared.
 
-The only build-time download after installing dependencies and cloning the repositories is the publisher’s Linux VASM archive. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. The default `m201` mode uses Sources at HEAD. Use `release` or `control` only for M200.
+The only build-time download after installing dependencies and cloning the repositories is the publisher’s Linux VASM archive. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. The default `m206` mode uses Sources at HEAD. Use `m201` to build the previous candidate from bc7ad3b. Use `release` or `control` only for M200.
 
-The M200 release build from fresh public clones matched all three published downloads byte for byte. The SER5 ran all 281 Geolith scenarios successfully, including 145 AES and 136 MVS scenarios. All 816 records from 16 full runs and the 1,834 screenshot hashes matched the original reference. The other two modes were checked against their expected hashes. The [public test runner](GEOLITH.md#english-instructions) builds Geolith and needs only your authorized BIOS files. Set M201_ROMS to check a local byte-identical release build.
+The M200 release build from fresh public clones matched all three published downloads byte for byte. The SER5 ran all 281 Geolith scenarios successfully, including 145 AES and 136 MVS scenarios. All 816 records from 16 full runs and the 1,834 screenshot hashes matched the original reference. The other two modes were checked against their expected hashes. The [public test runner](GEOLITH.md#english-instructions) builds Geolith and needs only your authorized BIOS files. Set M206_ROMS to check a local byte-identical release build.

@@ -1,0 +1,336 @@
+Thu Dec 31 16:48:20 UTC 2026
+Thu Dec 31 17:17:11 UTC 2026
+Runs with floor 1 in both directions 16 ['chargeur aes', 'english179 aes', 'royaume aes 0', 'royaume mvs 1', 'royaume aes 2', 'royaume mvs 3 arcade ram', 'expedition aes detours film48', 'expedition mvs detours maille', 'checks aes', 'checks mvs', 'borne mvs arcade ram', 'balance aes 2 1 0', 'balance mvs 3 2 0', 'balance aes 4 3 0', 'balance mvs 1 0 1', 'balance aes 36402 0 1']
+d7a0448fefb9fc986d45274e06429dc02844ac9bf584d11d7c83a2374c35a314 bilan.txt
+f22083de0b8dbd69be72f4160481a4967a1c15de879c24dd1e9788cc2b65e735 Runs.tsv
+bd53a7ec54d1b5b87b0e495063f032854ad4d89f44d7d8ffe05c7547163cd2b8 captures.sha256
+1853 PNG
+M201 OK: 288 scenarios, 16 routes, 1853 PNG
+Thu Dec 31 18:11:09 UTC 2026
+Thu Dec 31 18:42:36 UTC 2026
+aes.zip neo-epo.bin 70f7906d68acbc3630b6e7792ebb485288b05ca72c6d4c243e07e230aae8d1e4
+aes.zip 000-lo.lo 2a76f023dc578804c6bcd58ed514ffc04fcb433b3bd75d4452575ffda57a0707
+neogeo.zip sp-u2.sp1 01ff1db85c5b209d4f5879ea8348e3b39a237532c37232f14c2b48945e9aa7d8
+neogeo.zip 000-lo.lo 2a76f023dc578804c6bcd58ed514ffc04fcb433b3bd75d4452575ffda57a0707
+neogeo.zip sfix.sfix fcf51e688c006408be92c5adaf37d4302d05e7e681193dd0623072e53915c90e
+neogeo.zip sm1.sm1 fdc811988098d008d1aa6aed6fdc4e5c9ba034c5505ceb6808eef3af66fc95ab
+311 scenarios
+1 limites aes 0 1.51
+2 limites mvs ram 0 2.02
+3 bilan aes 0 0.54
+4 bilan mvs 0 0.93
+5 tenues aes 0 1.44
+6 tenues mvs 0 1.91
+7 classes aes 0 1.2
+8 classes mvs ram 0 1.67
+9 dose aes 0 3.17
+10 dose mvs 0 3.92
+11 chasse aes 0 2.82
+12 chasse mvs 0 3.54
+13 provisions aes 0 8.23
+14 provisions mvs 0 9.76
+15 forge aes 0 16.48
+16 upgrade mvs 0 1.92
+17 titre aes 0 0.35
+18 titre mvs arcade ram 0 0.71
+19 cartographie aes 0 1.18
+20 cartographie mvs 0 1.75
+21 repas aes 0 0.75
+22 repas mvs 0 1.15
+23 faim aes 0 6.66
+24 m7 mvs arcade 0 14.57
+25 obstacle aes 0 5.55
+26 obstacle mvs 0 6.45
+27 diagonale aes 0 0.66
+28 diagonale mvs 0 1.05
+29 lancer aes 0 0.8
+30 lancer mvs 0 1.2
+31 racine aes 1 0 3.35
+32 racine mvs 2 0 4.6
+33 terre aes 1 0 4.14
+34 terre mvs 2 0 5.55
+35 plantes83 aes 1 0 5.62
+36 plantes83 mvs 2 0 7.21
+37 plantes aes 0 1.29
+38 appat mvs 0 1.49
+39 jardin aes 1 0 4.39
+40 jardin mvs 2 0 5.46
+41 sac aes 0 0.85
+42 memoire aes 0 1.31
+43 memoire mvs arcade ram 0 1.53
+44 guide aes 0 1.08
+45 guide mvs arcade ram 0 1.56
+46 legende aes 0 0.52
+47 dernier aes 0 1.78
+48 dernier mvs 0 2.33
+49 carnet aes 0 2.39
+50 carnet mvs 0 3.01
+51 effets aes 0 1.13
+52 effets mvs 0 1.59
+53 rosee aes 0 4.97
+54 rosee mvs 0 6.04
+55 potions aes 0 2.53
+56 parchemins mvs 0 4.17
+57 herbe aes 0 4.89
+58 pieges mvs 0 3.08
+59 raccourcis aes 0 0.97
+60 raccourcis mvs 3 0 1.47
+61 journal aes 0 3.4
+62 equipement mvs 0 0.84
+63 armure aes 0 1.53
+64 bond aes 0 2.08
+65 fusion mvs 0 1.95
+66 fumee aes 0 0.83
+67 lames mvs 0 1.95
+68 garde aes 0 1.04
+69 garde mvs 0 1.48
+70 frappe aes 0 0 0.17
+71 frappe mvs 1 0 0.51
+72 frappe aes 2 0 0.21
+73 frappe mvs 3 0 0.55
+74 projectile mvs 0 1.56
+75 interruption mvs 0 3.82
+76 scorpion aes 0 3.63
+77 validite aes 0 9.32
+78 validite mvs 0 11.0
+79 compat aes 0 1.67
+80 compat mvs 0 2.25
+81 anciens aes 0 1.34
+82 reprise aes 0 1.36
+83 reprise mvs 0 1.84
+84 persistence aes 0 5.41
+85 cold aes 0 0.52
+86 persistence mvs 0 6.54
+87 cold mvs 0 0.9
+88 checks aes duel 0 18.18
+89 cadence aes 0 0.48
+90 cadence mvs ram 0 0.85
+91 tampon aes 0 0.29
+92 tampon mvs ram 0 0.63
+93 contours aes 0 1.69
+94 contours mvs ram 0 1.82
+95 coudes aes 0 1.01
+96 salles aes 0 1.13
+97 ambiance aes 0 4.49
+98 secrets aes 0 3.03
+99 reserve aes 0 3.49
+100 reserve mvs ram 0 4.13
+101 butin aes 0 1.98
+102 butin mvs ram 0 2.57
+103 plan aes 0 5.81
+104 bifurcation aes 0 5.66
+105 bifurcation mvs ram 0 6.83
+106 liaisons mvs ram 0 14.16
+107 pont aes 0 2.52
+108 pont mvs ram 0 3.2
+109 neutraliser aes 0 1.11
+110 neutraliser mvs ram 0 1.57
+111 leurre aes 0 2.34
+112 leurre mvs ram 0 2.99
+113 danger aes 0 2.34
+114 danger mvs ram 0 3.01
+115 rincage aes 0 1.74
+116 rincage mvs ram 0 2.29
+117 acide aes 0 0.54
+118 acide mvs 0 0.91
+119 conduction aes 0 1.05
+120 conduction mvs ram 0 1.49
+121 prevision aes 0 1.41
+122 prevision mvs ram 0 1.63
+123 baguette aes 1 0 12.04
+124 diablotin aes 0 22.84
+125 scorpion mvs 0 4.5
+126 vol aes 0 1.18
+127 vol mvs 0 1.63
+128 survol aes 0 1.36
+129 survol mvs 0 1.89
+130 flanc aes 0 3.71
+131 flanc mvs ram 0 4.57
+132 avertir aes 0 1.67
+133 avertir mvs 0 2.17
+134 eclats aes 0 1.14
+135 eclats mvs 0 1.6
+136 vampire aes 0 1.38
+137 vampire mvs 0 1.87
+138 vivres127 aes 0 6.23
+139 vivres127 mvs 0 7.45
+140 entrave aes 0 4.8
+141 entrave mvs 0 5.82
+142 riposte aes 0 3.08
+143 riposte mvs 0 3.81
+144 arsenal aes 0 1.69
+145 arsenal mvs ram 0 2.23
+146 profils131 aes 0 2.65
+147 profils131 mvs 0 3.34
+148 cuir aes 0 4.35
+149 cuir mvs 0 5.3
+150 trouvailles aes 0 2.18
+151 trouvailles mvs ram 0 2.78
+152 plaque aes 0 8.48
+153 plaque mvs 0 10.01
+154 seuil aes 0 2.5
+155 seuil mvs 0 3.17
+156 grades aes 0 0.94
+157 grades mvs 0 1.37
+158 bascule aes 0 0.75
+159 bascule mvs ram 0 1.15
+160 chargeur aes 0 46.06
+161 gravure aes 0 3.26
+162 gravure mvs 0 4.03
+163 vampirisme aes 0 2.19
+164 vampirisme mvs 0 2.82
+165 foudre aes 0 6.12
+166 foudre mvs 0 7.34
+167 decouverte aes 0 2.98
+168 decouverte mvs ram 0 3.71
+169 destination aes 0 0.9
+170 destination mvs 0 1.33
+171 armes aes 0 2.77
+172 armes mvs 0 3.47
+173 guerison aes 0 1.74
+174 guerison mvs 0 2.29
+175 nuage146 aes 0 0.62
+176 nuage146 mvs 0 1.01
+177 alchimie aes 0 6.95
+178 alchimie mvs 0 14.67
+179 cuve148 aes 0 2.06
+180 cuve148 mvs ram 0 2.66
+181 recette149 aes 0 4.2
+182 recette149 mvs ram 0 5.13
+183 rat150 aes 0 3.62
+184 rat150 mvs 0 4.46
+185 chasse153 aes 0 2.87
+186 chasse153 mvs 0 3.6
+187 garde154 aes 0 0.73
+188 garde154 mvs 0 1.12
+189 bonds155 aes 0 0.73
+190 bonds155 mvs 0 1.13
+191 bonds155 aes route 0 12.01
+192 renforts156 aes 0 1.55
+193 renforts156 mvs 0 2.07
+194 putride157 aes 0 2.78
+195 putride157 mvs 0 3.49
+196 brasier158 aes 0 0.69
+197 brasier158 mvs 0 1.09
+198 tactique159 aes 0 1.16
+199 tactique159 mvs 0 1.62
+200 choc160 aes 0 0.67
+201 choc160 mvs ram 0 1.07
+202 poings163 aes 0 1.38
+203 poings163 mvs 0 1.86
+204 trait164 aes 0 5.67
+205 trait164 mvs 0 6.78
+206 orbe165 aes 0 0.22
+207 orbe165 mvs ram 0 0.54
+208 lang170 aes 0 0.88
+209 lang170 mvs arcade ram 0 1.13
+210 menu171 aes 0 0.54
+211 menu171 mvs ram 0 0.91
+212 combat173 aes 0 1.15
+213 combat173 mvs 0 1.62
+214 help174 aes 0 1.05
+215 help174 mvs arcade ram 0 1.52
+216 bag175 aes 0 0.38
+217 bag175 mvs arcade ram 0 0.74
+218 book176 aes 0 0.48
+219 book176 mvs arcade ram 0 0.86
+220 hud177 aes 0 0.8
+221 hud177 mvs 0 1.21
+222 switch178 aes 0 0.94
+223 switch178 mvs ram 0 1.52
+224 english179 aes 0 45.9
+225 effects180 aes 0 6.11
+226 effects180 mvs ram 0 7.32
+227 surprise181 aes 0 4.44
+228 surprise181 mvs ram 0 5.41
+229 danger182 aes 0 1.75
+230 danger182 mvs ram 0 1.72
+231 echo183 aes 0 0.27
+232 echo183 mvs ram 0 0.6
+233 attract184 aes 0 11.99
+234 attract184 mvs arcade ram 0 14.08
+235 m7 aes demo 0 4.98
+236 lesson185 aes 0 12.05
+237 lesson185 mvs arcade ram 0 14.2
+238 idle186 mvs arcade ram 0 23.8
+239 idle186 mvs arcade 0 23.67
+240 digits187 aes 0 2.33
+241 digits187 mvs arcade ram 0 2.97
+242 extremes188 aes 0 5.23
+243 extremes188 mvs ram 0 6.46
+244 frein193 aes 0 1.47
+245 frein193 mvs ram 0 2.11
+246 frein193 mvs arcade ram 0 0.99
+247 partage195 aes 0 1.29
+248 partage195 mvs 0 1.8
+249 espace196 aes 0 1.05
+250 espace196 mvs 0 1.5
+251 choix198 aes 0 0.93
+252 choix198 mvs ram 0 1.5
+253 choix198 mvs arcade ram 0 1.51
+254 catalogue199 aes 0 7.95
+255 catalogue199 mvs 0 9.41
+256 royale92 aes 0 4.13
+257 royale92 mvs 0 5.02
+258 royaume aes 0 0 46.01
+259 royaume mvs 1 0 52.62
+260 royaume aes 2 0 45.56
+261 royaume mvs 3 arcade ram 0 53.33
+262 expedition aes detours film48 0 68.54
+263 expedition mvs detours maille 0 72.1
+264 checks aes 0 46.11
+265 pad aes 0 2.06
+266 checks mvs 0 53.6
+267 pad mvs 0 2.65
+268 options mvs arcade 0 2.73
+269 options mvs arcade mute 0 2.74
+270 borne mvs arcade ram 0 53.54
+271 halo161 aes 0 1.59
+272 halo161 mvs 0 2.13
+273 flamme162 aes 0 1.51
+274 flamme162 mvs 0 1.99
+275 balance aes 2 1 0 0 43.86
+276 balance mvs 3 2 0 0 53.58
+277 balance aes 4 3 0 0 47.68
+278 balance mvs 1 0 1 careful 0 54.15
+279 balance aes 36402 0 1 careful 0 51.13
+280 appel191 aes 0 21.97
+281 appel191 aes en 0 22.12
+282 regression201 aes sewers 0 2.63
+283 regression201 aes legacy 0 0.7
+284 regression201 aes yog duel 0 0.37
+285 regression201 mvs sewers 0 3.32
+286 regression201 mvs legacy 0 1.22
+287 regression201 mvs yog duel 0 0.71
+288 coffre aes 1 0 6.18
+289 storage203 aes 0 2.75
+290 storage203 mvs 0 3.44
+291 storage203 aes ram 0 1.45
+292 storage203 mvs ram 0 1.95
+293 slices204 aes 0 1.46
+294 slices204 mvs 0 1.95
+295 history205 aes 0 1.41
+296 history205 mvs 0 2.04
+297 history205 aes duel 0 0.31
+298 contact205 aes 1 0 0.44
+299 contact205 aes 3 0 0.47
+300 contact205 aes 7 0 0.55
+301 contact205 aes 12 0 0.64
+302 contact205 mvs 1 0 0.79
+303 contact205 mvs 3 0 0.83
+304 contact205 mvs 7 0 0.92
+305 contact205 mvs 12 0 1.03
+306 poison206 aes 0 1.98
+307 poison206 mvs 0 2.7
+308 endurance206 aes 0 36.41
+309 endurance206 mvs 0 42.07
+310 armor206 aes 0 0.73
+311 armor206 mvs 0 1.26
+Failures 0
+Verified 311 cases Counter({('demo.neo', 'aes'): 158, ('demo.neo', 'mvs'): 130, ('arcade.neo', 'mvs'): 19, ('duel.neo', 'aes'): 3, ('duel.neo', 'mvs'): 1})
+Runs with floor 1 in both directions 16 ['chargeur aes', 'english179 aes', 'royaume aes 0', 'royaume mvs 1', 'royaume aes 2', 'royaume mvs 3 arcade ram', 'expedition aes detours film48', 'expedition mvs detours maille', 'checks aes', 'checks mvs', 'borne mvs arcade ram', 'balance aes 2 1 0', 'balance mvs 3 2 0', 'balance aes 4 3 0', 'balance mvs 1 0 1 careful', 'balance aes 36402 0 1 careful']
+c943efe41bc691924d30d9d3d1ba83aaafa3799c310fa13ad768b5746c544eb7 bilan.txt
+c811ceca3ab3094363a387eb7d3b5e152785e0dd549ddde5d6265918c0fde9ee Runs.tsv
+5272ce5a44d5cc7063ddef4627f72b7181338697cb7a1041d24d2f089bfa16f9 captures.sha256
+1884 PNG
+M206 OK: 311 scenarios, 16 routes, 1884 PNG

@@ -1,0 +1,7 @@
+aes OK 1593 vectors 1603 frames
+aes control 1048576 tests 1048576 mismatches 4106 frames
+aes guarded 1048576 tests 0 mismatches 4106 frames
+mvs OK 1593 vectors 1877 frames
+mvs control 1048576 tests 1048576 mismatches 4380 frames
+mvs guarded 1048576 tests 0 mismatches 4380 frames
+Thu Dec 31 17:34:04 UTC 2026

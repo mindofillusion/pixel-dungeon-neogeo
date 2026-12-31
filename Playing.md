@@ -1,10 +1,20 @@
-# Pixel Dungeon M201 · Neo Geo player guide
+# Pixel Dungeon M206 · Neo Geo player guide
 
-[Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M201](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201)
+[Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M206](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M206)
 
 Your goal is to descend 26 floors, defeat five guardians, take the Amulet and return to the sewer entrance. **Hold D alone for half a second on the title screen to switch to English.** Some screenshots show the French interface. **PV** means HP, **sac** means bag, **étage** means floor and **graine** means seed. Arrows below are stick directions. Read a sequence like **B ← A** as three separate inputs.
 
-![Hero selection](Validation/M201/aes-guide-lang170-1.png)
+**M206 development preview** · Start a new game to try M6 rules. Loading an M5 card keeps its rules. M201 cannot read M6. Keep a backup before changing ROMs.
+
+**Paid MVS cabinets** · Hold B until you see the bag shortcuts, then release it. After D, check that you see the quests. If the screen asks you to end the credit, press **B** to cancel. A short B press followed by D and A ends the credit and clears its RAM saves.
+
+**What just hit me?** Hold **B** to open the bag, release it, then press **D** for quests and **A** for the last six HP losses. The newest entry appears first. Each row shows the floor, cause and actual HP lost. Press **B** to go back. Dodges and fully absorbed hits do not add entries. Loading clears this log. Reading it does not spend a turn.
+
+| Hold B, release, then D and A for the log | Tap B, then D for the exit prompt. Press B to cancel |
+|---|---|
+| ![Damage log](Validation/M206/mvs-field206-poison.png) | ![End credit confirmation](Validation/M206/borne-paid-exit.png) |
+
+![Hero selection](Validation/M206/aes-guide-lang170-1.png)
 
 [Getting started](#getting-started) · [Controls](#controls) · [Heroes](#heroes) · [Saves](#saving-and-resuming) · [Combat](#combat) · [Exploration](#exploration) · [Quests](#quests-and-equipment) · [Survival](#survival) · [Bosses and return route](#from-the-sewers-to-the-surface)
 
@@ -14,9 +24,9 @@ Your goal is to descend 26 floors, defeat five guardians, take the Amulet and re
 
 Use your own BIOS in Geolith. Map player 1’s eight-way stick and four buttons. The test keyboard profile maps A, B, C, D to A, Z, E, R respectively. Check your own mappings if the buttons differ.
 
-- **Pixel-Dungeon-M201.neo** starts the full campaign in free play. Press **A** to start with the Warrior, seed **00001**, normal mode. This setup has been tested all the way to the surface.
-- **Pixel-Dungeon-M201-Finale.neo** starts directly in front of Yog-Dzewa on floor 25. The hero from a SER5 test run has 30 HP, four keys, 248 gold, 36 potions and the talisman. Yog is alive. You can finish the game and climb all the way back. No card is required.
-- **Pixel-Dungeon-M201-Arcade.neo** uses credits on MVS and free play on AES. Map Coin 1 and Start 1. Insert a coin and press **Start** or **A**. A successful card load with **B** at the title also uses one credit. Inserting a coin during the demo restores the menu and retains the credit.
+- **Pixel-Dungeon-M206.neo** starts the full campaign in free play. Press **A** to start with the Warrior, seed **00001**, normal mode. This setup has been tested all the way to the surface.
+- **Pixel-Dungeon-M206-Finale.neo** starts directly in front of Yog-Dzewa on floor 25. The hero from a SER5 test run has 30 HP, four keys, 248 gold, 36 potions and the talisman. Yog is alive. You can finish the game and climb all the way back. No card is required.
+- **Pixel-Dungeon-M206-Arcade.neo** uses credits on MVS and free play on AES. Map Coin 1 and Start 1. Insert a coin and press **Start** or **A**. A successful card load with **B** at the title also uses one credit. Inserting a coin during the demo restores the menu and retains the credit.
 
 After roughly 12 seconds at the title, a demo starts. Press and release a button to return. The top of the screen shows the seed and difficulty, the bottom the selected hero’s bonus. Floor transition banners disappear on their own.
 
@@ -161,15 +171,15 @@ On the title screen, use just one of A, B or C at a time. In the bag, choose the
 
 ### Sample cards and compatibility
 
-M201 uses the PD68 M5 save format and keeps the map version of earlier runs. M3, M4 and Android saves are incompatible. Older cards can have their hero level inferred from kills while keeping current HP. M5–M10 reject HP above 30 and builds before M12 lack boss reinforcements. Keep an untouched copy. If an intermediate build rejected a save with sleeping monsters, try reading it before writing anything. A rejected read leaves the card unchanged.
+Fresh runs use [PD68 M6](Storage.md). Earlier M5 runs retain their format and map version. M3, M4 and Android saves are incompatible. Older cards can have their hero level inferred from kills while keeping current HP. M5–M10 reject HP above 30 and builds before M12 lack boss reinforcements. Keep an untouched copy. If an intermediate build rejected a save with sleeping monsters, try reading it before writing anything. A rejected read leaves the card unchanged.
 
-1. Close Geolith. Copy the campaign ROM under an unused name such as **Trial-M201.neo**.
-2. Copy one of the [sample cards](Cartes/README.md) into the Geolith save directory as **Trial-M201.mcr**. Keep personal files separate.
+1. Close Geolith. Copy the campaign ROM under an unused name such as **Trial-M206.neo**.
+2. Copy one of the [sample cards](Cartes/README.md) into the Geolith save directory as **Trial-M206.mcr**. Keep personal files separate.
 3. Enable the reader, open the renamed ROM and press **B** at the title. Arcade also requires a credit on MVS.
 
 The four M5 samples are **Cite.mcr** at the floor 20 exit, **Yog.mcr** entering 25, **Amulette.mcr** after taking the Amulet and **Surface.mcr** one action before victory.
 
-From the repository root, run `python3 Sources/lire_carte.py --en Cartes/Surface.mcr` to read the class, floor, seed and supplies offline without writing anything. It understands an 832-byte block or a 2 KiB Geolith card with one PD68 M5 entry, even when its blocks are scattered. It checks the directory, both allocation tables, their checksums, the CRC and selected fields. The game performs full checks on load.
+From the repository root, run `python3 Sources/lire_carte.py --en Cartes/Surface.mcr` to read the class, floor, seed and supplies offline without writing anything. It understands an 832-byte block or a 2 KiB Geolith card with one PD68 M5 or M6 entry, even when its blocks are scattered. It checks the directory, both allocation tables, their checksums, the CRC and selected fields. The game performs full checks on load.
 
 ### Start in a boss fight
 
@@ -268,7 +278,9 @@ The two regular chests on floor 1 unlock the dagger near the stairs and the mace
 - For weapons, press **B**, **C**, **left**, then **C**. For armour, use **right** instead of left.
 - Browse with the stick. **A** equips a new item for one turn. **B** goes back for free. Upgrades from scrolls carry over when you switch.
 - In regular melee combat, the dagger adds 2 damage when the target has 1 to 6 HP left. The mace adds 2 at 7 HP or more. Each deals 1 less damage outside its preferred range. Your starting weapon has no modifier.
-- For regular hits and scorpion darts, leather reduces hits of 1 to 3 by one point. Plate reduces hits of 4 or more by one point. Each increases other hits in these categories by one point. Your starting armour has no modifier.
+- To try plate armor, open both regular chests on floor 2. With the starting armor equipped, press **B, C, right, C, left** in sequence. Check that the banner says **PLATE**, then press **A**. Equipping it spends one turn.
+- In M6, ordinary melee armor absorbs a random amount between zero and the displayed limit. At grade zero, cloth can block up to 2 HP, leather 4, mail 6 and plate 10. Boss attacks use separate rules.
+- For scorpion darts and older M5 melee attacks, leather reduces hits of 1 to 3 by one point. Plate reduces hits of 4 or more by one point. Each increases other hits in these categories by one point. Your starting armour has no modifier.
 The enemy inspection screen shows your melee modifier when no higher-priority warning is active.
 When a scorpion takes aim, **TARGETED DART** estimates the HP you will lose to its shot if you stay put with your current defences. Move to dodge.
 In the arsenal, C switches between weapons and armour. The cursor returns to the equipped item. Each category shares a single upgrade level.
@@ -330,7 +342,9 @@ Open the bag with **B**. Your marker takes priority. Step away to see what is un
 
 New games have no traps on floor one. M200 saves keep their original plates. A poison trap releases three particles. The HUD counts down the remaining damage turns. Spent plates are safe.
 
-![Poison trap](Validation/M201/aes-m201-sewers-effect.png)
+![Poison trap](Validation/M206/mvs-field206-trigger.png)
+
+![Second poison tick and three turns remaining](Validation/M206/mvs-field206-tick.png)
 
 At **DRAFT** (French **COURANT D AIR**) press **D** to search. A wall section may open into the next room. Searching costs a turn and monsters respond. These shortcuts are optional and remain open on the return trip. Try seed 4 on floor 1. Strike up-right twice, move down twice and press D.
 
@@ -339,7 +353,7 @@ While descending, press **D** within two tiles of a trap to reveal a cross and i
 | Trap | Damage | Response |
 |---|---|---|
 | Lightning | 4 HP immediately | Heal if needed. |
-| Poison | 1 HP for each of the next four actions | Drink a healing flask. |
+| Poison | In M6 duration and damage increase with depth. On floor 2 you lose 2, 2, 2, 1 and 1 HP. M5 keeps four ticks of 1 HP. | Drink a healing flask. |
 | Fire | 1 HP immediately and 1 for three more actions | Step into water. |
 
 ### Traps and terrain
@@ -543,9 +557,9 @@ On floors 22 to 24, press A to light the torch by the entrance. It extends your 
 
 The burning fist on the right can shoot every other turn while visible within four tiles, including diagonals. A violet shadow shot and the HUD identify the 2 HP hit. Only contact can set you on fire. Explored walls keep their regional appearance in the dark.
 
-![Shadow shot](Validation/M201/aes-m201-yog-effect.png)
+![Shadow shot](Validation/M206/aes-m201-yog-effect.png)
 
-For a direct attempt, open **Pixel-Dungeon-M201-Finale.neo**. Yog is in the centre and the two fists appear on the first turn. Advance once, open the bag with B, aim with A and switch targets with the stick. Check the X and HP before firing with A. Each fist has 14 HP. Diagonal melee also works.
+For a direct attempt, open **Pixel-Dungeon-M206-Finale.neo**. Yog is in the centre and the two fists appear on the first turn. Advance once, open the bag with B, aim with A and switch targets with the stick. Check the X and HP before firing with A. Each fist has 14 HP. Diagonal melee also works.
 
 Reinforcements give no XP or keys. They disappear when the guardian dies. Saving in combat preserves their positions and HP, and reloading from card restores combat effects at the same stage.
 
