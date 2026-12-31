@@ -2,7 +2,7 @@
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · Pinned IR68 revisions, byte comparisons and Geolith runs on SER5.
+[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 281 tests with your BIOS files](GEOLITH.md#english-instructions)
 
 **M200 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
@@ -18,7 +18,7 @@ New games use angled corridors, side chambers and hidden vaults. Throw a seed on
 
 The stick and four buttons handle all game actions. The maps, enemy groups, equipment and quests have been adapted for Neo Geo. Android saves are incompatible. The game has 29 sound effects and no music. BIOS files are excluded.
 
-The [test suite](Sources/scenarios.txt) covers 281 scenarios on the instrumented Geolith core running on the SER5. The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
+The [test suite](Sources/scenarios.txt) covers 281 scenarios on the [public Geolith bench tested on SER5](Validation/Geolith-public.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
 
 ## Run the game in Geolith
 

@@ -1,5 +1,7 @@
 # M200 · Reconstruction depuis les dépôts publics
 
+[Rejouer les 281 tests](../GEOLITH.md) · [Run all tests](../GEOLITH.md#english-instructions) · [Banc public sur SER5 / Public bench results](Geolith-public.md)
+
 [Accueil](../README.md) · [English overview](#english-overview) · [Construction](../Reconstruction.md) · [Script](../rebuild-public.sh) · [Validation initiale](README.md)
 
 ## Résultat du 31 décembre 2026
@@ -58,7 +60,7 @@ Les deux bilans et les relevés des parcours correspondent aux fichiers déjà p
 | Manifeste des 1 834 captures | `232bada61bf4b80848009890328e3fdc9dec110051f1fda9c31ccf0051d18146` |
 | Cœur Geolith instrumenté | `df7ceb9bf65dfe38f1c2d63d83e4b0d55f0de870048e40ef093bc3792ace29a4` |
 
-Les deux séries utilisent le même [catalogue](../Sources/scenarios.txt) et le [lanceur public](../Sources/qualifier.py), dans l’ordre prévu. Chaque série démarre dans un dossier jetable distinct avec les 34 images .mcr et les 21 références .ref du dépôt. Les 55 empreintes sont contrôlées avant le lancement. Le banc utilise le cœur instrumenté geo28.so, des BIOS AES et MVS fournis séparément et un verrou partagé sur le SSD du SER5. Le [protocole](../Reconstruction.md) décrit les prérequis. Les sauvegardes personnelles sont exclues.
+Les deux séries utilisent le même [catalogue](../Sources/scenarios.txt) et le [lanceur public](../Sources/qualifier.py), dans l’ordre prévu. Chaque série démarre dans un dossier jetable distinct avec les 34 images .mcr et les 21 références .ref du dépôt. Les 55 empreintes sont contrôlées avant le lancement. Ces deux séries historiques ont utilisé le cœur instrumenté geo28.so, des BIOS AES et MVS fournis séparément et un verrou partagé sur le SSD du SER5. Le [banc actuel](../GEOLITH.md) reconstruit Geolith depuis les sources publiques. Les sauvegardes personnelles sont exclues.
 
 Le contrôle porte sur les scripts automatisés du cœur. Il ne valide pas le frontal Windows, une carte physique, le confort sur manette ou la fidélité acoustique sur borne.
 
@@ -66,4 +68,4 @@ Le contrôle porte sur les scripts automatisés du cœur. Il ne valide pas le fr
 
 All three published M200 ROMs were reproduced byte for byte from the pinned public game and IR68 sources using the original workshop. The [standalone build](../BUILD.md#english-instructions) now reproduces these results without the private kit. IR68 at 4eab496 changes exactly two Z80 queue masks in each ROM. Restoring only the older audio driver with the newer compiler restores the published hashes. Use `release` for the published bytes, `current` for the newer driver and `control` to isolate the driver change. The existing release assets have not been replaced.
 
-Both builds passed all 281 Geolith scenarios on SER5, including 145 AES and 136 MVS scenarios per build. All 16 complete runs per build matched the original 816 route records. The 1,834 screenshot hashes also matched the published set in both runs. These tests use disposable cards and an instrumented emulator core. They do not establish physical hardware compatibility or identical audio output.
+Both builds passed all 281 Geolith scenarios on SER5, including 145 AES and 136 MVS scenarios per build. All 16 complete runs per build matched the original 816 route records. The 1,834 screenshot hashes also matched the published set in both runs. These historical tests used disposable cards and an instrumented emulator core. See the [public replacement](../GEOLITH.md#english-instructions). They do not establish physical hardware compatibility or identical audio output.

@@ -6,7 +6,7 @@ To reproduce the published bytes from both public repositories, follow the [stan
 
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
 
-**English overview.** Only the historical workflow below uses the private environment. Run the build in a fresh copy of Sources. Geolith integration tests require the instrumented core and your own BIOS files. Only use disposable copies of memory cards.
+**English overview.** Only the historical workflow below uses the private environment. Run the build in a fresh copy of Sources. The [public Geolith runner](GEOLITH.md#english-instructions) only requires your own BIOS files. Only use disposable copies of memory cards.
 
 ## Ancien banc IR68-PC · Historical workshop
 
@@ -80,21 +80,13 @@ python3 Sources/lire_carte.py --en Cartes/Surface.mcr Cartes/Yog.mcr
 
 ## Essais sur le SER5 · SER5 integration tests
 
-**Uniquement dans une copie jetable du banc.** Les tests simulent des retraits, des cartes pleines et des données corrompues. Ne jamais utiliser un répertoire de sauvegardes personnelles. Créer un dossier vide sur le SER5. Y placer les scripts Python, scenarios.txt et CARDS-SHA256.txt de Sources, puis les copies des 34 fichiers .mcr et 21 fichiers .ref de Cartes, tous sous leur nom d’origine au même niveau. Ajouter les trois ROM sous les noms internes du script de construction, le cœur instrumenté privé geo28.so et les BIOS autorisés aes.zip et neogeo.zip. Le banc dépend de cette interface et du nom d’hôte ser5-infra.
+Depuis la racine du dépôt, exécuter `bash test-geolith.sh "$HOME/bios"` avec ses BIOS autorisés. Le [banc public](GEOLITH.md) compile Geolith et isole les 34 cartes et les 21 références. Les tests simulent notamment des retraits, des cartes pleines et des données corrompues.
 
-**Disposable bench copies only.** Tests intentionally simulate removal, full media and damaged records. Never point them at personal saves. Use a fresh directory on the SER5. Copy the Python scripts, scenarios.txt and CARDS-SHA256.txt from Sources and all 34 .mcr and 21 .ref fixtures from Cartes into that directory, without subdirectories. Add demo.neo, duel.neo, arcade.neo, the private instrumented core geo28.so and your authorized aes.zip and neogeo.zip BIOS files. Integration tests depend on that core interface and the ser5-infra hostname.
+From the repository root, run `bash test-geolith.sh "$HOME/bios"` with your own BIOS files. The [public runner](GEOLITH.md#english-instructions) builds Geolith and isolates the 34 cards and 21 references. Tests simulate removal, full media and damaged records.
 
-```bash
-set -e
-sha256sum -c CARDS-SHA256.txt
-python3 -B audit194.py demo.neo duel.neo arcade.neo
-python3 -B qualifier.py
-python3 -Bu qualifier.py --run
-```
+Le [catalogue](Sources/scenarios.txt) fixe l’ordre d’exécution. Certains scénarios fabriquent la carte utilisée par le suivant. Ainsi, persistence précède cold, checks précède pad et le parcours de la graine 36402 précède appel191. Le lanceur crée bilan.txt et un journal par commande. Chaque ligne du [bilan publié](Validation/bilan.txt) se termine par le code de sortie. Chaque nouvel essai dispose de son propre dossier.
 
-Le [catalogue](Sources/scenarios.txt) fixe l’ordre d’exécution. Certains scénarios fabriquent la carte utilisée par le suivant. Ainsi, persistence précède cold, checks précède pad et le parcours de la graine 36402 précède appel191. Le lanceur crée bilan.txt et un journal par commande. Chaque ligne du [bilan publié](Validation/bilan.txt) se termine par le code de sortie. En cas de reprise, lire la dernière occurrence. Les erreurs ne sont pas effacées.
-
-The [manifest](Sources/scenarios.txt) preserves dependencies between tests. For example, persistence prepares the card for cold, checks precedes pad, and the seed 36402 run prepares the card for appel191. The runner creates a new bilan.txt and a log per scenario. The last number on each [result line](Validation/bilan.txt) is the exit code. For retries use the last occurrence. The scripts drive player 1, observe work RAM and VRAM, and use copies of the virtual card. The options test changes the soft DIP defaults in a volatile ROM copy.
+The [manifest](Sources/scenarios.txt) preserves dependencies between tests. For example, persistence prepares the card for cold, checks precedes pad, and the seed 36402 run prepares the card for appel191. The runner creates a new bilan.txt and a log per scenario. The last number on each [result line](Validation/bilan.txt) is the exit code. Each run has its own directory. The scripts drive player 1, observe work RAM and VRAM, and use copies of the virtual card. The options test changes the soft DIP defaults in a volatile ROM copy.
 
 ## Repères du kit de compilation
 

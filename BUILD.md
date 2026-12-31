@@ -78,7 +78,7 @@ Après publication, deux clones neufs de [Pixel Dungeon a23ca35](https://github.
 
 Le contrôle des journaux de démarrage tient compte des deux variantes de réglage MVS. Les [codes de sortie](Validation/bilan.txt), les [816 points des 16 parcours complets](Validation/Runs.tsv) et le manifeste des 1 834 captures ont reproduit les [empreintes de référence](Validation/Reconstruction-M200.md). Les tests ont utilisé des copies jetables de 34 cartes et de 21 fichiers de référence.
 
-Les essais d’intégration sous Geolith nécessitent séparément le cœur instrumenté et les BIOS autorisés du banc. Voir le [protocole](Reconstruction.md#essais-sur-le-ser5--ser5-integration-tests). Cette vérification ne couvre pas une console physique.
+Pour [rejouer les 281 essais](GEOLITH.md), fournir ses BIOS et lancer `bash test-geolith.sh "$HOME/bios"`. Le script compile Geolith et récupère les trois ROM. Définir `M200_ROMS` pour tester ses propres fichiers identiques à la publication. Cette vérification ne couvre pas une console physique.
 
 ## English instructions
 
@@ -86,4 +86,4 @@ Use Debian 13 on x86_64 with an executable /tmp. Install the packages in step 1 
 
 The only build-time download after installing dependencies and cloning the repositories is the publisher’s Linux VASM archive. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. Use `release` or `control` for the published bytes.
 
-The release build from fresh public clones matched all three published downloads byte for byte. The SER5 ran all 281 Geolith scenarios successfully, including 145 AES and 136 MVS scenarios. All 816 records from 16 full runs and the 1,834 screenshot hashes matched the original reference. The other two modes were checked against their expected hashes. Geolith integration tests separately require the instrumented core and authorized BIOS images. These are not used by the build.
+The release build from fresh public clones matched all three published downloads byte for byte. The SER5 ran all 281 Geolith scenarios successfully, including 145 AES and 136 MVS scenarios. All 816 records from 16 full runs and the 1,834 screenshot hashes matched the original reference. The other two modes were checked against their expected hashes. The [public test runner](GEOLITH.md#english-instructions) builds Geolith and needs only your authorized BIOS files. Set M200_ROMS to check a local byte-identical release build.

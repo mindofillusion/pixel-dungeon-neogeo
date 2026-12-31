@@ -2,7 +2,7 @@
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
-[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Comparer les ROM M200](Validation/Reconstruction-M200.md) · Révisions d’IR68, comparaison des octets et essais Geolith sur SER5.
+[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Comparer les ROM M200](Validation/Reconstruction-M200.md) · [Rejouer les 281 tests avec ses BIOS](GEOLITH.md)
 
 **M200 est une version candidate pour la 1.0, jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
@@ -13,7 +13,7 @@
 - Les nouvelles parties proposent des couloirs coudés, des salles annexes et des réserves secrètes. Tu peux lancer une graine sur un piège révélé, y attirer un monstre ou le désarmer avec D.
 - Les deux premiers étages donnent accès à des armes et armures. Tu peux graver une arme avec une rune. En défi, l’Amulette réveille les ennemis survivants.
 - Au titre, maintiens **D seul** une demi-seconde pour passer en anglais ou revenir en français. Une pression courte change la difficulté.
-- Les essais automatisés utilisent le cœur Geolith instrumenté sur SER5. Le frontal Windows, le confort sur manette physique et le fonctionnement sur Neo Geo réelle restent à vérifier.
+- Le [banc public Geolith](Validation/Geolith-public.md) a été testé sur le SER5. Le frontal Windows, le confort sur manette physique et le fonctionnement sur Neo Geo réelle restent à vérifier.
 - Les combats, objets, quêtes et déplacements sont adaptés au stick et aux quatre boutons. Les règles diffèrent par endroits de la version Android. Ses sauvegardes sont incompatibles. Les 29 bruitages sont inclus, la musique et les BIOS sont absents.
 
 ![Sélection du héros](Validation/aes-titre-0.png)

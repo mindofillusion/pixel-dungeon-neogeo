@@ -1,0 +1,282 @@
+index	scenario	exit	seconds
+1	limites aes	0	0.84
+2	limites mvs ram	0	1.26
+3	bilan aes	0	0.53
+4	bilan mvs	0	0.9
+5	tenues aes	0	1.39
+6	tenues mvs	0	1.91
+7	classes aes	0	1.2
+8	classes mvs ram	0	1.66
+9	dose aes	0	3.14
+10	dose mvs	0	3.91
+11	chasse aes	0	2.78
+12	chasse mvs	0	3.47
+13	provisions aes	0	8.31
+14	provisions mvs	0	9.92
+15	forge aes	0	16.12
+16	upgrade mvs	0	1.95
+17	titre aes	0	0.36
+18	titre mvs arcade ram	0	0.73
+19	cartographie aes	0	1.19
+20	cartographie mvs	0	1.66
+21	repas aes	0	0.76
+22	repas mvs	0	1.17
+23	faim aes	0	6.8
+24	m7 mvs arcade	0	14.76
+25	obstacle aes	0	5.49
+26	obstacle mvs	0	6.66
+27	diagonale aes	0	0.67
+28	diagonale mvs	0	1.07
+29	lancer aes	0	0.81
+30	lancer mvs	0	1.24
+31	racine aes 1	0	3.43
+32	racine mvs 2	0	4.66
+33	terre aes 1	0	3.93
+34	terre mvs 2	0	5.28
+35	plantes83 aes 1	0	5.4
+36	plantes83 mvs 2	0	6.95
+37	plantes aes	0	1.31
+38	appat mvs	0	1.51
+39	jardin aes 1	0	4.47
+40	jardin mvs 2	0	5.46
+41	sac aes	0	0.87
+42	memoire aes	0	1.25
+43	memoire mvs arcade ram	0	1.47
+44	guide aes	0	1.08
+45	guide mvs arcade ram	0	1.56
+46	legende aes	0	0.52
+47	dernier aes	0	1.77
+48	dernier mvs	0	2.34
+49	carnet aes	0	2.41
+50	carnet mvs	0	3.07
+51	effets aes	0	1.08
+52	effets mvs	0	1.53
+53	rosee aes	0	4.95
+54	rosee mvs	0	5.99
+55	potions aes	0	2.62
+56	parchemins mvs	0	4.24
+57	herbe aes	0	4.49
+58	pieges mvs	0	2.82
+59	raccourcis aes	0	0.99
+60	raccourcis mvs 3	0	1.5
+61	journal aes	0	3.4
+62	equipement mvs	0	0.86
+63	armure aes	0	1.55
+64	bond aes	0	2.12
+65	fusion mvs	0	1.99
+66	fumee aes	0	0.84
+67	lames mvs	0	1.98
+68	garde aes	0	1.06
+69	garde mvs	0	1.52
+70	frappe aes 0	0	0.18
+71	frappe mvs 1	0	0.52
+72	frappe aes 2	0	0.21
+73	frappe mvs 3	0	0.56
+74	projectile mvs	0	1.59
+75	interruption mvs	0	3.89
+76	scorpion aes	0	3.71
+77	validite aes	0	9.57
+78	validite mvs	0	11.19
+79	compat aes	0	1.69
+80	compat mvs	0	2.23
+81	anciens aes	0	1.33
+82	reprise aes	0	1.34
+83	reprise mvs	0	1.83
+84	persistence aes	0	5.38
+85	cold aes	0	0.52
+86	persistence mvs	0	6.5
+87	cold mvs	0	0.9
+88	checks aes duel	0	18.32
+89	cadence aes	0	0.48
+90	cadence mvs ram	0	0.85
+91	tampon aes	0	0.29
+92	tampon mvs ram	0	0.62
+93	contours aes	0	1.66
+94	contours mvs ram	0	1.78
+95	coudes aes	0	1.0
+96	salles aes	0	1.12
+97	ambiance aes	0	4.42
+98	secrets aes	0	2.97
+99	reserve aes	0	3.44
+100	reserve mvs ram	0	4.06
+101	butin aes	0	1.99
+102	butin mvs ram	0	2.57
+103	plan aes	0	5.82
+104	bifurcation aes	0	5.55
+105	bifurcation mvs ram	0	6.82
+106	liaisons mvs ram	0	14.41
+107	pont aes	0	2.53
+108	pont mvs ram	0	3.21
+109	neutraliser aes	0	1.06
+110	neutraliser mvs ram	0	1.52
+111	leurre aes	0	2.07
+112	leurre mvs ram	0	2.69
+113	danger aes	0	2.12
+114	danger mvs ram	0	2.75
+115	rincage aes	0	1.51
+116	rincage mvs ram	0	2.04
+117	acide aes	0	0.54
+118	acide mvs	0	0.91
+119	conduction aes	0	1.05
+120	conduction mvs ram	0	1.5
+121	prevision aes	0	1.42
+122	prevision mvs ram	0	1.64
+123	baguette aes 1	0	11.68
+124	diablotin aes	0	21.62
+125	scorpion mvs	0	4.49
+126	vol aes	0	1.16
+127	vol mvs	0	1.63
+128	survol aes	0	1.37
+129	survol mvs	0	1.93
+130	flanc aes	0	3.68
+131	flanc mvs ram	0	4.63
+132	avertir aes	0	1.66
+133	avertir mvs	0	2.16
+134	eclats aes	0	1.15
+135	eclats mvs	0	1.62
+136	vampire aes	0	1.36
+137	vampire mvs	0	1.86
+138	vivres127 aes	0	6.14
+139	vivres127 mvs	0	7.36
+140	entrave aes	0	4.74
+141	entrave mvs	0	5.75
+142	riposte aes	0	3.04
+143	riposte mvs	0	3.8
+144	arsenal aes	0	1.67
+145	arsenal mvs ram	0	2.2
+146	profils131 aes	0	2.63
+147	profils131 mvs	0	3.31
+148	cuir aes	0	4.32
+149	cuir mvs	0	5.26
+150	trouvailles aes	0	2.15
+151	trouvailles mvs ram	0	2.77
+152	plaque aes	0	8.43
+153	plaque mvs	0	9.95
+154	seuil aes	0	2.48
+155	seuil mvs	0	3.15
+156	grades aes	0	0.93
+157	grades mvs	0	1.36
+158	bascule aes	0	0.74
+159	bascule mvs ram	0	1.16
+160	chargeur aes	0	44.82
+161	gravure aes	0	3.22
+162	gravure mvs	0	3.99
+163	vampirisme aes	0	1.99
+164	vampirisme mvs	0	2.58
+165	foudre aes	0	6.02
+166	foudre mvs	0	7.38
+167	decouverte aes	0	2.85
+168	decouverte mvs ram	0	3.57
+169	destination aes	0	0.9
+170	destination mvs	0	1.34
+171	armes aes	0	2.73
+172	armes mvs	0	3.47
+173	guerison aes	0	1.75
+174	guerison mvs	0	2.31
+175	nuage146 aes	0	0.63
+176	nuage146 mvs	0	1.03
+177	alchimie aes	0	7.02
+178	alchimie mvs	0	8.37
+179	cuve148 aes	0	2.04
+180	cuve148 mvs ram	0	2.64
+181	recette149 aes	0	4.17
+182	recette149 mvs ram	0	5.08
+183	rat150 aes	0	3.55
+184	rat150 mvs	0	4.39
+185	chasse153 aes	0	2.85
+186	chasse153 mvs	0	3.56
+187	garde154 aes	0	0.71
+188	garde154 mvs	0	1.12
+189	bonds155 aes	0	0.74
+190	bonds155 mvs	0	1.15
+191	bonds155 aes route	0	11.79
+192	renforts156 aes	0	1.55
+193	renforts156 mvs	0	2.09
+194	putride157 aes	0	2.79
+195	putride157 mvs	0	3.5
+196	brasier158 aes	0	0.7
+197	brasier158 mvs	0	1.1
+198	tactique159 aes	0	1.16
+199	tactique159 mvs	0	1.63
+200	choc160 aes	0	0.68
+201	choc160 mvs ram	0	1.08
+202	poings163 aes	0	1.4
+203	poings163 mvs	0	1.9
+204	trait164 aes	0	5.82
+205	trait164 mvs	0	6.97
+206	orbe165 aes	0	0.22
+207	orbe165 mvs ram	0	0.55
+208	lang170 aes	0	0.9
+209	lang170 mvs arcade ram	0	1.16
+210	menu171 aes	0	0.55
+211	menu171 mvs ram	0	0.92
+212	combat173 aes	0	1.18
+213	combat173 mvs	0	1.66
+214	help174 aes	0	1.06
+215	help174 mvs arcade ram	0	1.54
+216	bag175 aes	0	0.38
+217	bag175 mvs arcade ram	0	0.76
+218	book176 aes	0	0.49
+219	book176 mvs arcade ram	0	0.89
+220	hud177 aes	0	0.81
+221	hud177 mvs	0	1.23
+222	switch178 aes	0	0.96
+223	switch178 mvs ram	0	1.57
+224	english179 aes	0	44.77
+225	effects180 aes	0	6.22
+226	effects180 mvs ram	0	7.47
+227	surprise181 aes	0	4.54
+228	surprise181 mvs ram	0	5.54
+229	danger182 aes	0	1.63
+230	danger182 mvs ram	0	1.58
+231	echo183 aes	0	0.2
+232	echo183 mvs ram	0	0.53
+233	attract184 aes	0	12.21
+234	attract184 mvs arcade ram	0	14.38
+235	m7 aes demo	0	5.06
+236	lesson185 aes	0	12.29
+237	lesson185 mvs arcade ram	0	14.48
+238	idle186 mvs arcade ram	0	24.16
+239	idle186 mvs arcade	0	24.07
+240	digits187 aes	0	2.37
+241	digits187 mvs arcade ram	0	2.97
+242	extremes188 aes	0	5.3
+243	extremes188 mvs ram	0	6.58
+244	frein193 aes	0	1.27
+245	frein193 mvs ram	0	1.9
+246	frein193 mvs arcade ram	0	0.93
+247	partage195 aes	0	1.31
+248	partage195 mvs	0	1.81
+249	espace196 aes	0	1.06
+250	espace196 mvs	0	1.51
+251	choix198 aes	0	0.93
+252	choix198 mvs ram	0	1.58
+253	choix198 mvs arcade ram	0	1.52
+254	catalogue199 aes	0	7.8
+255	catalogue199 mvs	0	9.42
+256	royale92 aes	0	4.23
+257	royale92 mvs	0	5.16
+258	royaume aes 0	0	45.03
+259	royaume mvs 1	0	51.22
+260	royaume aes 2	0	44.72
+261	royaume mvs 3 arcade ram	0	52.15
+262	expedition aes detours film48	0	67.88
+263	expedition mvs detours maille	0	70.9
+264	checks aes	0	44.59
+265	pad aes	0	2.06
+266	checks mvs	0	51.58
+267	pad mvs	0	2.68
+268	options mvs arcade	0	2.75
+269	options mvs arcade mute	0	2.74
+270	borne mvs arcade ram	0	52.07
+271	halo161 aes	0	1.58
+272	halo161 mvs	0	2.11
+273	flamme162 aes	0	1.49
+274	flamme162 mvs	0	2.01
+275	balance aes 2 1 0	0	43.34
+276	balance mvs 3 2 0	0	52.56
+277	balance aes 4 3 0	0	46.66
+278	balance mvs 1 0 1	0	52.07
+279	balance aes 36402 0 1	0	50.58
+280	appel191 aes	0	22.55
+281	appel191 aes en	0	22.59

@@ -1,0 +1,70 @@
+# M200 · Rejouer les 281 scénarios Geolith
+
+[English instructions](#english-instructions) · [Résultats SER5 / SER5 results](Validation/Geolith-public.md) · [Accueil](README.md)
+
+Sur Debian 13 x86-64, fournir uniquement **aes.zip et neogeo.zip** provenant d’une source autorisée. Garder les deux archives hors du dépôt. Le banc fonctionne en ligne de commande, sans écran, sans manette et sans installation de RetroArch ou d’IR68.
+
+Installer les outils une fois avec les droits d’administration.
+
+```bash
+apt-get update
+apt-get install git ca-certificates curl gcc make libc6-dev zlib1g-dev python3
+```
+
+Avec un compte ordinaire, remplacer le dernier argument par le dossier des BIOS.
+
+```bash
+git clone https://github.com/mindofillusion/pixel-dungeon-neogeo.git
+cd pixel-dungeon-neogeo
+bash test-geolith.sh "$HOME/bios"
+```
+
+Le [script](test-geolith.sh) télécharge les sources de [Geolith à la révision retenue](https://github.com/libretro/geolith-libretro/tree/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43) et les trois [cartouches M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200). Il vérifie les SHA-256 avant extraction ou utilisation. La [compilation](tools/geolith/Makefile) reprend la liste de fichiers de Geolith et remplace le frontal libretro par [bridge.c](tools/geolith/bridge.c). Les sources du cœur restent intactes. Aucune bibliothèque privée ni aucun BIOS ne sont distribués.
+
+## BIOS
+
+Les noms suivants doivent figurer une seule fois à la racine des ZIP. Chaque fichier mesure 131 072 octets. Les empreintes portent sur le contenu décompressé, ce qui permet des ZIP différents. Le [lanceur](tools/geolith/run.py) contrôle les noms et les tailles et affiche les empreintes pour comparaison. Pour retrouver les résultats de référence, utiliser les mêmes révisions de BIOS.
+
+| ZIP | Fichier / Member | SHA-256 de référence / Reference SHA-256 |
+| --- | --- | --- |
+| aes.zip | neo-epo.bin | `70f7906d68acbc3630b6e7792ebb485288b05ca72c6d4c243e07e230aae8d1e4` |
+| aes.zip et neogeo.zip | 000-lo.lo | `2a76f023dc578804c6bcd58ed514ffc04fcb433b3bd75d4452575ffda57a0707` |
+| neogeo.zip | sp-u2.sp1 | `01ff1db85c5b209d4f5879ea8348e3b39a237532c37232f14c2b48945e9aa7d8` |
+| neogeo.zip | sfix.sfix | `fcf51e688c006408be92c5adaf37d4302d05e7e681193dd0623072e53915c90e` |
+| neogeo.zip | sm1.sm1 | `fdc811988098d008d1aa6aed6fdc4e5c9ba034c5505ceb6808eef3af66fc95ab` |
+
+## Résultats et diagnostic
+
+Attendre le message `M200 OK: 281 scenarios, 16 routes, 1834 PNG` et le code de sortie 0. La ligne `Failures 0` précède la comparaison des références. Le [contrôle final](tools/geolith/audit.py) vérifie aussi les ROM réellement démarrées, y compris les réglages MVS modifiés en mémoire, et les retours avec les cinq clés et l’Amulette.
+
+- `Bench` indique le dossier temporaire. Utiliser un `TMPDIR` absolu autorisant le chargement de bibliothèques si /tmp est monté avec noexec. Consulter `build.log` si la compilation échoue.
+- `Results` indique le nouveau dossier de chaque série. Les BIOS sont lus directement. Les cartes sont jetables. Garder l’[ordre des scénarios](Sources/scenarios.txt), car certains préparent les données du suivant.
+- Dans ce dossier, `grep -v ' 0$' bilan.txt` liste les échecs. Lire par exemple `limites-mvs-ram.log`. Comparer `Runs.tsv` avec [la référence](Validation/Runs.tsv). Pour les images, comparer `captures.sha256` à la sortie de `(cd Validation && LC_ALL=C sha256sum *.png)` depuis le dépôt. Une différence de compression peut modifier un PNG sans changer ses pixels.
+- Après consultation, supprimer le dossier temporaire indiqué par `Bench`. Les fichiers restent disponibles pour le diagnostic même si un test échoue.
+
+## Préparation séparée et mode hors ligne
+
+```bash
+bash test-geolith.sh --prepare
+# Utiliser le chemin affiché / Use the path printed above
+python3 -IB /tmp/m200.XXXXXXXX/run.py "$HOME/bios"
+```
+
+Ce mode prépare le banc sans BIOS. Pour une autre machine Linux x86-64 compatible, transférer en privé `input/`, `run.py` et `audit.py` ensemble avant le premier essai. Python 3, coreutils, glibc et libz suffisent sur la cible. Chaque appel à run.py crée un nouveau dossier. Ne jamais placer de sauvegardes personnelles dans le banc.
+
+Pour préparer le banc sans réseau, définir les deux variables ci-dessous. Le script accepte exclusivement les [trois empreintes M200](Validation/ROM-SHA256.txt), dont celles du mode release de la [construction publique](BUILD.md). Conserver l’[archive source exacte](https://codeload.github.com/libretro/geolith-libretro/tar.gz/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43) sans la recompresser.
+
+```bash
+GEOLITH_TGZ="$HOME/cache/core.tgz" M200_ROMS="$HOME/cache/roms" \
+  bash test-geolith.sh "$HOME/bios"
+```
+
+## English instructions
+
+On Debian 13 x86-64, install the packages listed at the top as root. As a regular user, run the clone command and `bash test-geolith.sh "$HOME/bios"`. Supply only your authorized **aes.zip and neogeo.zip**. Keep them outside the checkout. See the [BIOS table](#bios) for exact filenames and reference hashes. Each member must appear once at the ZIP root and be 128 KiB. The runner checks names and sizes and prints member hashes for comparison.
+
+The script verifies the pinned public Geolith archive and all three M200 release ROMs. It compiles an unmodified core with a [headless frontend](tools/geolith/bridge.c). No private library, special hostname, IR68 installation, display or controller is required. Set TMPDIR to an absolute path on an executable filesystem if needed.
+
+Wait for exit code 0 and `M200 OK: 281 scenarios, 16 routes, 1834 PNG`. The final audit checks boot hashes, options in temporary MVS images, all exit codes, complete routes and exact PNG files. The printed Results directory contains disposable cards, one log per scenario and bilan.txt. Run `grep -v ' 0$' bilan.txt` there to locate failures. Compare Runs.tsv and captures.sha256 to [Validation](Validation/README.md). Check BIOS and zlib versions if screenshots differ. Keep the scenario order because some cases consume earlier saves. Delete the printed Bench directory after review.
+
+For separate hosts use `bash test-geolith.sh --prepare` and copy input/, run.py and audit.py together privately to a compatible Linux x86-64 machine with Python 3, coreutils, glibc and libz. Run `python3 -IB run.py "$HOME/bios"` there. Each run creates a fresh directory. For offline preparation set GEOLITH_TGZ to the exact pinned source archive and M200_ROMS to the directory containing the three original release filenames, as shown above.

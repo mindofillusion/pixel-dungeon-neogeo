@@ -21,7 +21,7 @@ The game combines Rust and Motorola 68000 assembly. Follow the [Debian 13 build 
 | [qualifier.py](qualifier.py) · [scenarios.txt](scenarios.txt) | Ordre des essais SER5 | SER5 test sequence |
 | [audit194.py](audit194.py) | Vérification des trois ROM | Cartridge and resource checks |
 | [reference.py](reference.py) · [passages.py](passages.py) | Contrôles sur hôte | Host-side map checks |
-| [checks.py](checks.py) · [probe.py](probe.py) | Banc Geolith instrumenté | Instrumented Geolith tests |
+| [checks.py](checks.py) · [probe.py](probe.py) | [Banc public Geolith](../GEOLITH.md) | [Public Geolith tests](../GEOLITH.md#english-instructions) |
 | [lire_carte.py](lire_carte.py) | Lecture seule des cartes | Offline read-only card inspection |
 
 [Construction et essais / Build and test setup](../Reconstruction.md) · [ROM M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)

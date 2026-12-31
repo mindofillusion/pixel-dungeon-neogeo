@@ -1,5 +1,7 @@
 # M200 · Geolith sur SER5 / Geolith on SER5
 
+[Rejouer les 281 tests](../GEOLITH.md) · [Run all tests](../GEOLITH.md#english-instructions) · [Banc public sur SER5 / Public bench results](Geolith-public.md)
+
 [Compilation sans kit privé et 281 essais sur SER5 / Standalone build and 281 tests](../BUILD.md)
 
 [Reconstruction et nouveaux essais du 31 décembre / Public rebuild and retest](Reconstruction-M200.md)
