@@ -183,6 +183,21 @@ consistency6:
  beq.w .bad
  bra.s .next
 .ordinary:
+ ; M6. La phase d'un étage ordinaire est un masque de demi-tours.
+ ; Seuls crabes, chauves-souris et moines peuvent le conserver.
+ cmpi.w #6,24(a0)
+ bne.s .fragments204
+ cmpi.b #15,7(a1)
+ bhi.w .bad
+ tst.b 7(a1)
+ beq.s .fragments204
+ cmpi.w #4,d1
+ beq.s .fragments204
+ cmpi.w #11,d1
+ blo.w .bad
+ cmpi.w #19,d1
+ bhi.w .bad
+.fragments204:
  cmpi.w #7,d1
  beq.s .fragment
  cmpi.w #12,d1

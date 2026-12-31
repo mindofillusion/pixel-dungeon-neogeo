@@ -125,6 +125,7 @@ step:
     include "gravure.inc"
     include "feedback201.inc"
     include "compact203.inc"
+    include "clock204.inc"
     ifd DUEL
 duelstart:
     incbin "finale.ref"

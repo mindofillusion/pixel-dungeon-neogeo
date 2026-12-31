@@ -33,9 +33,13 @@ sight:
 
 ; Les rats n'agissent qu'une fois par action consommée.
 monsters:
+ jsr begin204.l
+.slice:
  lea mobs,a4
  moveq #3,d7
 .m:
+ btst d7,due204+1
+ beq.w .next
  cmpi.w #2,d7
  bne.s .usual51
  cmpi.w #22,depth
@@ -128,6 +132,7 @@ monsters:
  bsr canwalk
  bne.w .next
 .bite:
+ jsr swing204.l
  move.w combat+2,d0
  mulu.w #25173,d0
  add.w #13849,d0
@@ -221,7 +226,7 @@ monsters:
  bsr flank123
  bne.s .next
 .move:
- bsr crab17
+ jsr walk204.l
  bsr flying122
  beq.s .next
  bsr snare113
@@ -231,6 +236,8 @@ monsters:
 .next:
  addq.l #2,a4
  dbra d7,.m
+ jsr again204.l
+ bne.w .slice
 .end51:
  rts
 ; M123. Le gnoll aligne peut contourner un obstacle par un flanc
