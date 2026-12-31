@@ -1239,4 +1239,8 @@ Path('controls.bin').write_bytes(words(label('A ACTION  B SAC  C SOIN  D FOUILLE
 def crc_entry(i):
  for _ in range(8): i=(i>>1)^(0xedb88320 if i&1 else 0)
  return i
-Path('crc.bin').write_bytes(struct.pack('>256I',*map(crc_entry,range(256))))
+crc_rows=list(range(256))
+with Path('crc.bin').open('wb') as stream:
+ for _ in range(4):
+  crc_rows=list(map(crc_entry,crc_rows))
+  stream.write(struct.pack('<256I',*crc_rows))

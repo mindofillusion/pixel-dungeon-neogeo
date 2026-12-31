@@ -9,28 +9,53 @@ copy3:
  move.l (a0)+,(a1)+
  dbra d0,.loop
  rts
-; CRC IEEE sauf octets 56..59
+; Reflected CRC-32, skip 56..59. Keep the accumulator byte-swapped to
+; XOR one big-endian longword at a time. Lowest byte uses T, then T^2,
+; T^3, T^4. Both segments are aligned and divisible by four.
 crc3:
+ movem.l d3-d4/a2-a4,-(sp)
  moveq #-1,d0
- lea crctab(pc),a1
- moveq #55,d2
+ lea crctab.l,a1
+ lea 1024(a1),a2
+ lea 1024(a2),a3
+ lea 1024(a3),a4
+ moveq #13,d2
  bsr.s .part
  addq.l #4,a0
- move.w #771,d2
+ move.w #192,d2
  bsr.s .part
+ ror.w #8,d0
+ swap d0
+ ror.w #8,d0
+ movem.l (sp)+,d3-d4/a2-a4
  not.l d0
  rts
 .part:
- moveq #0,d1
- move.b (a0)+,d1
- eor.b d0,d1
- lsr.l #8,d0
- lsl.w #2,d1
- move.l (a1,d1.w),d1
- eor.l d1,d0
+ move.l (a0)+,d1
+ eor.l d0,d1
+ moveq #0,d3
+ move.b d1,d3
+ add.w d3,d3
+ add.w d3,d3
+ move.l (a1,d3.w),d0
+ move.w d1,d3
+ lsr.w #6,d3
+ and.w #$3fc,d3
+ move.l (a2,d3.w),d4
+ eor.l d4,d0
+ swap d1
+ moveq #0,d3
+ move.b d1,d3
+ add.w d3,d3
+ add.w d3,d3
+ move.l (a3,d3.w),d4
+ eor.l d4,d0
+ lsr.w #6,d1
+ and.w #$3fc,d1
+ move.l (a4,d1.w),d4
+ eor.l d4,d0
  dbra d2,.part
  rts
-crctab: incbin "crc.bin"
 card3:
  move.b d0,$10fdc4
  move.b #$83,$10fdc6

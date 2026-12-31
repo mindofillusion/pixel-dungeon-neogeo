@@ -138,6 +138,7 @@ step:
     include "history205.inc"
     include "rules202.inc"
     include "contact205.inc"
+crctab: incbin "crc.bin"
     ifd DUEL
 duelstart:
     incbin "finale.ref"
