@@ -3,7 +3,7 @@ exec(open("effects180.py").read().split("for seed in (1,2)")[0])
 name+='-danger182'
 for seed,cmd in ((1,58),(3,57)):
  if seed==3:tap(1);tap(1)
- tap(16);tap(9);tap(9);tap(128)
+ tap(16);legacy_traps();tap(9);tap(9);tap(128)
  assert terrain()[166]==25
  use(cmd,8)
  assert state()[9]==196+seed and ram()[285]==2

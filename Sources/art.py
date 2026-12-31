@@ -379,7 +379,7 @@ def panels175(en):
   ("SAC DU HEROS","INVENTAIRE",["ARME EQUIPEE    /    EQUIPEE","POTION    +12 PV","A  VISER       B FIN  D MENU"],56),
   ("VOUS ETES MORT","FIN DE PARTIE",["LE DONJON VOUS A VAINCU","B  MENU"],71),
   ("A LA SURFACE","AMULETTE RETROUVEE",["26 ETAGES    /    5 GARDIENS","RETOUR AU GRAND JOUR"],87),
-  ("PIXEL DUNGEON","NEO GEO    /    M200",["GAUCHE  /  DROITE    HEROS","HAUT  /  BAS    GRAINE","D    DEFI"],88)]:
+  ("PIXEL DUNGEON","NEO GEO    /    M201",["GAUCHE  /  DROITE    HEROS","HAUT  /  BAS    GRAINE","D    DEFI"],88)]:
   if en and icon==71:title,sub,lines="YOU DIED","GAME OVER",["THE DUNGEON CLAIMED YOU","B  MENU"]
   if en and icon==87:title,sub,lines="BACK ON THE SURFACE","AMULET RECOVERED",["26 FLOORS    /    5 GUARDIANS","BACK TO DAYLIGHT"]
   im=Image.new('RGBA',(336,208),'#0c1015');d=ImageDraw.Draw(im)
@@ -493,7 +493,7 @@ def title170(selected,en):
  txt(20,'PIXEL DUNGEON','#6d3028',3)
  txt(17,'PIXEL DUNGEON','#ffd176',3)
  for a,b in [(32,106),(212,287)]:d.line((a,47,b,47),fill='#845338')
- txt(44,'NEO GEO  /  M200','#75deb4')
+ txt(44,'NEO GEO  /  M201','#75deb4')
  for j,(f,title85) in enumerate(zip(('warrior','mage','rogue','ranger'),(('WARRIOR','MAGE','ROGUE','HUNTRESS') if en else ('GUERRIER','MAGE','VOLEUR','CHASSEUSE')))):
   cx=61+66*j
   active=j==selected
@@ -636,7 +636,37 @@ struct.pack_into('>HH',pal,3*32+10,word((255,176,57)),word((255,249,199)))
 for selected in range(4):title170(selected,True)
 panels175(True)
 assert len(pals)<=58
-Path('scene.raw').write_bytes(scene);Path('c.raw').write_bytes(raw)
+Path('scene.raw').write_bytes(scene)
+# Remember regional floors, walls, vegetation and doors in their own tones.
+for region in range(4):
+ for tile,base in [(4,6),(1,10),(2,24),(5,28)]:
+  src=32*(144+20*region+tile)
+  dst=base+region
+  assert not any(pal[dst*32:dst*32+32])
+  for i in range(16):
+   v=struct.unpack_from('>H',pal,src+2*i)[0]
+   struct.pack_into('>H',pal,dst*32+2*i,(v&0xeee)>>1)
+assert len(raw)==6418*256 and not any(pal[14*32:15*32])
+palette(14,[(46,16,76),(148,60,205),(255,220,255)])
+assert not any(pal[15*32:16*32])
+palette(15,[(120,57,240),(63,224,91),(196,255,140)])
+for radius in (5,6,7):
+ t=Image.new('L',(16,16));draw=ImageDraw.Draw(t)
+ for i,r in enumerate((radius,radius-2,radius-4),1):
+  draw.ellipse((8-r,8-r,8+r,8+r),fill=i)
+ raw.extend(t.tobytes())
+for step in range(4):
+ t=Image.new('L',(16,16));draw=ImageDraw.Draw(t)
+ for x,y in [(3,9),(8,6),(12,11)]:
+  r=1+(step%3)
+  y-=step
+  draw.ellipse((x-r,y-r,x+r,y+r),fill=1,outline=2)
+  draw.point((x-1,y-1),fill=3)
+ raw.extend(t.tobytes())
+# Terrain.INACTIVE_TRAP = 23. One shared palette for the spent plate.
+assert not any(pal[142*32:143*32])
+sprite(part(tiles,23),142)
+Path('c.raw').write_bytes(raw)
 Path('pal.bin').write_bytes(pal)
 # Suite de rayons dirigés vers le bord d'un carré de rayon 7. Tout
 # rayon s'arrête sur le premier mur. Les coins sont arrondis.
@@ -1110,6 +1140,21 @@ assert len(msg)==591
 for j,page in enumerate(extra197,19):msg.append((f'GUIDE   {j}/20   '+page[0],2))
 assert len(msg)==593
 msg.extend([('RELACHEZ   UNE SEULE DIRECTION',3),('RELACHEZ   UN SEUL BOUTON',3)])
+assert len(msg)==595
+msg.extend([(s,3) for s in (
+ 'POISON  -1 PV   TOURS RESTANTS 0',
+ 'BRULURE  -1 PV   TOURS RESTANTS 0',
+ 'ACIDE  -1 PV   TOURS RESTANTS 0',
+ 'POING DE FEU   TIR  -2 PV',
+ 'POING DE FEU   CONTACT  -2 PV',
+ 'POING PUTREFIE   CONTACT  -2 PV',
+ 'ATTAQUE AU CONTACT',
+ 'FAMINE  -1 PV',
+ 'PIEGE DE FEU  -1 PV',
+ 'PIEGE ELECTRIQUE  -4 PV',
+ 'POISON ET BRULURE  -2 PV',
+ 'PIEGE A POISON   4 TOURS',
+ '')])
 fx=bytearray(len(msg))
 fx[474]=33
 fx[466:469]=bytes([39])*3

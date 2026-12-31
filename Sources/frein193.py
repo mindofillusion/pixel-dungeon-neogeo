@@ -4,7 +4,7 @@ name+='-frein193'
 if 'ram' in sys.argv:change(1)
 for seed in range(1,4):
  if seed>1:tap(1)
- tap(16)
+ tap(16);legacy_traps()
  assert state()[8]==seed
  tap(9);tap(9)
  assert not state()[32]

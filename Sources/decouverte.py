@@ -6,7 +6,7 @@ for seed in (1,11):
  if seed==11:
   tap(32);tap(128);tap(16)
   for _ in range(10):tap(1)
- tap(16)
+ tap(16);legacy_traps()
  edge,q,k=passage(seed,1,state()[44:56])
  step=(32 if q//32<15 else -32) if k==1 else (1 if q%32<15 else -1)
  center=q+5*step

@@ -37,14 +37,19 @@ spring19:
  cmpi.w #1,d0
  bne.s .fire
  move.w #4,poison19
+ move.w player,origin201
+ move.w #-32,fire201
+ move.w #606,pending201
  move.w #198,d0
  rts
 .fire:
  subq.w #1,hp
+ move.w #603,pending201
  move.w #3,burn19
  move.w #199,d0
  rts
 .shock:
+ move.w #604,pending201
  subq.w #4,hp
  move.w #197,d0
  rts
@@ -197,6 +202,7 @@ waterhint115:
 tick19:
  tst.w poison19
  beq.s .fire
+ move.w #595,pending201
  subq.w #1,poison19
  subq.w #1,hp
  move.w #9,hurt
@@ -211,6 +217,13 @@ tick19:
  move.w #200,d0
  bra.w notice4
 .damage:
+ cmpi.w #595,pending201
+ bne.s .single201
+ move.w #605,pending201
+ bra.s .burn201
+.single201:
+ move.w #596,pending201
+.burn201:
  subq.w #1,burn19
  subq.w #1,hp
  move.w #9,hurt

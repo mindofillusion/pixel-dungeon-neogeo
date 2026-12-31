@@ -24,8 +24,8 @@ for seed,delta,step in ((7,6,-1),(11,4,32)):
  allowed={q+x*k for x in range(-2,3)}|{q+x*step+y*k for x in range(1,7) for y in (-1,0,1)}
  unexpected=[(i,a,b) for i,(a,b) in enumerate(zip(before,m)) if a!=b and i not in allowed]
  print('hors secteur',unexpected)
- # La fouille en 559 est aussi à portée du piège 494.
- assert unexpected==([(494,24,25)] if seed==7 else [])
+ # No random pressure plates on a new first floor.
+ assert unexpected==[]
  assert m[center]==10 and m[q+step]==1
  assert m.count(12)==6 and m.count(44)+m.count(45)==3
  for i in range(2,5):

@@ -23,7 +23,9 @@ assert terrain()[key]==36
 tap(16)
 walk(state()[22]);tap(16);assert state()[2]==3
 tap(16);assert state()[2]==4 and terrain()[key]==1 and terrain()[431]==37
-walk(431);snap('serrure');gold=state()[4]
+walk(431);go(120);snap('serrure');gold=state()[4]
+line=''.join(chr(C.string_at(d.vram()+2*(0x701b+32*x),1)[0]) for x in range(40))
+assert 'COFFRE A SERRURE' in line,line
 tap(16);assert state()[58]==24
 tap(16)
 assert ram()[187:189]==bytes([1,1]) and terrain()[431]==11 and state()[4]==gold+15,state()

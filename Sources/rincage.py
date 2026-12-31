@@ -5,7 +5,7 @@ name+='-rincage'
 previous=1
 for seed in (3,9,24):
  for _ in range(seed-previous):tap(1)
- previous=seed;tap(16);tap(9);tap(9);tap(8);go(12)
+ previous=seed;tap(16);legacy_traps();tap(9);tap(9);tap(8);go(12)
  assert state()[1]==166 and meta(124)==3
  wet=any(terrain()[166+k]==9 for k in (-1,1,-32,32))
  assert wet==(seed!=3)

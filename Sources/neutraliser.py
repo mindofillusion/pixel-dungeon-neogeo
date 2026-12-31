@@ -1,5 +1,11 @@
 """M112. Lancer sur un piège visible, annulation et reprise."""
-exec(open("lancer.py").read().split("s=state();old=ram()")[0])
+exec(open("plantes.py").read().split("for _ in range(4):")[0])
+for _ in range(4):tap(1)
+tap(16);legacy_traps()
+choose();tap(64)
+assert state()[7]==0 and state()[9]==242 and not state()[14]
+tap(9);tap(9);walk(195)
+assert ram()[156]==1
 name+='-neutraliser'
 walk(165)
 assert terrain()[166]==24 and state()[8]==5 and ram()[156]==1

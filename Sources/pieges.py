@@ -4,7 +4,7 @@ name+='-pieges'
 monitor=True
 for i in range(3):
  if i:tap(1)
- tap(16)
+ tap(16);legacy_traps()
  assert state()[8]==i+1
  tap(9);tap(9)
  assert state()[1]==165 and state()[32]==0

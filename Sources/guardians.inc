@@ -80,6 +80,7 @@ danger12:
  bsr dist12
  cmp.w #1,d0
  bhi.s .second
+ jsr rot201.l
  subq.w #2,hp
  move.w #8,hurt
  cmpi.w #5,boss5
@@ -89,7 +90,7 @@ danger12:
  move.w #3,acid
 .second:
  tst.w mobs+4
- beq.s .end
+ beq.w .end
  move.w mobs+4,d0
  bsr dist12
  cmp.w #1,d0
@@ -105,6 +106,7 @@ danger12:
  tst.b (a0,d2.w)
  beq.s .end
 .burn:
+ jsr fist201.l
  subq.w #2,hp
  move.w #8,hurt
  ; M158. Seul le contact avec le poing ardent peut enflammer.

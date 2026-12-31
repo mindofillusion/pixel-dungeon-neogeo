@@ -132,6 +132,7 @@ prepare:
  beq.s .remember
  moveq #17,d0
 .remember:
+ jsr plate201.l
  move.w d5,d2
  bsr bit4
  bset d3,(a4,d2.w)
@@ -226,6 +227,11 @@ prepare:
 .unknown:
  moveq #64,d1
 .store:
+ cmpi.w #6425,d0
+ bne.s .regular201
+ move.w #$8e00,d1
+ bra.w .put5
+.regular201:
  tst.w mode
  bne.s .plot79
  cmpi.w #36,S+116
@@ -339,7 +345,7 @@ prepare:
  tst.w skin5
  beq.s .common
  cmpi.w #32,d1
- bne.s .common
+ bne.w .dark201
  lea mapping5(pc),a6
  moveq #0,d2
  move.b (a6,d0.w),d2
@@ -366,6 +372,26 @@ prepare:
  jsr tint39.l
  jmp locate43.l
 
+ ; Keep unknown tiles black. Only replace remembered static terrain.
+.dark201:
+ cmpi.w #18,d0
+ bhi.w .common
+ lea shades201(pc),a6
+ moveq #0,d2
+ move.b (a6,d0.w),d2
+ beq.w .common
+ add.w region5,d2
+ subq.w #1,d2
+ move.w d2,d1
+ lsl.w #8,d1
+ moveq #0,d2
+ lea mapping5(pc),a6
+ move.b (a6,d0.w),d2
+ add.w skin5,d2
+ add.w #21,d2
+ move.w d2,d0
+ bra.w .put5
+shades201: dc.b 0,10,24,0,6,28,0,0,0,0,0,0,0,0,0,0,10,24,6,0
 mapping5: dc.b 0,1,2,8,4,5,6,0,0,9,0,0,12,13,14,0
  dc.b 1,2,4,15,16,17,13,13,1,0,14,18,19,1,3,7
 ; Les 21 colonnes de 13 tuiles laissent une case pour l'interpolation.
@@ -552,6 +578,7 @@ publish:
 ; Position d'origine + difference signee en cases * 2 * indice [0..8].
 ; Le monstre peut avoir disparu ou bouge depuis la validation de la cible.
 missile32:
+ jsr projectile201.l
  tst.w mode
  bne.s .off32
  tst.w phase
@@ -788,6 +815,7 @@ status:
  move.w #322,d0
  cmpi.b #37,(a0,d2.w)
  beq.w .info
+ move.w #607,d0
  cmpi.b #33,(a0,d2.w)
  blo.s .cook37
  move.w #298,d0
@@ -941,6 +969,7 @@ status:
  tst.w demo7
  bne.s .late185
  bsr overlay7
+ jsr feedback201.l
 .late185:
  bsr overlay8
  bsr overlay9

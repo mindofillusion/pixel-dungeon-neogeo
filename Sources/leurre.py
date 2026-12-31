@@ -4,7 +4,7 @@ name+='-leurre'
 monitor=True
 for seed in range(1,5):
  if seed>1:tap(1)
- tap(16)
+ tap(16);legacy_traps()
  if seed==4:tap(9)
  life=state()[36];gold=state()[4]
  tap(128)

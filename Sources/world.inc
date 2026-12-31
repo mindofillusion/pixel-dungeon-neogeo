@@ -131,6 +131,10 @@ generate:
  bsr bonus5
  move.b #1,campaign+61
  move.b #10,layout34
+ ; RegularLevel.nTraps: no new traps at depth one. Reuse the two spent
+ ; flags so pre-M201 saves keep their original unresolved pressure plates.
+ move.b #2,campaign+285
+ move.b #2,campaign+286
  move.w #99,food
  bsr init9
  move.l #$9ab42017,combat
@@ -473,12 +477,14 @@ generate:
  bsr ghost21
  bsr init23
  clr.w swing31
+ clr.l cause201
+ clr.l fire201
  clr.w flight32
  bsr init25
  jsr decorate34.l
  jsr feeling61.l
  jsr spawn62.l
- bsr spawn63
+ jsr spawn63.l
  jsr spawn64.l
  bsr restore26
  bsr init28

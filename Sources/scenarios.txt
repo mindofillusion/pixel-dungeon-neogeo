@@ -279,3 +279,10 @@ balance mvs 1 0 1
 balance aes 36402 0 1
 appel191 aes
 appel191 aes en
+regression201 aes sewers
+regression201 aes legacy
+regression201 aes yog duel
+regression201 mvs sewers
+regression201 mvs legacy
+regression201 mvs yog duel
+coffre aes 1

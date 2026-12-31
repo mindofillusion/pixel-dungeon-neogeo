@@ -11,6 +11,20 @@ def meta(i):return word(0x2000+i)
 def op(key,msg):
  tap(32);tap(key);tap(16);go(12)
  assert state()[9]==msg and state()[7]==0 and d.errors25()==0,(msg,state())
+def legacy_traps():
+ # Import a genuine M200 turn-zero save, then restore the requested card pins.
+ # The legacy trap tests still exercise the retail M201 ROM.
+ global pins
+ seed=state()[8]
+ assert state()[2]==1 and state()[14]==0 and meta(36)==0
+ old=pins
+ pins=15
+ try:
+  assert d.geo_savedata_load(2,f'aeslegacy{seed}.mcr'.encode())==1
+  op(2,27)
+  assert state()[8]==seed and terrain()[166]==24 and state()[14]==0
+ finally:
+  pins=old
 def save(f):
  op(1,26)
  assert d.geo_savedata_save(2,(name+f+'.mcr').encode())==1

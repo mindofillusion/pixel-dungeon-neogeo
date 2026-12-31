@@ -5,7 +5,7 @@ def row():
  return ''.join(chr(C.string_at(d.vram()+2*(0x701c+32*x),1)[0]) for x in range(40)).strip()
 for seed,kind in enumerate(('FOUDRE','VENIN','FEU'),1):
  if seed>1:tap(1)
- tap(16);tap(9);tap(9)
+ tap(16);legacy_traps();tap(9);tap(9)
  tap(32);assert mark(166)!=0x3058;tap(32)
  tap(128);go(100)
  print(seed,row())

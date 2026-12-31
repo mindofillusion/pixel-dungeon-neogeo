@@ -1,7 +1,7 @@
 """M75. Durees de poison dans le journal et l'equipement."""
 exec(open("journal.py").read().split("def journal(")[0])
 name+='-effets'
-tap(1);tap(16);tap(9);tap(9)
+tap(1);tap(16);legacy_traps();tap(9);tap(9)
 assert state()[32]==0
 def inspect75(k,label):
  s=state();old=ram();c=card()

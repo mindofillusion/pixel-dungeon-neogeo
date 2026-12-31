@@ -120,6 +120,8 @@ notice4:
  move.w #95,timer
  rts
 chapterturn:
+ clr.w pending201
+ clr.w cause201
  bsr check82
  bsr tick16
  bsr tick17
@@ -156,6 +158,7 @@ chapterturn:
  clr.w acid
  bra.s .act
 .burn:
+ move.w #597,pending201
  subq.w #1,acid
  subq.w #1,hp
 .act:

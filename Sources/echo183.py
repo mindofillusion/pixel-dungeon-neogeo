@@ -2,7 +2,7 @@
 exec(open("checks.py").read().split("if __name__==")[0])
 name+='-echo183'
 monitor=True
-tap(16);tap(9);tap(9);tap(128)
+tap(16);legacy_traps();tap(9);tap(9);tap(128)
 assert terrain()[166]==25
 events=[]
 for i in range(25):

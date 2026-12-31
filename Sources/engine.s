@@ -14,10 +14,12 @@ launch:
     dbra d0,.colors
     move.b d0,$300001
     move.w #$8001,$3c0000
-    moveq #22,d0
+    moveq #23,d0
 .zoom:
     move.w #$0fff,$3c0002
     dbra d0,.zoom
+    clr.l cause201
+    clr.l fire201
     clr.w flight32
     clr.w span53
     bsr init7
@@ -121,6 +123,7 @@ step:
     include "lieux.inc"
     include "arsenal.inc"
     include "gravure.inc"
+    include "feedback201.inc"
     ifd DUEL
 duelstart:
     incbin "finale.ref"

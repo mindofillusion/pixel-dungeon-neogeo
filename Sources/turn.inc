@@ -9,7 +9,7 @@ sight:
  lea terrain,a2
  move.w player,d6
  move.b #1,(a1,d6.w)
- bsr rays64
+ jsr rays64.l
 .ray:
  move.w (a3)+,d7
  bmi.s .finish
@@ -180,6 +180,7 @@ monsters:
  bsr absorb82
  beq.w .next
  bsr hit23
+ move.w #601,pending201
  sub.w d0,hp
  bhi.s .next
  clr.w hp
