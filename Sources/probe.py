@@ -1,12 +1,12 @@
-"""Essai en lecture seule sur le SSD SER5. Aucun patch de la mémoire du jeu."""
+"""Essai en lecture seule sur le banc temporaire. Aucun patch de la mémoire du jeu."""
 from pathlib import Path
-import ctypes as C,struct,zlib,sys,socket,json,hashlib,zipfile
-assert socket.gethostname()=='ser5-infra'
+import ctypes as C,struct,zlib,sys,os,json,hashlib,zipfile
+if not __debug__ or os.environ.get("PD_BENCH") != str(Path.cwd()):raise SystemExit("Use test-geolith.sh")
 aes=sys.argv[1]=='aes'
 name=sys.argv[1]
-cart=bytearray(Path('arcade.neo' if 'arcade' in sys.argv else 'duel.neo' if 'duel' in sys.argv else 'demo.neo').read_bytes());bios=Path("aes.zip" if aes else "neogeo.zip").read_bytes()
+cart=bytearray(Path('arcade.neo' if 'arcade' in sys.argv else 'duel.neo' if 'duel' in sys.argv else 'demo.neo').read_bytes());bios=(Path(os.environ["PD_BIOS"])/("aes.zip" if aes else "neogeo.zip")).read_bytes()
 sha=hashlib.sha256(cart).hexdigest()
-d=C.CDLL("./geo28.so")
+d=C.CDLL("./bench.so")
 d.boot.argtypes=[C.c_void_p,C.c_size_t,C.c_char_p,C.c_size_t,C.c_int]
 for f in ['step','workram','vram']:getattr(d,f).restype=C.c_void_p
 d.set_region25(0)

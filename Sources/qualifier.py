@@ -1,15 +1,15 @@
-"""Run in the isolated SER5 work directory with disposable card images only."""
+"""Run in the isolated work directory with disposable card images only."""
 from pathlib import Path
 import argparse
 import re
-import socket
+import os
 import subprocess
 import sys
 import time
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run",action="store_true",help="execute tests on the isolated SER5 bench")
+    parser.add_argument("--run",action="store_true",help="execute tests on the isolated bench")
     args=parser.parse_args()
     lines=Path("scenarios.txt").read_text(encoding="utf-8").splitlines()
     if not lines or len(set(lines))!=len(lines):
@@ -25,7 +25,7 @@ def main():
         logs.add(log)
     print(len(lines),"scenarios")
     if not args.run:return 0
-    if socket.gethostname()!="ser5-infra":raise SystemExit("Isolated SER5 bench required")
+    if not __debug__ or os.environ.get("PD_BENCH") != str(Path.cwd()):raise SystemExit("Use test-geolith.sh")
     failed=0
     with Path("bilan.txt").open("x") as results:
         for index,line in enumerate(lines,1):
