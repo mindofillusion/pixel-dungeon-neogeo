@@ -75,6 +75,26 @@ class UpdateTests(unittest.TestCase):
             digest, name = line.split("  ", 1)
             self.assertEqual(digest, baseline[name], name)
 
+    def test_baseline_routing(self):
+        names = json.loads(upstream.BASELINE.read_text())["files"]
+        missing = {p for p in names if not upstream.affected(p)}
+        self.assertEqual(missing, set(upstream.EXTERNAL))
+        self.assertFalse(any(p.endswith(".java") for p in missing))
+        for rule in upstream.RULES:
+            for path in rule["paths"]:
+                self.assertTrue(any(
+                    (p.removeprefix(upstream.JAVA).startswith(path)
+                     if path.endswith("/") else p.removeprefix(upstream.JAVA) == path)
+                    for p in names), path)
+
+    def test_new_and_external(self):
+        new = self.create("new", {**self.entries, "LICENSE.txt": "x",
+                          upstream.JAVA + "actors/blobs/NewGas.java": "y"})
+        report = self.compare(new)
+        self.assertIn("licensing review", report)
+        self.assertIn("verify inferred dependencies", report)
+        self.assertIn("nuage146", report)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Named placeholders receive unmodified excerpts from ca458a2 only.
+// Other code is fixture plumbing, not a reconstruction of the Java engine.
+class Oracle {
+    static void row(String name, String args, Object result) {
+        System.out.println(name + "\t" + args + "\t" + result);
+    }
+    static class Level {
+        static final int WIDTH=32;
+        static boolean[] passable=new boolean[1024], avoid=new boolean[1024],
+                         losBlocking=new boolean[1024];
+    }
+    static class Dungeon { static int depth; }
+    static class Random {
+        static float a, b;
+        static float Float(float n) { float draw=a; a=b; return draw*n; }
+        static int Int(int low,int high) { return low; } // deterministic lower bound
+    }
+    static class Actor {
+        @@actors/Actor:public static final float TICK@@
+        float time;
+        static float now;
+        static int occupied;
+        static Object findChar(int p) { return p==occupied ? Boolean.TRUE : null; }
+        @@actors/Actor:protected void spend(@@
+        @@actors/Actor:protected void postpone(@@
+        @@actors/Actor:protected float cooldown(@@
+    }
+    static class Slow {}
+    static class Speed {}
+    static class Char extends Actor {
+        int flags, hp=1000, last;
+        Object buff(Class<?> c) {
+            return (flags & (c==Slow.class ? 1:2))==0 ? null : this;
+        }
+        int attackSkill(Char d){return 10;}
+        int defenseSkill(Char a){return 5;}
+        boolean isAlive(){return hp>0;}
+        void damage(int v, Object source){last=v;hp-=v;}
+        @@actors/Char:protected void spend(@@
+        @@actors/Char:public static boolean hit(@@
+    }
+    static class Poison extends Actor {
+        float left;
+        Char target;
+        boolean attached=true;
+        static float durationFactor(Char ch){return 1f;}
+        void set(float value){left=value;}
+        void detach(){attached=false;}
+        @@actors/buffs/Poison:public boolean act(@@
+    }
+    static class Buff {
+        static Poison poison;
+        static Poison affect(Char c, Class<?> ignored) {
+            poison=new Poison(); poison.target=c; return poison;
+        }
+    }
+    static class PoisonParticle {static int SPLASH=0;}
+    static class CellEmitter {
+        static int particles;
+        static CellEmitter center(int p){return new CellEmitter();}
+        void burst(int t,int n){particles=n;}
+    }
+    @@levels/traps/PoisonTrap:public static void trigger(@@
+    static int[] trace=new int[1024];
+    static int distance;
+    @@mechanics/Ballistica:public static int cast(@@
+    int lvl;
+    @@actors/hero/Hero:public int maxExp(@@
+    java.util.List<Integer> rooms=java.util.List.of(1,2,3,4,5,6,7,8,9);
+    @@levels/RegularLevel:protected int nTraps(@@
+    @@items/food/Food:private static final float TIME_TO_EAT@@
+
+    public static void main(String[] args) {
+        System.out.println("rule\tinput\tresult");
+        Oracle o=new Oracle();
+        for(o.lvl=1;o.lvl<=25;o.lvl++)row("xp",""+o.lvl,o.maxExp());
+        for(int d=1;d<=26;d++){
+            Dungeon.depth=d;
+            row("trap_min",""+d,o.nTraps());
+            Char hero=new Char();
+            trigger(100,hero);
+            String ticks="";
+            while(Buff.poison.attached) {
+                Buff.poison.act();
+                ticks+=(ticks.isEmpty()?"":",")+hero.last;
+            }
+            row("poison",""+d,ticks+"/"+CellEmitter.particles);
+        }
+        for(int flags=0;flags<4;flags++){
+            Char a=new Char();
+            a.flags=flags;
+            Actor.now=0;
+            a.spend(1f);
+            float walk=a.cooldown();
+            a.spend(TIME_TO_EAT);
+            float meal=a.cooldown();
+            Actor.now=1f;
+            a.postpone(2f);
+            row("clock",""+flags,walk+","+meal+","+a.cooldown());
+        }
+        for(int a=0;a<8;a++)for(int b=0;b<8;b++)for(int magic=0;magic<=1;magic++){
+            Random.a=a/8f;Random.b=b/8f;
+            row("hit",a+","+b+","+magic,Char.hit(new Char(),new Char(),magic!=0)?1:0);
+        }
+        for(int i=0;i<1024;i++)
+            Level.passable[i]=(i%32>0 && i%32<31 && i/32>0 && i/32<31);
+        int start=16*32+16;
+        for(int dx=-7;dx<=7;dx++)for(int dy=-7;dy<=7;dy++){
+            if(dx==0 && dy==0)continue;
+            int dest=start+dy*32+dx;
+            for(int mode=0;mode<6;mode++){
+                Actor.occupied=-1;
+                cast(start,dest,false,false);
+                int p=trace[1];
+                Level.passable[p]=mode!=1 && mode!=5;
+                Level.avoid[p]=mode==5;
+                Level.losBlocking[p]=mode==2;
+                if(mode==3)Actor.occupied=p;
+                int stop=cast(start,dest,mode==4,true);
+                String line="";
+                for(int k=0;k<distance;k++)line+=(k==0?"":",")+trace[k];
+                row("ray",dx+","+dy+","+mode,stop+"/"+line);
+                Level.passable[p]=true;
+                Level.avoid[p]=Level.losBlocking[p]=false;
+            }
+        }
+    }
+}

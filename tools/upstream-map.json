@@ -50,7 +50,7 @@
       "DungeonTilemap.java",
       "levels/",
       "scenes/GameScene.java",
-      "effects/FogOfWar.java"
+      "FogOfWar.java"
     ],
     "targets": [
       "video.inc",
@@ -175,6 +175,233 @@
     "tests": [
       "effects180",
       "regression201"
+    ]
+  },
+  {
+    "area": "Actor scheduling",
+    "paths": [
+      "actors/Actor.java",
+      "actors/Char.java"
+    ],
+    "targets": [
+      "game.rs",
+      "turn.inc",
+      "food.inc",
+      "rest.inc"
+    ],
+    "tests": [
+      "cadence",
+      "repas",
+      "interruption"
+    ]
+  },
+  {
+    "area": "Ballistics",
+    "paths": [
+      "mechanics/Ballistica.java"
+    ],
+    "targets": [
+      "range.inc",
+      "lancer.inc",
+      "scorpion.inc",
+      "guardians.inc"
+    ],
+    "tests": [
+      "projectile",
+      "diagonale",
+      "obstacle",
+      "regression201"
+    ]
+  },
+  {
+    "area": "Field of view",
+    "paths": [
+      "mechanics/ShadowCaster.java"
+    ],
+    "targets": [
+      "turn.inc",
+      "torche.inc",
+      "plan.inc"
+    ],
+    "tests": [
+      "halo161",
+      "cartographie"
+    ]
+  },
+  {
+    "area": "Environment",
+    "paths": [
+      "actors/blobs/"
+    ],
+    "targets": [
+      "eau.inc",
+      "pieges.inc",
+      "herbe.inc",
+      "guardians.inc"
+    ],
+    "tests": [
+      "nuage146",
+      "rincage",
+      "foudre"
+    ]
+  },
+  {
+    "area": "Wells",
+    "paths": [
+      "actors/blobs/WaterOfHealth.java",
+      "actors/blobs/WellWater.java",
+      "actors/blobs/WaterOfAwareness.java",
+      "actors/blobs/WaterOfTransmutation.java"
+    ],
+    "targets": [
+      "puits.inc"
+    ],
+    "tests": [
+      "checks"
+    ]
+  },
+  {
+    "area": "Botany",
+    "paths": [
+      "plants/",
+      "actors/blobs/Alchemy.java"
+    ],
+    "targets": [
+      "plantes.inc",
+      "alchimie.inc",
+      "herbe.inc",
+      "terre.inc"
+    ],
+    "tests": [
+      "plantes83",
+      "recette149",
+      "racine"
+    ]
+  },
+  {
+    "area": "Inventory and commerce",
+    "paths": [
+      "items/bags/",
+      "items/Generator.java",
+      "actors/mobs/npcs/Shopkeeper.java"
+    ],
+    "targets": [
+      "shop.inc",
+      "sac.inc",
+      "coffre.inc"
+    ],
+    "tests": [
+      "dose",
+      "sac",
+      "reserve"
+    ]
+  },
+  {
+    "area": "Quest NPCs",
+    "paths": [
+      "actors/mobs/npcs/",
+      "items/quest/",
+      "Journal.java"
+    ],
+    "targets": [
+      "journal.inc",
+      "fantome.inc",
+      "forge.inc",
+      "baguette.inc",
+      "diablotin.inc"
+    ],
+    "tests": [
+      "rat150",
+      "forge",
+      "diablotin",
+      "journal"
+    ]
+  },
+  {
+    "area": "Interface",
+    "paths": [
+      "ui/",
+      "Chrome.java",
+      "scenes/",
+      "utils/GLog.java"
+    ],
+    "targets": [
+      "video.inc",
+      "game.rs",
+      "examen.inc",
+      "raccourcis.inc"
+    ],
+    "tests": [
+      "hud177",
+      "guide",
+      "menu171"
+    ]
+  },
+  {
+    "area": "Run settings",
+    "paths": [
+      "Preferences.java",
+      "PixelDungeon.java",
+      "Challenges.java"
+    ],
+    "targets": [
+      "arcade.inc",
+      "campaign.inc",
+      "food.inc"
+    ],
+    "tests": [
+      "options",
+      "borne",
+      "appel191"
+    ]
+  },
+  {
+    "area": "Records and progression",
+    "paths": [
+      "Badges.java",
+      "Rankings.java",
+      "Bones.java",
+      "Statistics.java",
+      "ResultDescriptions.java"
+    ],
+    "targets": [
+      "campaign.inc",
+      "persist.inc",
+      "experience.inc"
+    ],
+    "tests": [
+      "bilan",
+      "expedition"
+    ]
+  },
+  {
+    "area": "Assets index",
+    "paths": [
+      "Assets.java"
+    ],
+    "targets": [
+      "art.py",
+      "fx.py",
+      "ASSETS-SHA256.txt"
+    ],
+    "tests": [
+      "effects180",
+      "regression201"
+    ]
+  },
+  {
+    "area": "Shared helpers",
+    "paths": [
+      "utils/"
+    ],
+    "targets": [
+      "game.rs",
+      "world.inc",
+      "video.inc"
+    ],
+    "tests": [
+      "checks",
+      "expedition"
     ]
   }
 ]

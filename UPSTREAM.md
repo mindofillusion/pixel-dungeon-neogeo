@@ -18,6 +18,12 @@ Le script lit les ZIP sans les extraire ni exécuter leur contenu. Il vérifie l
 
 La [table de correspondance](tools/upstream-map.json) propose les modules à examiner et les familles de scénarios à rejouer. Plusieurs règles peuvent s’appliquer. Les chemins sans règle portent la mention `REVIEW: unmapped`. Un rapprochement par chemin ne garantit pas la couverture des dépendances indirectes. Les différences Java exigent une lecture humaine avant transposition. Les ressources nouvelles exigent aussi une vérification des droits et des budgets de la cartouche.
 
+## M202 · Routage et comparaisons / Change routing and differential tests
+
+Les 505 chemins Java et les 131 ressources du dossier assets ont au moins une règle de suivi. Dix fichiers extérieurs à la simulation exigent une revue manuelle motivée. Toute nouvelle source héritant d’une règle de dossier demande une vérification de ses dépendances. Les règles indiquent les premiers fichiers à examiner, sans garantir l’équivalence. Le [banc de comparaison](tools/parity/README.md) exécute 1 553 cas sur le 68000 et les compare à des méthodes Java extraites uniquement de l’archive vérifiée.
+
+All 505 Java paths and 131 asset files have review rules. Ten other files have explicit manual review reasons. New files inferred from directory rules still require dependency review. The [differential bench](tools/parity/README.md) compares 1,553 isolated 68000 cases with pinned Java methods. Routing is not proof of parity.
+
 ## Contrats de comportement suivis en M201
 
 | Source d’origine | Règle reprise | Adaptation Neo Geo à préserver | Contrôle |

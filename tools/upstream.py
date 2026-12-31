@@ -10,6 +10,17 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "upstream.json"
 JAVA = "src/com/watabou/pixeldungeon/"
+# Exact paths only. Review changes here manually even though they have no
+# runtime counterpart. New files must never silently inherit an exclusion.
+EXTERNAL = {
+    ".gitignore": "repository metadata",
+    "LICENSE.txt": "licensing review",
+    "README.md": "documentation and attribution",
+    "AndroidManifest.xml": "Android packaging and version",
+    "res/values/strings.xml": "Android labels",
+    **{f"res/drawable-{dpi}/ic_launcher.png": "Android launcher icon"
+       for dpi in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")},
+}
 
 
 def snapshot(path):
@@ -68,8 +79,12 @@ def main():
         status = "A" if path not in old else "D" if path not in new else "M"
         print(status, path)
         rules = affected(path)
-        if not rules:
+        if path in EXTERNAL:
+            print("  REVIEW:", EXTERNAL[path])
+        elif not rules:
             print("  REVIEW: unmapped")
+        if status == "A" and rules:
+            print("  REVIEW: new file, verify inferred dependencies")
         for rule in rules:
             print(" ", rule["area"], "->", *rule["targets"], "|", *rule["tests"])
         if args.previous and Path(path).suffix.lower() in {".java", ".xml", ".txt", ".md", ".properties"}:
