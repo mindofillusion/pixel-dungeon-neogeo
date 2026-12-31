@@ -124,6 +124,7 @@ step:
     include "arsenal.inc"
     include "gravure.inc"
     include "feedback201.inc"
+    include "compact203.inc"
     ifd DUEL
 duelstart:
     incbin "finale.ref"

@@ -122,7 +122,8 @@ generate:
  dbra d0,.title
  move.l #$00010001,campaign+192
  move.l #$50443638,campaign+20
- move.l #$00050005,campaign+24
+ move.b #54,campaign+15
+ move.l #$00060005,campaign+24
  move.l #$49523638,campaign+28
  move.w #$4d32,campaign+32
  move.w seed,campaign+34

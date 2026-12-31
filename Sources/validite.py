@@ -4,6 +4,16 @@ tap(8);tap(16)
 assert meta(36)==1
 op(1,26)
 initial=card()
+# Mutations below refer to the M5 layout. Feed this exact layout to the
+# backwards-compatible reader. Compact M6 has its own corruption cases.
+import compact203
+offset=64*initial[67]
+if initial[offset:offset+32]==compact203.M6:
+ expanded=bytearray(compact203.unpack(initial[offset:offset+832]))
+ assert expanded==ram()
+ expanded[:32]=compact203.M5
+ expanded[56:60]=compact203.checksum(expanded)
+ initial=initial[:offset]+expanded+initial[offset+832:]
 def trial(changes,expected=37):
  x=bytearray(initial)
  i=64*x[67]

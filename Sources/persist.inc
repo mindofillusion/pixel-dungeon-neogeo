@@ -6,6 +6,8 @@ checkpoint6:
  lea checkpoint,a1
  bsr copy3
  lea checkpoint,a0
+ cmpi.l #$00060005,24(a0)
+ beq.w pack203
  bsr crc3
  move.l d0,checkpoint+56
  rts

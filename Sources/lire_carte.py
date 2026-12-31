@@ -1,4 +1,5 @@
-"""Lecture seule des cartes Geolith PD68 M5 du banc et des images brutes."""
+"""Lecture seule des cartes Geolith PD68 M5/M6 et des images brutes."""
+import compact203
 import argparse
 from pathlib import Path
 import zlib
@@ -48,7 +49,8 @@ EN_ERRORS = {
     "entrée PD68 en double ou de longueur incorrecte": "duplicate PD68 entry or incorrect length",
     "aucune entrée PD68": "no PD68 entry",
     "taille attendue de 2 048 ou 832 octets": "expected 2048 or 832 bytes",
-    "entrée incompatible avec PD68 M5": "entry is not PD68 M5",
+    "entrée incompatible avec PD68 M5/M6": "entry is not PD68 M5/M6",
+    "fiches PD68 M6 invalides": "invalid PD68 M6 records",
     "CRC incorrect": "invalid CRC",
     "classe, défi, amulette ou étage incohérent": "invalid hero class, challenge, Amulet or depth",
     "équipement incohérent avec les coffres": "equipment does not match opened chests",
@@ -63,10 +65,15 @@ def lecture(image, english=False):
         image = extraire(image)
     elif len(image) != 832:
         raise ValueError("taille attendue de 2 048 ou 832 octets")
-    if image[:32] != b"PIXEL DUNGEON M5    PD68\0\5\0\5IR68":
-        raise ValueError("entrée incompatible avec PD68 M5")
+    if image[:32] not in (compact203.M5, compact203.M6, compact203.ACTIVE):
+        raise ValueError("entrée incompatible avec PD68 M5/M6")
     if zlib.crc32(image[:56] + image[60:]) != int.from_bytes(image[56:60], "big"):
         raise ValueError("CRC incorrect")
+    if image[:32] == compact203.M6:
+        try:
+            image = compact203.unpack(image)
+        except ValueError as exc:
+            raise ValueError("fiches PD68 M6 invalides") from exc
 
     def mot(n):
         return int.from_bytes(image[n:n + 2], "big")

@@ -63,6 +63,8 @@ manage:
  lea campaign,a0
  lea slot,a1
  bsr copy3
+ lea slot,a0
+ jsr pack203.l
  moveq #28,d0
  cmpi.w #3,d7
  beq.w result3
@@ -142,7 +144,7 @@ manage:
  lea stage,a0
  cmpi.l #$50443638,20(a0)
  bne.w invalid
- cmpi.l #$00050005,24(a0)
+ jsr unpack203.l
  bne.w invalid
  cmpi.l #$49523638,28(a0)
  bne.w invalid
