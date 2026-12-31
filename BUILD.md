@@ -63,7 +63,22 @@ Le jeu provient du [commit 647a4af](https://github.com/mindofillusion/pixel-dung
 
 Construction sous compte non privilégié dans une racine isolée Debian 13 amd64 créée à partir des paquets publics, sans montage du kit privé. Rust 1.85.1, LLVM 19.1.7, compiler_builtins 0.1.139, Python 3.13.5, llvmlite 0.44.0, Pillow 11.1.0, GNU binutils 2.44, Pasmo 0.5.3 et FFmpeg 7.1.5. Les trois modes ont produit les neuf empreintes attendues. La préparation avec téléchargement et celle avec archive locale ont été vérifiées. Une archive incorrecte a été rejetée avant extraction.
 
-Les essais d’intégration sous Geolith nécessitent séparément le cœur instrumenté et les BIOS autorisés du banc. Voir le [protocole](Reconstruction.md#essais-sur-le-ser5--ser5-integration-tests).
+### Contrôle depuis les clones publics et sous Geolith
+
+Après publication, deux clones neufs de [Pixel Dungeon a23ca35](https://github.com/mindofillusion/pixel-dungeon-neogeo/commit/a23ca353614888a4a6a0104a703c14a5ca9ca648) et [IR68 3e0e78d](https://github.com/mindofillusion/ir68/commit/3e0e78d5a3563fae05b59db1b59747dff1e58b01) ont été créés dans la racine isolée. La commande de l’étape 2 a téléchargé VASM et produit les trois ROM sans modifier les clones. Sur le SER5, la comparaison intégrale des octets a confirmé que les trois sorties après publication, celles de la construction autonome testée et les trois téléchargements M200 étaient identiques.
+
+**281 scénarios réussis sur 281**, du 31 décembre 2026 à 10 h 18 min 26 s UTC jusqu’à 10 h 48 min 56 s UTC. Une série complète sur les ROM de référence reconstruites en mode `release`, sans relance. Les deux autres modes ont été contrôlés par empreinte au cours de cette validation.
+
+| Variante | AES | MVS |
+|---|---:|---:|
+| Campagne | 144 | 117 |
+| Finale | 1 | 0 |
+| Arcade | 0 | 19 |
+| Total | 145 | 136 |
+
+Le contrôle des journaux de démarrage tient compte des deux variantes de réglage MVS. Les [codes de sortie](Validation/bilan.txt), les [816 points des 16 parcours complets](Validation/Runs.tsv) et le manifeste des 1 834 captures ont reproduit les [empreintes de référence](Validation/Reconstruction-M200.md). Les tests ont utilisé des copies jetables de 34 cartes et de 21 fichiers de référence.
+
+Les essais d’intégration sous Geolith nécessitent séparément le cœur instrumenté et les BIOS autorisés du banc. Voir le [protocole](Reconstruction.md#essais-sur-le-ser5--ser5-integration-tests). Cette vérification ne couvre pas une console physique.
 
 ## English instructions
 
@@ -71,4 +86,4 @@ Use Debian 13 on x86_64 with an executable /tmp. Install the packages in step 1 
 
 The only build-time download after installing dependencies and cloning the repositories is the publisher’s Linux VASM archive. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. Use `release` or `control` for the published bytes.
 
-Geolith integration tests separately require the instrumented core and authorized BIOS images. These are not used by the build.
+The release build from fresh public clones matched all three published downloads byte for byte. The SER5 ran all 281 Geolith scenarios successfully, including 145 AES and 136 MVS scenarios. All 816 records from 16 full runs and the 1,834 screenshot hashes matched the original reference. The other two modes were checked against their expected hashes. Geolith integration tests separately require the instrumented core and authorized BIOS images. These are not used by the build.
