@@ -1,5 +1,9 @@
 # Reconstruire M200 et reproduire les essais
 
+Pour repartir des deux dépôts publics, suivre la [procédure du 31 décembre](Validation/Reconstruction-M200.md) et utiliser le mode `release` de [rebuild-public.sh](rebuild-public.sh). Le mode `current` utilise le pilote Z80 plus récent et change deux octets par ROM. Les instructions ci-dessous décrivent le banc initial.
+
+To reproduce the published bytes from both public repositories, use [rebuild-public.sh](rebuild-public.sh) in `release` mode. The [comparison report](Validation/Reconstruction-M200.md#english-overview) explains the newer Z80 driver. The original workshop procedure follows.
+
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
 
 **English overview.** The Linux build requires IR68 and the external dependencies listed below. Run the build in a fresh copy of Sources. Geolith integration tests require the instrumented core and your own BIOS files. Only use disposable copies of memory cards.

@@ -1,5 +1,7 @@
 # M200 · Geolith sur SER5 / Geolith on SER5
 
+[Reconstruction et nouveaux essais du 31 décembre / Public rebuild and retest](Reconstruction-M200.md)
+
 [Accueil](../README.md) · [English home](../README.en.md) · [Guide FR](../Jouer.md) · [Guide EN](../Playing.md) · [Reconstruction](../Reconstruction.md)
 
 ## Résultats du 30 décembre 2026

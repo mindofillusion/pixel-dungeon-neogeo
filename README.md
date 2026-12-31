@@ -2,6 +2,8 @@
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
+[Reproduire les ROM M200 depuis les deux dépôts publics](Validation/Reconstruction-M200.md) · Révisions d’IR68, comparaison des octets et essais Geolith sur SER5.
+
 **M200 est une version candidate pour la 1.0, jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
 **Pour commencer, télécharge [Pixel-Dungeon-M200.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Les archives « Source code » servent à la construction du jeu.

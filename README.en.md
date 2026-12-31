@@ -2,6 +2,8 @@
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
+[Rebuilding M200 from both public repositories](Validation/Reconstruction-M200.md#english-overview) · Pinned IR68 revisions, byte comparisons and Geolith runs on SER5.
+
 **M200 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
 **[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)
