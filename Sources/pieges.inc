@@ -2,8 +2,15 @@
 poison19 equ campaign+122
 burn19 equ campaign+124
 validate19:
+ cmpi.w #6,24(a0)
+ blo.s .classic
+ cmpi.w #16,122(a0)
+ bhi.s .bad
+ bra.s .burn
+.classic:
  cmpi.w #4,122(a0)
  bhi.s .bad
+.burn:
  cmpi.w #3,124(a0)
  bhi.s .bad
  moveq #0,d0
@@ -33,12 +40,21 @@ reveal19:
 spring19:
  bsr kind19
  tst.w d0
- beq.s .shock
+ beq.w .shock
  cmpi.w #1,d0
  bne.s .fire
- move.w #4,poison19
  move.w player,origin201
  move.w #-32,fire201
+ cmpi.w #6,campaign+24
+ blo.s .classic206
+ move.w depth,d0
+ jsr duration202.l
+ move.w d0,poison19
+ move.w #612,pending201
+ move.w #612,d0
+ rts
+.classic206:
+ move.w #4,poison19
  move.w #606,pending201
  move.w #198,d0
  rts
@@ -205,9 +221,16 @@ tick19:
  tst.w poison19
  beq.s .fire
  move.w #595,pending201
+ moveq #1,d0
+ cmpi.w #6,campaign+24
+ blo.s .old206
+ move.w poison19,d0
+ jsr venom202.l
+.old206:
+ move.w d0,loss206
  subq.w #1,poison19
- record205 0,#1
- subq.w #1,hp
+ record205 0,d0
+ sub.w d0,hp
  move.w #9,hurt
 .fire:
  tst.w burn19
@@ -250,6 +273,11 @@ show19:
  move.l (a0)+,(a1)+
  dbra d1,.copy
  move.w poison19,d0
+ cmpi.w #10,d0
+ blo.s .digit
+ move.w #$3031,inventory18+204
+ sub.w #10,d0
+.digit:
  add.w d0,inventory18+206
  move.w burn19,d0
  add.w d0,inventory18+222

@@ -71,9 +71,21 @@ class Oracle {
     @@levels/RegularLevel:protected int nTraps(@@
     @@items/food/Food:private static final float TIME_TO_EAT@@
 
+    static class Armor {
+        int tier, level;
+        Object glyph;
+        int effectiveLevel() {return level;}
+        @@items/armor/Armor:public int DR(@@
+    }
+
     public static void main(String[] args) {
         System.out.println("rule\tinput\tresult");
         Oracle o=new Oracle();
+        Armor armor=new Armor();
+        for(int t=1;t<=5;t++)for(int l=0;l<=3;l++)for(int g=0;g<=1;g++){
+            armor.tier=t; armor.level=l; armor.glyph=g==0?null:armor;
+            row("dr",t+","+l+","+g,armor.DR());
+        }
         for(o.lvl=1;o.lvl<=25;o.lvl++)row("xp",""+o.lvl,o.maxExp());
         for(int d=1;d<=26;d++){
             Dungeon.depth=d;

@@ -383,7 +383,7 @@ def panels175(en):
   ("SAC DU HEROS","INVENTAIRE",["ARME EQUIPEE    /    EQUIPEE","POTION    +12 PV","A  VISER       B FIN  D MENU"],56),
   ("VOUS ETES MORT","FIN DE PARTIE",["LE DONJON VOUS A VAINCU","B  MENU"],71),
   ("A LA SURFACE","AMULETTE RETROUVEE",["26 ETAGES    /    5 GARDIENS","RETOUR AU GRAND JOUR"],87),
-  ("PIXEL DUNGEON","NEO GEO    /    M201",["GAUCHE  /  DROITE    HEROS","HAUT  /  BAS    GRAINE","D    DEFI"],88)]:
+  ("PIXEL DUNGEON","NEO GEO    /    M206",["GAUCHE  /  DROITE    HEROS","HAUT  /  BAS    GRAINE","D    DEFI"],88)]:
   if en and icon==71:title,sub,lines="YOU DIED","GAME OVER",["THE DUNGEON CLAIMED YOU","B  MENU"]
   if en and icon==87:title,sub,lines="BACK ON THE SURFACE","AMULET RECOVERED",["26 FLOORS    /    5 GUARDIANS","BACK TO DAYLIGHT"]
   im=Image.new('RGBA',(336,208),'#0c1015');d=ImageDraw.Draw(im)
@@ -499,7 +499,7 @@ def title170(selected,en):
  txt(20,'PIXEL DUNGEON','#6d3028',3)
  txt(17,'PIXEL DUNGEON','#ffd176',3)
  for a,b in [(32,106),(212,287)]:d.line((a,47,b,47),fill='#845338')
- txt(44,'NEO GEO  /  M201','#75deb4')
+ txt(44,'NEO GEO  /  M206','#75deb4')
  for j,(f,title85) in enumerate(zip(('warrior','mage','rogue','ranger'),(('WARRIOR','MAGE','ROGUE','HUNTRESS') if en else ('GUERRIER','MAGE','VOLEUR','CHASSEUSE')))):
   cx=61+66*j
   active=j==selected
@@ -1165,6 +1165,12 @@ msg.extend([(s,3) for s in (
  '')])
 msg.extend([('SIX DERNIERES PERTES DE PV',2),('A OU B   RETOUR AU JOURNAL',1)])
 msg.extend([('ATTAQUE MANQUEE',1),('ESQUIVE',2)])
+msg.extend([('PIEGE A POISON   B POUR LES EFFETS',3),
+            ('POISON  -0 PV   TOURS RESTANTS 00',3),
+            ('POISON ET BRULURE  -0 PV',3),
+            ('POISON   00 TOURS',3),('COUP ABSORBE',2)])
+msg.extend(gear137(s.ljust(8)+'MELEE   0 A 00 PV BLOQ.')
+           for s in ('TISSU','CUIR','PLAQUE','MAILLE'))
 fx=bytearray(len(msg))
 fx[474]=33
 fx[466:469]=bytes([39])*3

@@ -53,16 +53,17 @@ if sys.argv[2]=='sewers':
   tap(9)
  assert not state()[32]
  cloud=effects(8)
- assert state()[1]==826 and meta(122)==4 and 'POISON' in row(27) and '4 TOURS' in row(27)
- assert 'DUREE RESTANTE' in row(28)
+ assert state()[1]==826 and meta(122)==5 and 'POISON' in row(27)
+ assert '05 TOURS' in row(28)
  assert {x[0] for x in cloud}==set(range(6421,6425)) and all(x[1]==15 for x in cloud)
  tap(4)
  print('spent',cell(826))
  assert cell(826)==(6425,142) and terrain()[826]==1
- for left in (3,2,1,0):
-  if left<3:tap(128)
+ for left in (4,3,2,1,0):
+  if left<4:tap(128)
   print('poison',meta(122),row(28))
-  assert meta(122)==left and row(28).endswith('TOURS RESTANTS '+str(left)) and 'POISON' in row(28)
+  assert meta(122)==left and row(28).endswith('TOURS RESTANTS %02d'%left)
+  assert 'POISON  -%d PV'%((left+1)//3+1) in row(28)
  snap('spent')
 elif sys.argv[2]=='legacy':
  if not aes:go(48,128);go(12)
@@ -105,5 +106,5 @@ elif sys.argv[2]=='yog':
  assert walls()=={208,9}
  snap('walls')
 else:raise AssertionError(sys.argv)
-print('OK M201',frames,d.errors25())
+print('OK regression201',frames,d.errors25())
 assert not d.errors25()

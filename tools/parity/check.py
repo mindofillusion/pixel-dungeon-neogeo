@@ -9,7 +9,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 BASE = "f58cbe11c4e69ba5e1bca701aac33cebc1c00455337a8112801d1035b692e952"
-NAMES = ("xp", "trap_min", "poison", "clock", "hit", "ray")
+NAMES = ("xp", "trap_min", "poison", "clock", "hit", "ray", "dr")
 
 
 def vectors():
@@ -49,13 +49,17 @@ def build(assembler, rom, output):
                         "-I"+str(HERE.parents[1] / "Sources"), "-o", "fixture.bin",
                         str(HERE / "fixture.s")], cwd=work, check=True)
         code = Path(work, "fixture.bin").read_bytes()
+    install(data, code, output)
+
+
+def install(data, code, output):
     # Redirect the engine step entry only in a private copy. No BIOS changes.
     step = 4096 + 0x30004
     assert swap(data[step:step+2]) == b"\x60\x00"
     target = step + 2 + struct.unpack(">h", swap(data[step+2:step+4]))[0]
     assert step + 8 <= target < step + 65536
     data[target:target+6] = swap(struct.pack(">HI", 0x4ef9, 0x80000))
-    assert 0 < len(code) < 0x80000
+    assert 0 < len(code) < 0x80000 and not len(code)%2
     data[4096+0x80000:4096+0x80000+len(code)] = swap(code)
     with Path(output).open("xb") as f:
         f.write(data)

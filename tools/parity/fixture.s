@@ -30,6 +30,11 @@ fixture202:
  rts
 .table:
  dc.w .xp-.table,.trap-.table,.poison-.table,.clock-.table,.hit-.table,.ray-.table
+ dc.w .dr-.table
+.dr:
+ bsr.w armor206
+ move.w d0,(a5)
+ rts
 .xp:
  bsr.w xp202
  move.w d0,(a5)

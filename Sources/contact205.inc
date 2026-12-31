@@ -137,6 +137,8 @@ roll205:
  bne.s .done
  tst.w pending201
  bne.s .done
+ cmpi.w #95,timer
+ beq.s .done
  cmpi.w #610,msg
  beq.s .done
  move.w #611,msg
@@ -145,3 +147,69 @@ roll205:
  movem.l (sp)+,d1-d5/a0
  tst.w d0
  rts
+
+; Ordinary melee only. Char.attack subtracts a uniform draw in [0, dr].
+; Retain the port's regional damage and relics until the complete item
+; progression is available. The draw uses the persisted damage stream.
+melee206:
+ movem.l d1-d4,-(sp)
+ move.w d0,d4
+ cmpi.w #3,depth
+ blo.s .region
+ addq.w #1,d4
+.region:
+ move.w region5,d1
+ addq.w #1,d1
+ lsr.w #1,d1
+ add.w d1,d4
+ move.b body132,d0
+ bsr.w dr206
+ cmpi.w #8,path22
+ bne.s .draw
+ tst.w chain22
+ beq.s .draw
+ addq.w #2,d0
+.draw:
+ addq.w #1,d0
+ move.w combat+2,d1
+ mulu.w #25173,d1
+ add.w #13849,d1
+ move.w d1,combat+2
+ mulu.w d1,d0
+ swap d0
+ sub.w d0,d4
+ cmpi.b #47,forge46
+ bne.s .key
+ subq.w #2,d4
+.key:
+ cmpi.w #4,bonekey
+ blo.s .result
+ subq.w #1,d4
+.result:
+ move.w d4,d0
+ bgt.s .done
+ cmpi.w #21,msg
+ bne.s .zero
+ move.w #616,msg
+ move.w #45,timer
+.zero:
+ moveq #0,d0
+.done:
+ movem.l (sp)+,d1-d4
+ tst.w d0
+ rts
+
+; d0.b selection, d0.w maximum armour roll. Shared with the bag.
+dr206:
+ and.w #3,d0
+ bne.s .table
+ tst.w mail4
+ beq.s .table
+ moveq #3,d0
+.table:
+ move.b .tiers(pc,d0.w),d0
+ move.w armor15,d1
+ moveq #0,d2
+ jmp armor206.l
+.tiers:
+ dc.b 1,2,5,3

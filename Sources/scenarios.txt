@@ -275,8 +275,8 @@ flamme162 mvs
 balance aes 2 1 0
 balance mvs 3 2 0
 balance aes 4 3 0
-balance mvs 1 0 1
-balance aes 36402 0 1
+balance mvs 1 0 1 careful
+balance aes 36402 0 1 careful
 appel191 aes
 appel191 aes en
 regression201 aes sewers
@@ -286,3 +286,26 @@ regression201 mvs sewers
 regression201 mvs legacy
 regression201 mvs yog duel
 coffre aes 1
+storage203 aes
+storage203 mvs
+storage203 aes ram
+storage203 mvs ram
+slices204 aes
+slices204 mvs
+history205 aes
+history205 mvs
+history205 aes duel
+contact205 aes 1
+contact205 aes 3
+contact205 aes 7
+contact205 aes 12
+contact205 mvs 1
+contact205 mvs 3
+contact205 mvs 7
+contact205 mvs 12
+poison206 aes
+poison206 mvs
+endurance206 aes
+endurance206 mvs
+armor206 aes
+armor206 mvs

@@ -78,24 +78,44 @@ equip130:
 
 overlay130:
  cmpi.w #1,mode
- bne.s .end
+ bne.w .end
  move.w S+116,d0
  cmpi.w #220,d0
- bhs.s .end
+ bhs.w .end
  cmpi.w #200,d0
- blo.s .end
+ blo.w .end
  cmpi.w #208,d0
  bhs.w view140
  cmpi.w #204,d0
  blo.s .weapon
+ cmpi.w #6,campaign+24
+ bne.s .old
+ add.w #413,d0
+ cmpi.w #617,d0
+ bne.s .draw
+ tst.w mail4
+ beq.s .draw
+ move.w #620,d0
+ bra.s .draw
+.old:
  addq.w #5,d0
 .weapon:
  add.w #296,d0
+.draw:
  lea panel+160,a1
  jsr line7.l
  move.w weapon15,d0
  cmpi.w #204,S+116
  blo.s .grade
+ cmpi.w #6,campaign+24
+ bne.s .rank
+ move.w S+116,d0
+ sub.w #204,d0
+ jsr dr206.l
+ lea panel+200,a0
+ move.w #$2030,d1
+ jsr decimal.l
+.rank:
  move.w armor15,d0
 .grade:
  add.w d0,panel+238

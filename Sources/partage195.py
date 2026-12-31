@@ -5,20 +5,22 @@ assert pins==15
 monitor=True
 name+='-partage195'
 tap(16);tap(9);tap(9);op(1,26)
+from compact203 import pack,unpack
 saved=ram()
+packed=pack(saved)
 x=bytearray(card())
-assert extraire(x)==saved
+assert extraire(x)==packed and unpack(extraire(x))==saved
 # Dossier étranger en première position, PD68 en seconde.
 x[64:72]=bytes((0,88,89,6,0,104,79,5))
 for j in range(13):
  odd=5+2*j
- x[64*odd:64*odd+64]=saved[j*64:j*64+64]
+ x[64*odd:64*odd+64]=packed[j*64:j*64+64]
  x[64*(odd+1):64*(odd+2)]=bytes([j+47])*64
  for off in (192,256):
   x[off+odd]=odd+2 if j<12 else 1
   x[off+odd+1]=odd+3 if j<12 else 1
 x[13]=x[14]=sum(x[192:224])&255
-assert extraire(x)==saved and lecture(x)==lecture(saved)
+assert extraire(x)==packed and unpack(extraire(x))==saved and lecture(x)==lecture(saved)
 inject(x);tap(4);op(2,27)
 assert ram()==saved and card()==x
 print('OK deux chaînes distinctes de treize blocs')

@@ -4,6 +4,7 @@ pending201 equ $1004f6
 fire201 equ $1004f8
 origin201 equ $1004fa
 span201 equ $1004fc
+loss206 equ $107008
 
 ; Terrain.INACTIVE_TRAP. Read the existing persistent state, never replace
 ; a monster or change the collision map. New floor one has no plates.
@@ -78,6 +79,15 @@ feedback201:
  beq.s .end
  subq.w #1,span201
  lea panel+240,a1
+ cmpi.w #6,campaign+24
+ blo.s .original
+ cmpi.w #595,d0
+ beq.w tick206
+ cmpi.w #605,d0
+ beq.w both206
+ cmpi.w #612,d0
+ beq.w plate206
+.original:
  jsr line7.l
  move.w cause201,d0
  move.w poison19,d1
@@ -104,6 +114,51 @@ feedback201:
  rts
 .hide:
  clr.l cause201
+ rts
+
+; Fill numeric placeholders in either locale, without assuming alignment.
+tick206:
+ move.w #613,d0
+ jsr line7.l
+ move.w loss206,d1
+ bsr.s number206
+ bra.s duration206
+both206:
+ move.w #614,d0
+ jsr line7.l
+ move.w loss206,d1
+ addq.w #1,d1
+ bra.s number206
+plate206:
+ move.w #615,d0
+ jsr line7.l
+ lea panel+240,a0
+duration206:
+.find:
+ cmpa.l #panel+318,a0
+ bhs.s .end
+ cmpi.b #48,1(a0)
+ beq.s .found
+ addq.l #2,a0
+ bra.s .find
+.end:
+ rts
+.found:
+ move.w poison19,d0
+ move.w #$3030,d1
+ jmp decimal.l
+number206:
+ lea panel+240,a0
+ moveq #39,d0
+.find:
+ cmpi.b #48,1(a0)
+ beq.s .found
+ addq.l #2,a0
+ dbra d0,.find
+ rts
+.found:
+ add.b d1,1(a0)
+ addq.l #2,a0
  rts
 
 ; Sprite 24, independent of the hero's missile (23). Signed countdown:

@@ -11,7 +11,11 @@ if arcade:
  coin=62;go(5);coin=63;go(5)
  assert word(0x404)==1
 for i in range(4):tap(1)
-tap(16);tap(9);tap(9);walk(195)
+tap(16)
+for _ in range(12):
+ if state()[3]<=word(0x448)-4:break
+ tap(128)
+tap(9);tap(9);walk(195)
 assert ram()[158]==1 and state()[3]<word(0x448)
 tap(32);tap(64);tap(1);tap(64);tap(16)
 assert ram()[62]==130 and not ram()[158]

@@ -22,7 +22,7 @@ after=card()
 assert after[64:68]==x[64:68]
 for block in list(range(6,31,2))+[31]:
  assert x[64*block:64*block+64]==after[64*block:64*block+64]
-assert extraire(after)==ram() and not after[197:224].count(0)
+assert extraire(after)==pack(ram()) and unpack(extraire(after))==ram() and not after[197:224].count(0)
 expected=ram()
 tap(8);op(2,27)
 assert ram()==expected and card()==after

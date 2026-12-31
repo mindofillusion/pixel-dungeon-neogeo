@@ -18,11 +18,28 @@ go(16);snap('germe')
 save('germe');op(2,27);verify('germe')
 tap(1)
 print('ancrage',state()[:18],ram()[272:276])
-assert state()[1]==793 and not ram()[159] and 0<ram()[272]<word(0x448)
+assert state()[1]==793 and not ram()[159] and 0<ram()[272]<=word(0x448)
 assert ram()[273]==4 and meta(274)==793
 save('ancre')
 x=ram()[272];life=state()[3]
-tap(128)
+def wait_crab():
+ prior=ram()[272]
+ draw=word(0x2a6)
+ tap(128)
+ # Rebuild every damage and DR pair, including complete absorption.
+ loss=0
+ for _ in range(5):
+  if draw==word(0x2a6):break
+  draw=(draw*25173+13849)&65535
+  raw=2+((draw>>8)&1)
+  draw=(draw*25173+13849)&65535
+  dr=(3 if meta(176) else 1)*(2+meta(104))
+  loss+=max(0,raw-((draw*(1+dr))>>16))
+ assert draw==word(0x2a6)
+ assert ram()[272]==max(0,prior-loss),(prior,loss,ram()[272],meta(176),meta(104))
+for _ in range(16):
+ wait_crab()
+ if ram()[272]<x:break
 assert 0<ram()[272]<x and state()[3]>=life
 snap('absorption')
 tap(2);assert state()[1]==825 and meta(272)==meta(274)==0
@@ -30,8 +47,6 @@ op(2,27);verify('ancre')
 assert ram()[272]==x and state()[1]==793
 for i in range(96):
  if not ram()[272]:break
- prior=ram()[272];tap(128)
- assert ram()[272]<prior
+ wait_crab()
 assert meta(272)==meta(274)==0 and state()[3]>0
 print('OK protection',seed,x,i,frames,deltas,d.errors25())
-

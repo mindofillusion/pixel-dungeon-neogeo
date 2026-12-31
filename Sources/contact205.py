@@ -24,7 +24,7 @@ for i in range(3):
  print(seed,i,hero,rat,s[36],s[3],word(0x2a4))
  assert word(0x2a4)==e and s[14]==1
  assert s[36]==(3 if hero else 8) and s[3]==(28 if rat else 30)
- assert word(0x2a6)==(step(0x2017) if rat else 0x2017)
+ assert word(0x2a6)==(step(step(0x2017)) if rat else 0x2017)
  assert word(0x7010)==int(rat)
  if rat:assert word(0x7012)==19*256+2
  assert not d.errors25()

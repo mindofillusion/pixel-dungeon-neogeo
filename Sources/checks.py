@@ -13,7 +13,7 @@ def op(key,msg):
  assert state()[9]==msg and state()[7]==0 and d.errors25()==0,(msg,state())
 def legacy_traps():
  # Import a genuine M200 turn-zero save, then restore the requested card pins.
- # The legacy trap tests still exercise the retail M201 ROM.
+ # The legacy trap tests still exercise the retail ROM.
  global pins
  seed=state()[8]
  assert state()[2]==1 and state()[14]==0 and meta(36)==0
@@ -84,6 +84,9 @@ def descend(skill=None,gear=None):
     tap(16)
     assert state()[4]==old[4]-(8 if ram()[189]==1 else 10) and state()[6]==old[6]+1,state()
     if state()[4]>=10:tap(16);tap(16)
+   if 'careful' in sys.argv and level>1 and level!=21:
+    # Search and disarm near the entrance. No access to hidden terrain.
+    tap(128);tap(128)
    walk(state()[40]);tap(16)
    if level in (1,6,11,16,21) and 'sans' not in sys.argv:
     tap(32);tap(64);tap(4 if level in (1,21) else 8);tap(16)

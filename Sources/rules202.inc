@@ -8,6 +8,13 @@ xp202:
  addq.w #5,d0
  rts
 
+; Armor.DR. d0 = tier, d1 = effective level, d2 = glyph (0/1).
+armor206:
+ addq.w #2,d1
+ add.w d2,d1
+ mulu.w d1,d0
+ rts
+
 ; PoisonTrap.trigger, before resistance. d0 = depth -> ticks.
 duration202:
  lsr.w #1,d0

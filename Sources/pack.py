@@ -19,7 +19,7 @@ for option in opts:
 s=s.replace("    dcb.b 48,0",dip)
 subprocess.run([os.environ['IR68_VASM'],*(['-DDUEL=1'] if duel else ['-DCABINET=1'] if cab else []),'-quiet','-m68000','-Fbin','-L','engine.lst','-o','engine.bin','engine.s'],check=True)
 Path("startup.s").write_text(s)
-sys.argv=['packneo.py','PD M201 ARCADE' if cab else ('PD M201 FINALE' if duel else 'PIXEL DUNGEON M201')]
+sys.argv=['packneo.py','PD M206 ARCADE' if cab else ('PD M206 FINALE' if duel else 'PIXEL DUNGEON M206')]
 main()
 p=bytearray(Path("demo.neo").read_bytes())
 # Le gabarit du kit fixe son propre numéro de jeu dans le conteneur.
@@ -46,4 +46,4 @@ for pos,name in [(0x20000,"pal.bin"),(0x24000,"screens.bin"),(0x26000,"rays.bin"
 check(p)
 Path("demo.neo").write_bytes(p)
 import hashlib
-print("M201", "arcade" if cab else "finale" if duel else "campagne", hashlib.sha256(p).hexdigest())
+print("M206", "arcade" if cab else "finale" if duel else "campagne", hashlib.sha256(p).hexdigest())

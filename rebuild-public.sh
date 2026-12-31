@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Build M200 or M201 from Git objects and public Debian 13 packages, without the workshop.
+# Build M200, M201 or M206 from Git objects and public Debian 13 packages.
 set -euo pipefail
 export LC_ALL=C
 export PATH=/usr/bin:/bin
@@ -8,17 +8,18 @@ unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME PYTHONOPTIMIZE IR68_BASE IR68_BINUTI
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 game=$(cd "$(dirname "$0")" && pwd)
 repo=$(realpath "${1:-$game/../ir68}")
-mode=${2:-m201}
+mode=${2:-m206}
 version=M200
 revision=647a4afe35f484bf7345142e41b7658201618830
 old=73d962b97e67491394afe46ae8df6d2de7923fad
 new=4eab496abd760865fb0e67a4e91391c100b44c4e
 bootstrap=3e0e78d5a3563fae05b59db1b59747dff1e58b01
 case "$mode" in
-    m201) ref=$old; revision=$(git -C "$game" rev-parse HEAD); version=M201 ;;
+    m206) ref=$old; revision=$(git -C "$game" rev-parse HEAD); version=M206 ;;
+    m201) ref=$old; revision=bc7ad3b3946232b692fdf4abc28d50e61b0f5286; version=M201 ;;
     release) ref=$old ;;
     current|control) ref=$new ;;
-    *) echo "Usage: bash rebuild-public.sh /path/to/ir68 [m201|release|current|control]" >&2; exit 2 ;;
+    *) echo "Usage: bash rebuild-public.sh /path/to/ir68 [m206|m201|release|current|control]" >&2; exit 2 ;;
 esac
 for cmd in git pasmo ffmpeg; do
     command -v "$cmd" >/dev/null || { echo "Missing: $cmd (see BUILD.md)" >&2; exit 1; }
@@ -81,8 +82,8 @@ cp demo.neo "$B/rom/Pixel-Dungeon-$version.neo"
 cp duel.neo "$B/rom/Pixel-Dungeon-$version-Finale.neo"
 cp arcade.neo "$B/rom/Pixel-Dungeon-$version-Arcade.neo"
 cd "$B/rom"
-if [[ $mode == m201 ]]; then
-    git -C "$game" show "$revision:Validation/M201/ROM-SHA256.txt" > SHA256SUMS.txt
+if [[ $mode == m201 || $mode == m206 ]]; then
+    git -C "$game" show "$revision:Validation/$version/ROM-SHA256.txt" > SHA256SUMS.txt
 elif [[ $mode == current ]]; then
     cat > SHA256SUMS.txt <<'HASHES'
 a685c09096556d977b8839f026e8ac20679b085d94bb8a39ad347b1c2fd03dfd  Pixel-Dungeon-M200.neo

@@ -142,7 +142,10 @@ monsters:
  lsr.w #8,d0
  and.w #1,d0
  addq.w #1,d0
+ cmpi.w #6,campaign+24
+ beq.s .announce
  move.w #9,hurt
+.announce:
  cmpi.w #95,timer
  bne.s .regular30
  cmpi.w #223,msg
@@ -169,6 +172,8 @@ monsters:
  move.w #60,timer
  bra.w .next
 .damage:
+ cmpi.w #6,campaign+24
+ beq.s .modern206
  cmpi.w #3,depth
  blo.s .base
  tst.w mail4
@@ -184,9 +189,15 @@ monsters:
  subq.w #1,d0
 .plain72:
  bsr protect15
+ bra.s .earth
+.modern206:
+ jsr melee206.l
+ beq.w .next
+.earth:
  bsr absorb82
  beq.w .next
  bsr hit23
+ move.w #9,hurt
  move.w #601,pending201
  record205 43,d0
  sub.w d0,hp
