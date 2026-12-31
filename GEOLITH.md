@@ -1,6 +1,6 @@
-# M200 · Rejouer les 281 scénarios Geolith
+# M201 · Rejouer les 288 scénarios Geolith
 
-[English instructions](#english-instructions) · [Résultats SER5 / SER5 results](Validation/Geolith-public.md) · [Accueil](README.md)
+[English instructions](#english-instructions) · [Résultats SER5 / SER5 results](Validation/M201/README.md) · [Accueil](README.md)
 
 Sur Debian 13 x86-64, fournir uniquement **aes.zip et neogeo.zip** provenant d’une source autorisée. Garder les deux archives hors du dépôt. Le banc fonctionne en ligne de commande, sans écran, sans manette et sans installation de RetroArch ou d’IR68.
 
@@ -19,7 +19,9 @@ cd pixel-dungeon-neogeo
 bash test-geolith.sh "$HOME/bios"
 ```
 
-Le [script](test-geolith.sh) télécharge les sources de [Geolith à la révision retenue](https://github.com/libretro/geolith-libretro/tree/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43) et les trois [cartouches M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200). Il vérifie les SHA-256 avant extraction ou utilisation. La [compilation](tools/geolith/Makefile) reprend la liste de fichiers de Geolith et remplace le frontal libretro par [bridge.c](tools/geolith/bridge.c). Les sources du cœur restent intactes. Aucune bibliothèque privée ni aucun BIOS ne sont distribués.
+Le [script](test-geolith.sh) télécharge les sources de [Geolith à la révision retenue](https://github.com/libretro/geolith-libretro/tree/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43) et les trois [cartouches M201](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201). Il vérifie les SHA-256 avant extraction ou utilisation. La [compilation](tools/geolith/Makefile) reprend la liste de fichiers de Geolith et remplace le frontal libretro par [bridge.c](tools/geolith/bridge.c). Les sources du cœur restent intactes. Aucune bibliothèque privée ni aucun BIOS ne sont distribués.
+
+Les [neuf cartes de compatibilité](tools/geolith/legacy) proviennent de M200, au tour zéro. Elles permettent encore de tester les pièges du premier étage dans les parties existantes. Pour rejouer la suite historique, utiliser [le dépôt à la révision ff73b0c](https://github.com/mindofillusion/pixel-dungeon-neogeo/tree/ff73b0c53583022f345529a99050a2f646ee583d).
 
 ## BIOS
 
@@ -35,11 +37,11 @@ Les noms suivants doivent figurer une seule fois à la racine des ZIP. Chaque fi
 
 ## Résultats et diagnostic
 
-Attendre le message `M200 OK: 281 scenarios, 16 routes, 1834 PNG` et le code de sortie 0. La ligne `Failures 0` précède la comparaison des références. Le [contrôle final](tools/geolith/audit.py) vérifie aussi les ROM réellement démarrées, y compris les réglages MVS modifiés en mémoire, et les retours avec les cinq clés et l’Amulette.
+Attendre le message `M201 OK: 288 scenarios, 16 routes, 1853 PNG` et le code de sortie 0. La ligne `Failures 0` précède la comparaison des références. Le [contrôle final](tools/geolith/audit.py) vérifie aussi les ROM réellement démarrées, y compris les réglages MVS modifiés en mémoire, et les retours avec les cinq clés et l’Amulette.
 
 - `Bench` indique le dossier temporaire. Utiliser un `TMPDIR` absolu autorisant le chargement de bibliothèques si /tmp est monté avec noexec. Consulter `build.log` si la compilation échoue.
 - `Results` indique le nouveau dossier de chaque série. Les BIOS sont lus directement. Les cartes sont jetables. Garder l’[ordre des scénarios](Sources/scenarios.txt), car certains préparent les données du suivant.
-- Dans ce dossier, `grep -v ' 0$' bilan.txt` liste les échecs. Lire par exemple `limites-mvs-ram.log`. Comparer `Runs.tsv` avec [la référence](Validation/Runs.tsv). Pour les images, comparer `captures.sha256` à la sortie de `(cd Validation && LC_ALL=C sha256sum *.png)` depuis le dépôt. Une différence de compression peut modifier un PNG sans changer ses pixels.
+- Dans ce dossier, `grep -v ' 0$' bilan.txt` liste les échecs. Lire par exemple `limites-mvs-ram.log`. Comparer `Runs.tsv` avec [la référence](Validation/M201/Runs.tsv). Pour les images, comparer `captures.sha256` à la sortie de `cat Validation/M201/captures.sha256` depuis le dépôt. Une différence de compression peut modifier un PNG sans changer ses pixels.
 - Après consultation, supprimer le dossier temporaire indiqué par `Bench`. Les fichiers restent disponibles pour le diagnostic même si un test échoue.
 
 ## Préparation séparée et mode hors ligne
@@ -47,15 +49,15 @@ Attendre le message `M200 OK: 281 scenarios, 16 routes, 1834 PNG` et le code de 
 ```bash
 bash test-geolith.sh --prepare
 # Utiliser le chemin affiché / Use the path printed above
-python3 -IB /tmp/m200.XXXXXXXX/run.py "$HOME/bios"
+python3 -IB /tmp/m201.XXXXXXXX/run.py "$HOME/bios"
 ```
 
-Ce mode prépare le banc sans BIOS. Pour une autre machine Linux x86-64 compatible, transférer en privé `input/`, `run.py` et `audit.py` ensemble avant le premier essai. Python 3, coreutils, glibc et libz suffisent sur la cible. Chaque appel à run.py crée un nouveau dossier. Ne jamais placer de sauvegardes personnelles dans le banc.
+Ce mode prépare le banc sans BIOS. Pour une autre machine Linux x86-64 compatible, transférer en privé `input/`, `run.py`, `audit.py` et `expected.sha256` ensemble avant le premier essai. Python 3, coreutils, glibc et libz suffisent sur la cible. Chaque appel à run.py crée un nouveau dossier. Ne jamais placer de sauvegardes personnelles dans le banc.
 
-Pour préparer le banc sans réseau, définir les deux variables ci-dessous. Le script accepte exclusivement les [trois empreintes M200](Validation/ROM-SHA256.txt), dont celles du mode release de la [construction publique](BUILD.md). Conserver l’[archive source exacte](https://codeload.github.com/libretro/geolith-libretro/tar.gz/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43) sans la recompresser.
+Pour préparer le banc sans réseau, définir les deux variables ci-dessous. Le script accepte exclusivement les [trois empreintes M201](Validation/M201/ROM-SHA256.txt), dont celles du mode m201 de la [construction publique](BUILD.md). Conserver l’[archive source exacte](https://codeload.github.com/libretro/geolith-libretro/tar.gz/b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43) sans la recompresser.
 
 ```bash
-GEOLITH_TGZ="$HOME/cache/core.tgz" M200_ROMS="$HOME/cache/roms" \
+GEOLITH_TGZ="$HOME/cache/core.tgz" M201_ROMS="$HOME/cache/roms" \
   bash test-geolith.sh "$HOME/bios"
 ```
 
@@ -63,8 +65,8 @@ GEOLITH_TGZ="$HOME/cache/core.tgz" M200_ROMS="$HOME/cache/roms" \
 
 On Debian 13 x86-64, install the packages listed at the top as root. As a regular user, run the clone command and `bash test-geolith.sh "$HOME/bios"`. Supply only your authorized **aes.zip and neogeo.zip**. Keep them outside the checkout. See the [BIOS table](#bios) for exact filenames and reference hashes. Each member must appear once at the ZIP root and be 128 KiB. The runner checks names and sizes and prints member hashes for comparison.
 
-The script verifies the pinned public Geolith archive and all three M200 release ROMs. It compiles an unmodified core with a [headless frontend](tools/geolith/bridge.c). No private library, special hostname, IR68 installation, display or controller is required. Set TMPDIR to an absolute path on an executable filesystem if needed.
+The script verifies the pinned public Geolith archive and all three M201 release ROMs. It compiles an unmodified core with a [headless frontend](tools/geolith/bridge.c). No private library, special hostname, IR68 installation, display or controller is required. Set TMPDIR to an absolute path on an executable filesystem if needed.
 
-Wait for exit code 0 and `M200 OK: 281 scenarios, 16 routes, 1834 PNG`. The final audit checks boot hashes, options in temporary MVS images, all exit codes, complete routes and exact PNG files. The printed Results directory contains disposable cards, one log per scenario and bilan.txt. Run `grep -v ' 0$' bilan.txt` there to locate failures. Compare Runs.tsv and captures.sha256 to [Validation](Validation/README.md). Check BIOS and zlib versions if screenshots differ. Keep the scenario order because some cases consume earlier saves. Delete the printed Bench directory after review.
+Wait for exit code 0 and `M201 OK: 288 scenarios, 16 routes, 1853 PNG`. The final audit checks boot hashes, options in temporary MVS images, all exit codes, complete routes and exact PNG files. The printed Results directory contains disposable cards, one log per scenario and bilan.txt. Run `grep -v ' 0$' bilan.txt` there to locate failures. Compare Runs.tsv and captures.sha256 to [Validation/M201](Validation/M201/README.md). Check BIOS and zlib versions if screenshots differ. Keep the scenario order because some cases consume earlier saves. Delete the printed Bench directory after review.
 
-For separate hosts use `bash test-geolith.sh --prepare` and copy input/, run.py and audit.py together privately to a compatible Linux x86-64 machine with Python 3, coreutils, glibc and libz. Run `python3 -IB run.py "$HOME/bios"` there. Each run creates a fresh directory. For offline preparation set GEOLITH_TGZ to the exact pinned source archive and M200_ROMS to the directory containing the three original release filenames, as shown above.
+For separate hosts use `bash test-geolith.sh --prepare` and copy input/, run.py, audit.py and expected.sha256 together privately to a compatible Linux x86-64 machine with Python 3, coreutils, glibc and libz. Run `python3 -IB run.py "$HOME/bios"` there. Each run creates a fresh directory. For offline preparation set GEOLITH_TGZ to the exact pinned source archive and M201_ROMS to the directory containing the three original release filenames, as shown above.

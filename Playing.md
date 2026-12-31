@@ -1,10 +1,10 @@
-# Pixel Dungeon M200 · Neo Geo player guide
+# Pixel Dungeon M201 · Neo Geo player guide
 
-[Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)
+[Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M201](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201)
 
 Your goal is to descend 26 floors, defeat five guardians, take the Amulet and return to the sewer entrance. **Hold D alone for half a second on the title screen to switch to English.** Some screenshots show the French interface. **PV** means HP, **sac** means bag, **étage** means floor and **graine** means seed. Arrows below are stick directions. Read a sequence like **B ← A** as three separate inputs.
 
-![Hero selection](Validation/aes-guide-lang170-1.png)
+![Hero selection](Validation/M201/aes-guide-lang170-1.png)
 
 [Getting started](#getting-started) · [Controls](#controls) · [Heroes](#heroes) · [Saves](#saving-and-resuming) · [Combat](#combat) · [Exploration](#exploration) · [Quests](#quests-and-equipment) · [Survival](#survival) · [Bosses and return route](#from-the-sewers-to-the-surface)
 
@@ -14,9 +14,9 @@ Your goal is to descend 26 floors, defeat five guardians, take the Amulet and re
 
 Use your own BIOS in Geolith. Map player 1’s eight-way stick and four buttons. The test keyboard profile maps A, B, C, D to A, Z, E, R respectively. Check your own mappings if the buttons differ.
 
-- **Pixel-Dungeon-M200.neo** starts the full campaign in free play. Press **A** to start with the Warrior, seed **00001**, normal mode. This setup has been tested all the way to the surface.
-- **Pixel-Dungeon-M200-Finale.neo** starts directly in front of Yog-Dzewa on floor 25. The hero from a SER5 test run has 30 HP, four keys, 248 gold, 36 potions and the talisman. Yog is alive. You can finish the game and climb all the way back. No card is required.
-- **Pixel-Dungeon-M200-Arcade.neo** uses credits on MVS and free play on AES. Map Coin 1 and Start 1. Insert a coin and press **Start** or **A**. A successful card load with **B** at the title also uses one credit. Inserting a coin during the demo restores the menu and retains the credit.
+- **Pixel-Dungeon-M201.neo** starts the full campaign in free play. Press **A** to start with the Warrior, seed **00001**, normal mode. This setup has been tested all the way to the surface.
+- **Pixel-Dungeon-M201-Finale.neo** starts directly in front of Yog-Dzewa on floor 25. The hero from a SER5 test run has 30 HP, four keys, 248 gold, 36 potions and the talisman. Yog is alive. You can finish the game and climb all the way back. No card is required.
+- **Pixel-Dungeon-M201-Arcade.neo** uses credits on MVS and free play on AES. Map Coin 1 and Start 1. Insert a coin and press **Start** or **A**. A successful card load with **B** at the title also uses one credit. Inserting a coin during the demo restores the menu and retains the credit.
 
 After roughly 12 seconds at the title, a demo starts. Press and release a button to return. The top of the screen shows the seed and difficulty, the bottom the selected hero’s bonus. Floor transition banners disappear on their own.
 
@@ -161,10 +161,10 @@ On the title screen, use just one of A, B or C at a time. In the bag, choose the
 
 ### Sample cards and compatibility
 
-M200 uses the PD68 M5 save format and keeps the map version of earlier runs. M3, M4 and Android saves are incompatible. Older cards can have their hero level inferred from kills while keeping current HP. M5–M10 reject HP above 30 and builds before M12 lack boss reinforcements. Keep an untouched copy. If an intermediate build rejected a save with sleeping monsters, try reading it before writing anything. A rejected read leaves the card unchanged.
+M201 uses the PD68 M5 save format and keeps the map version of earlier runs. M3, M4 and Android saves are incompatible. Older cards can have their hero level inferred from kills while keeping current HP. M5–M10 reject HP above 30 and builds before M12 lack boss reinforcements. Keep an untouched copy. If an intermediate build rejected a save with sleeping monsters, try reading it before writing anything. A rejected read leaves the card unchanged.
 
-1. Close Geolith. Copy the campaign ROM under an unused name such as **Trial-M200.neo**.
-2. Copy one of the [sample cards](Cartes/README.md) into the Geolith save directory as **Trial-M200.mcr**. Keep personal files separate.
+1. Close Geolith. Copy the campaign ROM under an unused name such as **Trial-M201.neo**.
+2. Copy one of the [sample cards](Cartes/README.md) into the Geolith save directory as **Trial-M201.mcr**. Keep personal files separate.
 3. Enable the reader, open the renamed ROM and press **B** at the title. Arcade also requires a credit on MVS.
 
 The four M5 samples are **Cite.mcr** at the floor 20 exit, **Yog.mcr** entering 25, **Amulette.mcr** after taking the Amulet and **Surface.mcr** one action before victory.
@@ -328,6 +328,10 @@ Open the bag with **B**. Your marker takes priority. Step away to see what is un
 
 ### Secrets and traps
 
+New games have no traps on floor one. M200 saves keep their original plates. A poison trap releases three particles. The HUD counts down the remaining damage turns. Spent plates are safe.
+
+![Poison trap](Validation/M201/aes-m201-sewers-effect.png)
+
 At **DRAFT** (French **COURANT D AIR**) press **D** to search. A wall section may open into the next room. Searching costs a turn and monsters respond. These shortcuts are optional and remain open on the return trip. Try seed 4 on floor 1. Strike up-right twice, move down twice and press D.
 
 While descending, press **D** within two tiles of a trap to reveal a cross and its type. Stay close and search again to disarm it. Each search takes a turn. An armed trap triggers once when stepped on. View poison and burn timers in the bag. You cannot rest while affected. On the ascent D guides you home.
@@ -346,7 +350,7 @@ Press **D** without a direction to search within two squares. A revealed trap sh
 
 If you have a seed, press **B, C, up, D** to open the seed menu. Choose the seed, press **C** and aim at a revealed trap up to three squares away. **A** disarms it and plants the seed in one turn. **B** cancels aiming without using the seed.
 
-**Try it**. Start with dungeon seed 1. Press D and step diagonally down-right. The rat follows you onto the trap and loses four HP.
+**Try it**. With seed 1, descend to the second floor. Press **D** from the stairs to reveal a poison trap one tile to the right. Press **D** again to disarm it.
 
 If you are burning or covered in acid, stand directly above, below or beside water. When **D TO RINSE** appears, press **D** to spend one turn rinsing off both effects in place. Press D again to search.
 
@@ -537,7 +541,11 @@ On floors 22 to 24, press A to light the torch by the entrance. It extends your 
 | 20 | Dwarf King | At 60 HP or less he summons two 12 HP undead. His guards advance every other turn. Keep a retreat route or take them out first. |
 | 25 | Yog-Dzewa | Each surviving fist halves damage to Yog, minimum one. Kill the fists first. The Burning Fist fires at range and the Rotting Fist inflicts acid in melee. |
 
-For a direct attempt, open **Pixel-Dungeon-M200-Finale.neo**. Yog is in the centre and the two fists appear on the first turn. Advance once, open the bag with B, aim with A and switch targets with the stick. Check the X and HP before firing with A. Each fist has 14 HP. Diagonal melee also works.
+The burning fist on the right can shoot every other turn while visible within four tiles, including diagonals. A violet shadow shot and the HUD identify the 2 HP hit. Only contact can set you on fire. Explored walls keep their regional appearance in the dark.
+
+![Shadow shot](Validation/M201/aes-m201-yog-effect.png)
+
+For a direct attempt, open **Pixel-Dungeon-M201-Finale.neo**. Yog is in the centre and the two fists appear on the first turn. Advance once, open the bag with B, aim with A and switch targets with the stick. Check the X and HP before firing with A. Each fist has 14 HP. Diagonal melee also works.
 
 Reinforcements give no XP or keys. They disappear when the guardian dies. Saving in combat preserves their positions and HP, and reloading from card restores combat effects at the same stage.
 

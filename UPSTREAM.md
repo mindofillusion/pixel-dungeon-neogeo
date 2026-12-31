@@ -1,0 +1,43 @@
+# Suivre Pixel Dungeon · Tracking upstream
+
+[Accueil](README.md) · [English workflow](#english-workflow) · [Banc de test](GEOLITH.md)
+
+La référence du port est l’archive de Watabou fournie pour le projet, dont le commentaire ZIP identifie la révision [ca458a2](https://github.com/watabou/pixel-dungeon/tree/ca458a28f053612973d5d6059dae5f6f2ca4fcb7). L’archive reçue a pour SHA-256 `fb9acac2c3d94f8cbec2bde628c588cfdea85e5a5c36df2fcbdeda43aebc96fa`. Le [manifeste](tools/upstream.json) relève les 646 fichiers par chemin relatif et par empreinte. Les dates, l’ordre des entrées, la compression et le nom du dossier racine sont ignorés.
+
+## Recevoir une nouvelle archive
+
+Depuis la racine du dépôt, avec Python 3.11 ou plus récent, lancer la première commande si on ne dispose que de la nouvelle archive. La deuxième ajoute les différences de texte si l’ancienne archive est également disponible.
+
+```bash
+python3 tools/upstream.py nouveau.zip
+python3 tools/upstream.py nouveau.zip --previous pixel-dungeon-master.zip > revue.txt
+python3 -B tools/test_upstream.py
+```
+
+Le script lit les ZIP sans les extraire ni exécuter leur contenu. Il vérifie l’ancienne archive avant de produire un diff. Les lignes A, M et D indiquent les ajouts, modifications et suppressions. Un renommage apparaît comme une suppression et un ajout. Un fichier inchangé reste hors du rapport. Les fichiers binaires sont comparés par empreinte. Une nouvelle organisation des sources sans Dungeon.java au chemin attendu nécessite une revue de l’import.
+
+La [table de correspondance](tools/upstream-map.json) propose les modules à examiner et les familles de scénarios à rejouer. Plusieurs règles peuvent s’appliquer. Les chemins sans règle portent la mention `REVIEW: unmapped`. Un rapprochement par chemin ne garantit pas la couverture des dépendances indirectes. Les différences Java exigent une lecture humaine avant transposition. Les ressources nouvelles exigent aussi une vérification des droits et des budgets de la cartouche.
+
+## Contrats de comportement suivis en M201
+
+| Source d’origine | Règle reprise | Adaptation Neo Geo à préserver | Contrôle |
+| --- | --- | --- | --- |
+| [RegularLevel.nTraps](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/levels/RegularLevel.java#L333) | Aucun piège aléatoire au premier étage | Dans une partie neuve, les deux marqueurs PD68 existants sont neutralisés dès la création. Une sauvegarde antérieure garde ses marqueurs. | regression201 sewers et legacy |
+| [Level.press](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/levels/Level.java#L713), [Terrain](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/levels/Terrain.java#L59), [PoisonTrap](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/levels/traps/PoisonTrap.java), [Poison](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/actors/buffs/Poison.java) | Trois particules de poison et une plaque inactive après déclenchement | La tuile 23 est dessinée sur le sol visible des étages piégés. Le port conserve la durée fixe de quatre actions et 1 PV par action. Java fait varier durée et dégâts. La ligne FIX indique le temps restant. | regression201 sewers, pieges, effets, rincage |
+| [BurningFistSprite](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/sprites/BurningFistSprite.java#L60), [Yog.BurningFist](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/actors/mobs/Yog.java#L281) | Le poing lance un projectile d’ombre vers sa cible | Le sprite 24 joue le trajet sans bloquer la manette. Les dégâts sont résolus au tour de tir. Le port conserve 2 PV, quatre cases et un tour sur deux à distance. Java attend la fin de l’animation et utilise une autre balistique. | regression201 yog, brasier158, renforts156 |
+| [DungeonTilemap](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/DungeonTilemap.java), [HallsBossLevel](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/levels/HallsBossLevel.java) | Conserver le décor propre à la région | Murs, sols courants, végétation et portes mémorisés emploient des palettes assombries. Le contenu inconnu reste masqué. | regression201 yog, halo161 |
+| [Heap](https://github.com/watabou/pixel-dungeon/blob/ca458a28f053612973d5d6059dae5f6f2ca4fcb7/src/com/watabou/pixeldungeon/items/Heap.java) | Un coffre fermé a un état distinct | Le bandeau d’action contextuel est propre à la manette. Le terrain 37 est le seul à annoncer une serrure. | coffre, regression201 sewers |
+
+Les messages et les animations sont regroupés dans [feedback201.inc](Sources/feedback201.inc). Les points d’entrée de la logique sont [world.inc](Sources/world.inc), [chapter.inc](Sources/chapter.inc), [pieges.inc](Sources/pieges.inc) et [guardians.inc](Sources/guardians.inc). Les graphismes proviennent de [art.py](Sources/art.py) et le rendu de [video.inc](Sources/video.inc). La correspondance avec Java reste partielle. L’inventaire atteste la version examinée, pas la parité de toutes les mécaniques.
+
+## Valider une mise à jour
+
+1. Pour chaque changement, noter la décision de portage et les éventuelles conséquences sur les sauvegardes. Compléter la table pour les nouveaux modules. Garder les adaptations de commandes, de mémoire et de rendu isolées des règles de jeu.
+2. Actualiser les tests ciblés, construire les trois ROM et rejouer le catalogue complet sur Geolith. Examiner chaque variation des parcours et captures avant de renouveler leurs empreintes.
+3. Après revue seulement, produire un manifeste candidat avec `python3 tools/upstream.py nouveau.zip --snapshot > candidat.json`. Vérifier les changements avant de remplacer `tools/upstream.json`. Versionner le manifeste avec les décisions et les tests. Conserver la référence précédente dans Git.
+
+## English workflow
+
+Run `python3 tools/upstream.py new.zip` from the checkout. The report lists only added, modified and deleted files. Supply `--previous old.zip` for line-level text diffs against a verified baseline. The ZIP is never extracted or executed. The [mapping](tools/upstream-map.json) suggests port files and scenarios for review. Unknown paths remain visible. Review indirect dependencies, gameplay, asset rights and compatibility before porting changes. Run `python3 -B tools/test_upstream.py`, rebuild and replay the Geolith suite. Use `--snapshot` to print a candidate manifest only after reviewing the delta. Commit it alongside decisions and tests.
+
+The first-floor exemption applies to new games. Existing PD68 saves retain their old traps. M201 follows the original visual cues for poison, spent plates and shadow shots. Timing, fixed poison damage and ranged attack balance remain those of the Neo Geo adaptation. The inventory does not imply full Java parity.

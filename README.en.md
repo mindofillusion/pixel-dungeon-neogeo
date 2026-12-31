@@ -1,14 +1,18 @@
-# Pixel Dungeon for Neo Geo · M200
+# Pixel Dungeon for Neo Geo · M201
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 281 tests with your BIOS files](GEOLITH.md#english-instructions)
+[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 288 tests with your BIOS files](GEOLITH.md#english-instructions)
 
-**M200 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
+[M201 changes and results](Validation/M201/README.md) · [Tracking Watabou updates](UPSTREAM.md#english-workflow)
 
-**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)
+**M201 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
-![The four heroes on the M200 title screen](Validation/aes-guide-lang170-1.png)
+**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201)
+
+![The four heroes on the M201 title screen](Validation/M201/aes-guide-lang170-1.png)
+
+**New in M201** · New games have no traps on floor one. Shadow shots and poison are visible, dim walls retain the regional tileset and the locked chest prompt only appears on a locked chest.
 
 ## Development status
 
@@ -18,7 +22,7 @@ New games use angled corridors, side chambers and hidden vaults. Throw a seed on
 
 The stick and four buttons handle all game actions. The maps, enemy groups, equipment and quests have been adapted for Neo Geo. Android saves are incompatible. The game has 29 sound effects and no music. BIOS files are excluded.
 
-The [test suite](Sources/scenarios.txt) covers 281 scenarios on the [public Geolith bench tested on SER5](Validation/Geolith-public.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
+The [test suite](Sources/scenarios.txt) covers 288 scenarios on the [public Geolith bench tested on SER5](Validation/M201/README.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
 
 ## Run the game in Geolith
 
@@ -28,11 +32,11 @@ The [test suite](Sources/scenarios.txt) covers 281 scenarios on the [public Geol
 
 | Build | Where you start |
 |---|---|
-| [Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo) | Floor 1, free play on AES and MVS. |
-| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200-Arcade.neo) | MVS credit play. Insert a coin and press Start or A. AES stays in free play. |
-| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200-Finale.neo) | Face Yog on floor 25, then pursue the Amulet and return home. No card required. |
+| [Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201.neo) | Floor 1, free play on AES and MVS. |
+| [Arcade](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201-Arcade.neo) | MVS credit play. Insert a coin and press Start or A. AES stays in free play. |
+| [Finale](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/Pixel-Dungeon-M201-Finale.neo) | Face Yog on floor 25, then pursue the Amulet and return home. No card required. |
 
-Check downloads against [SHA256SUMS.txt](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/SHA256SUMS.txt).
+Check downloads against [SHA256SUMS.txt](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M201/SHA256SUMS.txt).
 
 ## Controls
 
@@ -62,7 +66,7 @@ A run takes **832 bytes**. Writing requires 13 free blocks, which can be scatter
 
 In **paid MVS play**, B, D, A ends the credit and clears RAM saves. After about 80 seconds of inactivity, press Start during the ten-second countdown to keep playing. If time runs out the cabinet clears the session. After death, use a credit and Start or C within about ten seconds to continue. C at the title is disabled. A successful card load at the title costs a credit.
 
-M200 keeps the PD68 M5 save format and the original layout of older runs. The 34 sample cards include four older layout versions. Back up your card before saving over an older run. Try the [sample cards](Cartes/README.md) with a separately named ROM copy. See [save instructions and error messages](Playing.md#saving-and-resuming).
+M201 keeps the PD68 M5 save format and the original layout of older runs. The 34 sample cards include four older layout versions. Back up your card before saving over an older run. Try the [sample cards](Cartes/README.md) with a separately named ROM copy. See [save instructions and error messages](Playing.md#saving-and-resuming).
 
 ## Feedback and source
 

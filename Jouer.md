@@ -1,10 +1,10 @@
-# Pixel Dungeon M200 • Guide de la manette Neo Geo
+# Pixel Dungeon M201 • Guide de la manette Neo Geo
 
 [Accueil](README.md) · **Français** · [English player guide](Playing.md) · [Cartes de test](Cartes/README.md)
 
 Descends les 26 étages, combats les cinq gardiens, prends l’Amulette et remonte jusqu’à l’escalier des égouts. Cherche les coffres avant de descendre.
 
-![Choix du héros dans Geolith](Validation/aes-titre-0.png)
+![Choix du héros dans Geolith](Validation/M201/aes-titre-0.png)
 
 [Commandes](#démarrage-et-commandes) · [Sauvegardes](#sauvegarde-et-reprise) · [Combat](#combat-et-tactique) · [Exploration](#exploration-des-étages) · [Missions](#missions-et-équipement) · [Survie](#survie-et-consommables) · [Parcours](#des-égouts-à-la-surface)
 
@@ -12,7 +12,7 @@ Descends les 26 étages, combats les cinq gardiens, prends l’Amulette et remon
 
 ### Première partie sous Geolith
 
-Charge **Pixel-Dungeon-M200.neo** et presse **A**. Commence avec le guerrier en graine 1. Pour tester une borne, charge **Pixel-Dungeon-M200-Arcade.neo** en mode MVS, insère un crédit et démarre. La variante **Finale** commence devant Yog.
+Charge **Pixel-Dungeon-M201.neo** et presse **A**. Commence avec le guerrier en graine 1. Pour tester une borne, charge **Pixel-Dungeon-M201-Arcade.neo** en mode MVS, insère un crédit et démarre. La variante **Finale** commence devant Yog.
 
 | Objectif | Entrées successives |
 |---|---|
@@ -90,13 +90,13 @@ Au niveau 2, cherche le fantôme à gauche du départ. Au niveau 4, approche le 
 
 Pour essayer la version libre, ouvre la ROM principale. Attends environ 12 secondes au menu pour voir une partie automatique. Le premier appui réveille le menu. Relâche le bouton avant de jouer. Les indications du héros apparaissent en bas, la graine complète et le défi en haut. La bannière temporaire au changement d’étage ne demande aucune validation.
 
-**Pixel-Dungeon-M200.neo** propose toute l’expédition. Au premier lancement, appuie sur **A** pour partir avec le guerrier, graine 00001, sans défi. Le trajet complet a été vérifié avec ces réglages.
+**Pixel-Dungeon-M201.neo** propose toute l’expédition. Au premier lancement, appuie sur **A** pour partir avec le guerrier, graine 00001, sans défi. Le trajet complet a été vérifié avec ces réglages.
 
-**Pixel-Dungeon-M200-Finale.neo** démarre devant Yog-Dzewa à l’étage 25. Elle est autonome et fonctionne sans carte. Le personnage provient de la traversée du SER5. Il possède 30 PV, quatre clés, 248 pièces, 36 potions et le talisman. Le cinquième boss est encore vivant. Cette variante utilise les mêmes règles et permet de remonter les 26 étages.
+**Pixel-Dungeon-M201-Finale.neo** démarre devant Yog-Dzewa à l’étage 25. Elle est autonome et fonctionne sans carte. Le personnage provient de la traversée du SER5. Il possède 30 PV, quatre clés, 248 pièces, 36 potions et le talisman. Le cinquième boss est encore vivant. Cette variante utilise les mêmes règles et permet de remonter les 26 étages.
 
 ![Menu](Validation/aes-depart.png)
 
-**Pixel-Dungeon-M200-Arcade.neo** active les crédits en mode MVS. En AES, elle reste en jeu libre. Pour le mode payant, affecte Coin 1 et Start 1 dans Geolith. Insère une pièce puis presse Start ou A. B au menu coûte aussi un crédit si le chargement de carte réussit. La carte reste facultative. Une pièce pendant la démonstration réveille le menu en conservant le crédit.
+**Pixel-Dungeon-M201-Arcade.neo** active les crédits en mode MVS. En AES, elle reste en jeu libre. Pour le mode payant, affecte Coin 1 et Start 1 dans Geolith. Insère une pièce puis presse Start ou A. B au menu coûte aussi un crédit si le chargement de carte réussit. La carte reste facultative. Une pièce pendant la démonstration réveille le menu en conservant le crédit.
 
 **Attention en mode payant.** B puis D puis A termine le crédit et efface les points RAM. C au menu est désactivé. À la mort, tu disposes d’environ dix secondes pour continuer avec un crédit et Start ou C. B termine immédiatement. Après environ 90 secondes sans action sur le stick ni les quatre boutons en jeu ou dans le sac, la partie est effacée. Appuie sur Start pendant les dix dernières secondes pour rester en jeu. Les sauvegardes sur carte restent disponibles. Les indications de reprise libre et de nouvelle partie après la mort dans ce guide concernent le jeu libre.
 
@@ -123,7 +123,7 @@ Le stick se répète quand il est maintenu. Relâche-le pendant les combats pour
 
 Déplace le cadre doré avec **←** ou **→**. **↑** et **↓** règlent la graine. Une pression courte sur **D** change la difficulté. **A** lance la partie. Les portraits montrent les tenues de classe. La tenue en exploration évolue avec les améliorations. Consulte le sac pour connaître leur valeur.
 
-| Héros | Bonus M200 |
+| Héros | Bonus M201 |
 |---|---|
 | Guerrier | Un point de dégâts supplémentaire contre les ennemis ordinaires. Un repas rend jusqu’à cinq PV |
 | Mage | Trois points de dégâts supplémentaires contre les boss. Un repas restaure une charge dépensée de la baguette |
@@ -298,7 +298,7 @@ Depuis le donjon, presse **B puis A**. Le jeu reste en pause. Un X doré repère
 | Voleur | Dards | 5 | 7 points, 8 unités |
 | Chasseuse | Boomerang | 7 | 4 points, seulement 2 sur une case voisine. Réutilisable |
 
-Les dégâts de base du tableau précèdent les protections. La visée tient compte des protections du gardien, avant ses soins éventuels. La portée est la plus grande des distances horizontale et verticale. La visibilité du donjon limite également la visée. Les fléchettes dépensées restent consommées durant toute la campagne M200. Au premier étage, un rat près de l’entrée permet de tester immédiatement le tir. Essaie aussi le mage pour voir la recharge.
+Les dégâts de base du tableau précèdent les protections. La visée tient compte des protections du gardien, avant ses soins éventuels. La portée est la plus grande des distances horizontale et verticale. La visibilité du donjon limite également la visée. Les fléchettes dépensées restent consommées durant toute la campagne M201. Au premier étage, un rat près de l’entrée permet de tester immédiatement le tir. Essaie aussi le mage pour voir la recharge.
 
 ### Tir et terrain
 
@@ -336,7 +336,7 @@ Chaque adversaire principal ou monstre ordinaire vaincu rapporte de l’expérie
 
 **Ouvre le sac avec B** pour lire le niveau, les points accumulés et le seuil du prochain niveau. En exploration, NV indique le niveau hors des combats de gardiens. À chaque montée de niveau, la capacité et la vie courante augmentent ensemble de 5 PV jusqu’à une capacité maximale de 95. Un changement d’étage ne donne aucun soin de niveau.
 
-Une ancienne carte est compatible en lecture. Le niveau du héros se déduit des ennemis déjà vaincus. Ses PV courants restent ceux de la carte. Pour rejouer avec une ROM antérieure, garde une copie de ta carte avant de sauvegarder dans M200. Les ROM M5 à M10 refusent les personnages dont les PV dépassent 30. Les versions antérieures à M12 ne gèrent pas les renforts des gardiens.
+Une ancienne carte est compatible en lecture. Le niveau du héros se déduit des ennemis déjà vaincus. Ses PV courants restent ceux de la carte. Pour rejouer avec une ROM antérieure, garde une copie de ta carte avant de sauvegarder dans M201. Les ROM M5 à M10 refusent les personnages dont les PV dépassent 30. Les versions antérieures à M12 ne gèrent pas les renforts des gardiens.
 
 ### Améliorer son équipement
 
@@ -434,6 +434,10 @@ Pour un essai rapide, choisis la graine 4 au menu. Depuis l’entrée du premier
 
 ### Désamorcer un piège
 
+**Une nouvelle partie commence sans piège au premier étage.** Une sauvegarde M200 conserve ses anciennes dalles. Dès le deuxième étage, le piège à poison projette trois particules et le bandeau décompte les tours de dégâts. Une plaque déjà déclenchée est sans danger. Tu peux aussi consulter les durées dans le sac.
+
+![Déclenchement du poison](Validation/M201/aes-m201-sewers-effect.png)
+
 À la descente, presse **D** à deux cases ou moins pour fouiller. Une croix apparaît et le message donne le type de piège. Reste à proximité et presse **D** une seconde fois pour le désarmer. Chaque fouille coûte un tour. Si tu marches sur le piège avant de le neutraliser, il se déclenche une fois.
 
 | Piège | Effet | Que faire |
@@ -452,7 +456,7 @@ Presse **D** sans direction pour fouiller à deux cases autour du héros. Une da
 
 Si tu as une graine, ouvre son menu avec **B, C, haut, D**. Choisis la graine, presse **C** et vise une dalle déjà révélée à trois cases au plus. **A** la désarme et y fait pousser la plante en un tour. **B** annule la visée sans dépenser la graine.
 
-**Essai rapide**. Commence en graine 1. Presse D puis pousse le stick en diagonale bas-droite. Le rat te suit et perd quatre points de vie sur la dalle.
+**Essai rapide**. Avec la graine 1, descends au deuxième étage. Depuis l’escalier, presse **D** pour repérer le piège à poison juste à droite. Une seconde pression sur **D** le neutralise.
 
 En cas de brûlure ou d’acide, place-toi à côté de l’eau, sur un côté et non en diagonale. Lorsque le bandeau propose de te rincer, **D** consacre un tour à éteindre le feu et enlever l’acide sur place. La fouille attend la prochaine pression.
 
@@ -696,7 +700,11 @@ Aux étages 22 à 24, allume la torche près de l’entrée avec A. Pendant 60 t
 
 ### Affronter les cinq gardiens
 
-Pour aller directement au dernier combat, ouvre **Pixel-Dungeon-M200-Finale.neo**. Yog est au centre. Les deux poings apparaissent lors du premier tour. À ta première avancée, ouvre le sac avec B, vise avec A, puis utilise le stick avant de confirmer avec A. Le X et les PV indiquent la cible. Les poings ont chacun 14 PV. Un coup en diagonale est aussi possible au contact.
+Le poing de feu à droite de Yog peut tirer à quatre cases, diagonales comprises, un tour sur deux tant qu’il est visible. Le projectile violet et le message « POING DE FEU » expliquent la perte de 2 PV. Seul le contact peut t’enflammer. Les murs mémorisés s’assombrissent sans changer de décor.
+
+![Tir du poing de feu](Validation/M201/aes-m201-yog-effect.png)
+
+Pour aller directement au dernier combat, ouvre **Pixel-Dungeon-M201-Finale.neo**. Yog est au centre. Les deux poings apparaissent lors du premier tour. À ta première avancée, ouvre le sac avec B, vise avec A, puis utilise le stick avant de confirmer avec A. Le X et les PV indiquent la cible. Les poings ont chacun 14 PV. Un coup en diagonale est aussi possible au contact.
 
 | Étage | Comportement | Décision utile |
 |---|---|---|

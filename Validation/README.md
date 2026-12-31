@@ -1,6 +1,10 @@
-# M200 · Geolith sur SER5 / Geolith on SER5
+# Geolith sur SER5 / Geolith on SER5
 
-[Rejouer les 281 tests](../GEOLITH.md) · [Run all tests](../GEOLITH.md#english-instructions) · [Banc public sur SER5 / Public bench results](Geolith-public.md)
+[Version actuelle · M201 / Current release](M201/README.md)
+
+## M200 · Archives
+
+[Rejouer les 281 tests](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md) · [Run all tests](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md#english-instructions) · [Banc public sur SER5 / Public bench results](Geolith-public.md)
 
 [Compilation sans kit privé et 281 essais sur SER5 / Standalone build and 281 tests](../BUILD.md)
 

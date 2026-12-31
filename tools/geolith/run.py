@@ -1,4 +1,4 @@
-"""Run a prepared M200 bench in a new private directory on every invocation."""
+"""Run a prepared M201 bench in a new private directory on every invocation."""
 from pathlib import Path
 import hashlib
 import os
@@ -32,13 +32,13 @@ print("Results:", work, flush=True)
 env["PD_BENCH"] = str(work)
 for src in (base / "input").iterdir():
     shutil.copyfile(src, work / src.name)
-for manifest in ["CARDS-SHA256.txt", "ROM-SHA256.txt"]:
+for manifest in ["legacy.sha256", "CARDS-SHA256.txt", "ROM-SHA256.txt"]:
     subprocess.run(["sha256sum", "--quiet", "-c", manifest], cwd=work, check=True)
 for suffix, alias in [("", "demo"), ("-Finale", "duel"), ("-Arcade", "arcade")]:
-    (work / f"Pixel-Dungeon-M200{suffix}.neo").rename(work / f"{alias}.neo")
+    (work / f"Pixel-Dungeon-M201{suffix}.neo").rename(work / f"{alias}.neo")
 if hashlib.sha256((work / "scenarios.txt").read_bytes()).hexdigest() != (
-        "197c2e52e1942c175e8040c9f6aded1a389c2766093c0fdfe6f387694d4c4210"):
-    raise SystemExit("Unexpected M200 scenario list")
+        "83973160a1a2b8ceb49140f885a8173e7e969c22f9b52bb9204baf20b6914ec1"):
+    raise SystemExit("Unexpected M201 scenario list")
 subprocess.run([sys.executable, "-Bu", "qualifier.py", "--run"],
                cwd=work, env=env, check=True)
 subprocess.run([sys.executable, "-IB", base / "audit.py", work],

@@ -1,4 +1,4 @@
-"""Verify boot hashes, complete routes and the archived M200 reference outputs."""
+"""Verify boot hashes, complete routes and the archived M201 reference outputs."""
 if not __debug__:
     raise SystemExit("Assertions required")
 from pathlib import Path
@@ -6,7 +6,7 @@ from collections import Counter
 import hashlib,sys,re
 evidence=Path(sys.argv[1])
 manifest=(evidence/'scenarios.txt').read_text().splitlines()
-assert len(set(manifest))==len(manifest)==281
+assert len(set(manifest))==len(manifest)==288
 known={f:hashlib.sha256((evidence/f).read_bytes()).hexdigest() for f in ('demo.neo','duel.neo','arcade.neo')}
 results={}
 for row in (evidence/'bilan.txt').read_text().splitlines():
@@ -44,17 +44,17 @@ print('Verified',len(results),'cases',types)
 print('Runs with floor 1 in both directions',len(runs),runs)
 
 assert len(runs)==16
-def check(filename, expected):
-    digest=hashlib.sha256((evidence/filename).read_bytes()).hexdigest()
-    print(filename,digest)
-    assert digest==expected,filename
-
-check('bilan.txt','4660ffe90fc4115dcec4db355f13559890ec53acc85aa236449370b77b5dad9d')
-(evidence/'Runs.tsv').write_text('\n'.join(routes)+'\n')
-check('Runs.tsv','379933ff7b3534337854acdc0b0fe8b6dc376aceb22a70a42eddcf0ab96b59e3')
 images=sorted(evidence.glob('*.png'))
-assert len(images)==1834,len(images)
+(evidence/'Runs.tsv').write_text('\n'.join(routes)+'\n')
 rows=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in images)
 (evidence/'captures.sha256').write_text(rows)
-check('captures.sha256','232bada61bf4b80848009890328e3fdc9dec110051f1fda9c31ccf0051d18146')
-print('M200 OK: 281 scenarios, 16 routes, 1834 PNG')
+outputs=('bilan.txt','Runs.tsv','captures.sha256')
+digests={key:hashlib.sha256((evidence/key).read_bytes()).hexdigest() for key in outputs}
+for key,digest in digests.items():
+    print(digest, key)
+print(len(images), 'PNG')
+reference=Path(__file__).with_name('expected.sha256')
+expected={name:digest for digest,name in
+          (row.split('  ',1) for row in reference.read_text().splitlines())}
+assert digests==expected, [name for name in outputs if digests[name]!=expected.get(name)]
+print(f'M201 OK: 288 scenarios, 16 routes, {len(images)} PNG')

@@ -2,9 +2,9 @@
 
 [Accueil](../README.md) · [English home](../README.en.md) · [Guide FR](../Jouer.md) · [Guide EN](../Playing.md)
 
-Le jeu associe Rust et assembleur Motorola 68000. Pour reconstruire M200 sans kit privé, suivre le [guide Debian 13](../BUILD.md). Pour jouer, télécharge directement une ROM.
+Le jeu associe Rust et assembleur Motorola 68000. Pour reconstruire M201 sans kit privé, suivre le [guide Debian 13](../BUILD.md). Pour jouer, télécharge directement une ROM.
 
-The game combines Rust and Motorola 68000 assembly. Follow the [Debian 13 build guide](../BUILD.md#english-instructions) to reproduce M200 without a private SDK. To play, download a ROM directly.
+The game combines Rust and Motorola 68000 assembly. Follow the [Debian 13 build guide](../BUILD.md#english-instructions) to reproduce M201 without a private SDK. To play, download a ROM directly.
 
 | Entrée / Entry point | Rôle | Purpose |
 |---|---|---|
@@ -20,8 +20,9 @@ The game combines Rust and Motorola 68000 assembly. Follow the [Debian 13 build 
 | [exhaustif.py](exhaustif.py) | Géométrie des 65 536 graines | Map checks for all 65,536 seeds |
 | [qualifier.py](qualifier.py) · [scenarios.txt](scenarios.txt) | Ordre des essais SER5 | SER5 test sequence |
 | [audit194.py](audit194.py) | Vérification des trois ROM | Cartridge and resource checks |
+| [feedback201.inc](feedback201.inc) · [regression201.py](regression201.py) | Blessures, pièges, projectile et palettes | Damage, traps, projectile and palette checks |
 | [reference.py](reference.py) · [passages.py](passages.py) | Contrôles sur hôte | Host-side map checks |
 | [checks.py](checks.py) · [probe.py](probe.py) | [Banc public Geolith](../GEOLITH.md) | [Public Geolith tests](../GEOLITH.md#english-instructions) |
 | [lire_carte.py](lire_carte.py) | Lecture seule des cartes | Offline read-only card inspection |
 
-[Construction et essais / Build and test setup](../Reconstruction.md) · [ROM M200](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M200)
+[Construction / Build](../BUILD.md) · [Essais / Tests](../GEOLITH.md) · [ROM M201](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M201)

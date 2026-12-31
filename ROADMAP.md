@@ -2,6 +2,12 @@
 
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Résultats · Results](Validation/README.md)
 
+## M201 · Corrections après essais à la manette
+
+- [Rapport et captures](Validation/M201/README.md) · [Guide de mise à jour depuis les sources originales](UPSTREAM.md).
+- Premier étage sans piège pour les nouvelles parties, retour visuel du poison, du tir de Yog et des blessures. Décor régional conservé dans la pénombre et indication du coffre corrigée.
+- New first floors are trap-free. Damage feedback, shadow shots, remembered terrain and chest prompts have dedicated regression tests. [Track future upstream updates](UPSTREAM.md#english-workflow).
+
 ## M200 · Candidate pour la version 1.0
 
 La troisième feuille de route couvre les changements depuis [M93](Rapport-M93.md). Les numéros regroupent des travaux liés. Certains jalons de mesure ou d’essai utilisent la ROM du jalon précédent. Le [rapport M200](Rapport-M200.md) résume les résultats et le [carnet](Journal-M200.md) détaille les essais intermédiaires.

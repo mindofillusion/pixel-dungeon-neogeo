@@ -1,6 +1,8 @@
 # M200 · Geolith public sur SER5
 
-[Reproduire les essais](../GEOLITH.md) · [English instructions](../GEOLITH.md#english-instructions) · [Mesures par scénario / Per-case timings](Geolith-SER5.tsv)
+[Version actuelle · M201 / Current release](M201/README.md)
+
+[Reproduire les essais](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md) · [English instructions](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md#english-instructions) · [Mesures par scénario / Per-case timings](Geolith-SER5.tsv)
 
 **31 décembre 2026 · 281 réussites et aucun échec en 28 min 56 s**, de 11 h 03 min 09 s à 11 h 32 min 05 s UTC. Cette durée inclut le contrôle final et exclut le téléchargement, la compilation et le transfert. Le [relevé du SER5](Geolith-SER5.tsv) donne le code de sortie et le temps en secondes de chaque processus, arrondi au centième.
 

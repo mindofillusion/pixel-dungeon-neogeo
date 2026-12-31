@@ -1,0 +1,180 @@
+[
+  {
+    "area": "Pressure plates",
+    "paths": [
+      "levels/RegularLevel.java",
+      "levels/Level.java",
+      "levels/Terrain.java",
+      "levels/traps/",
+      "actors/buffs/Poison.java",
+      "actors/buffs/Burning.java",
+      "effects/particles/PoisonParticle.java"
+    ],
+    "targets": [
+      "world.inc",
+      "chapter.inc",
+      "pieges.inc",
+      "feedback201.inc",
+      "reference.py"
+    ],
+    "tests": [
+      "regression201",
+      "pieges",
+      "rincage",
+      "danger"
+    ]
+  },
+  {
+    "area": "Yog",
+    "paths": [
+      "actors/mobs/Yog.java",
+      "sprites/BurningFistSprite.java",
+      "sprites/RottingFistSprite.java",
+      "effects/MagicMissile.java",
+      "levels/HallsBossLevel.java"
+    ],
+    "targets": [
+      "guardians.inc",
+      "feedback201.inc",
+      "art.py"
+    ],
+    "tests": [
+      "regression201",
+      "brasier158",
+      "renforts156"
+    ]
+  },
+  {
+    "area": "Terrain and fog",
+    "paths": [
+      "DungeonTilemap.java",
+      "levels/",
+      "scenes/GameScene.java",
+      "effects/FogOfWar.java"
+    ],
+    "targets": [
+      "video.inc",
+      "art.py",
+      "world.inc",
+      "turn.inc"
+    ],
+    "tests": [
+      "regression201",
+      "halo161",
+      "checks"
+    ]
+  },
+  {
+    "area": "Interaction",
+    "paths": [
+      "items/Heap.java",
+      "actors/hero/Hero.java",
+      "scenes/GameScene.java",
+      "windows/"
+    ],
+    "targets": [
+      "video.inc",
+      "coffre.inc",
+      "game.rs",
+      "sac.inc"
+    ],
+    "tests": [
+      "coffre",
+      "checks"
+    ]
+  },
+  {
+    "area": "Character",
+    "paths": [
+      "actors/hero/",
+      "actors/buffs/",
+      "actors/Char.java"
+    ],
+    "targets": [
+      "game.rs",
+      "experience.inc",
+      "chapter.inc"
+    ],
+    "tests": [
+      "classes",
+      "effets",
+      "checks"
+    ]
+  },
+  {
+    "area": "Enemies",
+    "paths": [
+      "actors/mobs/"
+    ],
+    "targets": [
+      "turn.inc",
+      "faune.inc",
+      "guardians.inc"
+    ],
+    "tests": [
+      "checks",
+      "expedition"
+    ]
+  },
+  {
+    "area": "Inventory",
+    "paths": [
+      "items/"
+    ],
+    "targets": [
+      "game.rs",
+      "sac.inc",
+      "potions.inc"
+    ],
+    "tests": [
+      "checks",
+      "journal"
+    ]
+  },
+  {
+    "area": "Campaign",
+    "paths": [
+      "Dungeon.java",
+      "GamesInProgress.java"
+    ],
+    "targets": [
+      "campaign.inc",
+      "save.inc",
+      "persist.inc"
+    ],
+    "tests": [
+      "catalogue199",
+      "checks"
+    ]
+  },
+  {
+    "area": "Graphics",
+    "paths": [
+      "sprites/",
+      "effects/"
+    ],
+    "targets": [
+      "art.py",
+      "video.inc"
+    ],
+    "tests": [
+      "regression201",
+      "checks"
+    ]
+  },
+  {
+    "area": "Resource review",
+    "paths": [
+      "assets/"
+    ],
+    "targets": [
+      "ASSETS-SHA256.txt",
+      "art.py",
+      "fx.py"
+    ],
+    "tests": [
+      "effects180",
+      "regression201"
+    ]
+  }
+]

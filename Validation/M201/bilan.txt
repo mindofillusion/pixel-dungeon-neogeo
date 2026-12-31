@@ -1,0 +1,288 @@
+limites aes 0
+limites mvs ram 0
+bilan aes 0
+bilan mvs 0
+tenues aes 0
+tenues mvs 0
+classes aes 0
+classes mvs ram 0
+dose aes 0
+dose mvs 0
+chasse aes 0
+chasse mvs 0
+provisions aes 0
+provisions mvs 0
+forge aes 0
+upgrade mvs 0
+titre aes 0
+titre mvs arcade ram 0
+cartographie aes 0
+cartographie mvs 0
+repas aes 0
+repas mvs 0
+faim aes 0
+m7 mvs arcade 0
+obstacle aes 0
+obstacle mvs 0
+diagonale aes 0
+diagonale mvs 0
+lancer aes 0
+lancer mvs 0
+racine aes 1 0
+racine mvs 2 0
+terre aes 1 0
+terre mvs 2 0
+plantes83 aes 1 0
+plantes83 mvs 2 0
+plantes aes 0
+appat mvs 0
+jardin aes 1 0
+jardin mvs 2 0
+sac aes 0
+memoire aes 0
+memoire mvs arcade ram 0
+guide aes 0
+guide mvs arcade ram 0
+legende aes 0
+dernier aes 0
+dernier mvs 0
+carnet aes 0
+carnet mvs 0
+effets aes 0
+effets mvs 0
+rosee aes 0
+rosee mvs 0
+potions aes 0
+parchemins mvs 0
+herbe aes 0
+pieges mvs 0
+raccourcis aes 0
+raccourcis mvs 3 0
+journal aes 0
+equipement mvs 0
+armure aes 0
+bond aes 0
+fusion mvs 0
+fumee aes 0
+lames mvs 0
+garde aes 0
+garde mvs 0
+frappe aes 0 0
+frappe mvs 1 0
+frappe aes 2 0
+frappe mvs 3 0
+projectile mvs 0
+interruption mvs 0
+scorpion aes 0
+validite aes 0
+validite mvs 0
+compat aes 0
+compat mvs 0
+anciens aes 0
+reprise aes 0
+reprise mvs 0
+persistence aes 0
+cold aes 0
+persistence mvs 0
+cold mvs 0
+checks aes duel 0
+cadence aes 0
+cadence mvs ram 0
+tampon aes 0
+tampon mvs ram 0
+contours aes 0
+contours mvs ram 0
+coudes aes 0
+salles aes 0
+ambiance aes 0
+secrets aes 0
+reserve aes 0
+reserve mvs ram 0
+butin aes 0
+butin mvs ram 0
+plan aes 0
+bifurcation aes 0
+bifurcation mvs ram 0
+liaisons mvs ram 0
+pont aes 0
+pont mvs ram 0
+neutraliser aes 0
+neutraliser mvs ram 0
+leurre aes 0
+leurre mvs ram 0
+danger aes 0
+danger mvs ram 0
+rincage aes 0
+rincage mvs ram 0
+acide aes 0
+acide mvs 0
+conduction aes 0
+conduction mvs ram 0
+prevision aes 0
+prevision mvs ram 0
+baguette aes 1 0
+diablotin aes 0
+scorpion mvs 0
+vol aes 0
+vol mvs 0
+survol aes 0
+survol mvs 0
+flanc aes 0
+flanc mvs ram 0
+avertir aes 0
+avertir mvs 0
+eclats aes 0
+eclats mvs 0
+vampire aes 0
+vampire mvs 0
+vivres127 aes 0
+vivres127 mvs 0
+entrave aes 0
+entrave mvs 0
+riposte aes 0
+riposte mvs 0
+arsenal aes 0
+arsenal mvs ram 0
+profils131 aes 0
+profils131 mvs 0
+cuir aes 0
+cuir mvs 0
+trouvailles aes 0
+trouvailles mvs ram 0
+plaque aes 0
+plaque mvs 0
+seuil aes 0
+seuil mvs 0
+grades aes 0
+grades mvs 0
+bascule aes 0
+bascule mvs ram 0
+chargeur aes 0
+gravure aes 0
+gravure mvs 0
+vampirisme aes 0
+vampirisme mvs 0
+foudre aes 0
+foudre mvs 0
+decouverte aes 0
+decouverte mvs ram 0
+destination aes 0
+destination mvs 0
+armes aes 0
+armes mvs 0
+guerison aes 0
+guerison mvs 0
+nuage146 aes 0
+nuage146 mvs 0
+alchimie aes 0
+alchimie mvs 0
+cuve148 aes 0
+cuve148 mvs ram 0
+recette149 aes 0
+recette149 mvs ram 0
+rat150 aes 0
+rat150 mvs 0
+chasse153 aes 0
+chasse153 mvs 0
+garde154 aes 0
+garde154 mvs 0
+bonds155 aes 0
+bonds155 mvs 0
+bonds155 aes route 0
+renforts156 aes 0
+renforts156 mvs 0
+putride157 aes 0
+putride157 mvs 0
+brasier158 aes 0
+brasier158 mvs 0
+tactique159 aes 0
+tactique159 mvs 0
+choc160 aes 0
+choc160 mvs ram 0
+poings163 aes 0
+poings163 mvs 0
+trait164 aes 0
+trait164 mvs 0
+orbe165 aes 0
+orbe165 mvs ram 0
+lang170 aes 0
+lang170 mvs arcade ram 0
+menu171 aes 0
+menu171 mvs ram 0
+combat173 aes 0
+combat173 mvs 0
+help174 aes 0
+help174 mvs arcade ram 0
+bag175 aes 0
+bag175 mvs arcade ram 0
+book176 aes 0
+book176 mvs arcade ram 0
+hud177 aes 0
+hud177 mvs 0
+switch178 aes 0
+switch178 mvs ram 0
+english179 aes 0
+effects180 aes 0
+effects180 mvs ram 0
+surprise181 aes 0
+surprise181 mvs ram 0
+danger182 aes 0
+danger182 mvs ram 0
+echo183 aes 0
+echo183 mvs ram 0
+attract184 aes 0
+attract184 mvs arcade ram 0
+m7 aes demo 0
+lesson185 aes 0
+lesson185 mvs arcade ram 0
+idle186 mvs arcade ram 0
+idle186 mvs arcade 0
+digits187 aes 0
+digits187 mvs arcade ram 0
+extremes188 aes 0
+extremes188 mvs ram 0
+frein193 aes 0
+frein193 mvs ram 0
+frein193 mvs arcade ram 0
+partage195 aes 0
+partage195 mvs 0
+espace196 aes 0
+espace196 mvs 0
+choix198 aes 0
+choix198 mvs ram 0
+choix198 mvs arcade ram 0
+catalogue199 aes 0
+catalogue199 mvs 0
+royale92 aes 0
+royale92 mvs 0
+royaume aes 0 0
+royaume mvs 1 0
+royaume aes 2 0
+royaume mvs 3 arcade ram 0
+expedition aes detours film48 0
+expedition mvs detours maille 0
+checks aes 0
+pad aes 0
+checks mvs 0
+pad mvs 0
+options mvs arcade 0
+options mvs arcade mute 0
+borne mvs arcade ram 0
+halo161 aes 0
+halo161 mvs 0
+flamme162 aes 0
+flamme162 mvs 0
+balance aes 2 1 0 0
+balance mvs 3 2 0 0
+balance aes 4 3 0 0
+balance mvs 1 0 1 0
+balance aes 36402 0 1 0
+appel191 aes 0
+appel191 aes en 0
+regression201 aes sewers 0
+regression201 aes legacy 0
+regression201 aes yog duel 0
+regression201 mvs sewers 0
+regression201 mvs legacy 0
+regression201 mvs yog duel 0
+coffre aes 1 0

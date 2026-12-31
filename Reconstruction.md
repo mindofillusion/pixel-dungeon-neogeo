@@ -1,12 +1,14 @@
 # Reconstruire M200 et reproduire les essais
 
+[Version actuelle · M201 / Current release](Validation/M201/README.md)
+
 Pour repartir des deux dépôts publics sans kit privé, suivre le [guide Debian 13](BUILD.md) et utiliser le mode `release` de [rebuild-public.sh](rebuild-public.sh). Le mode `current` utilise le pilote Z80 plus récent et change deux octets par ROM. Les instructions ci-dessous décrivent le banc initial.
 
 To reproduce the published bytes from both public repositories, follow the [standalone build guide](BUILD.md#english-instructions) and use [rebuild-public.sh](rebuild-public.sh) in `release` mode. The [comparison report](Validation/Reconstruction-M200.md#english-overview) explains the newer Z80 driver. The original workshop procedure follows.
 
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
 
-**English overview.** Only the historical workflow below uses the private environment. Run the build in a fresh copy of Sources. The [public Geolith runner](GEOLITH.md#english-instructions) only requires your own BIOS files. Only use disposable copies of memory cards.
+**English overview.** Only the historical workflow below uses the private environment. Run the build in a fresh copy of Sources. The [public Geolith runner](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md#english-instructions) only requires your own BIOS files. Only use disposable copies of memory cards.
 
 ## Ancien banc IR68-PC · Historical workshop
 
@@ -80,9 +82,9 @@ python3 Sources/lire_carte.py --en Cartes/Surface.mcr Cartes/Yog.mcr
 
 ## Essais sur le SER5 · SER5 integration tests
 
-Depuis la racine du dépôt, exécuter `bash test-geolith.sh "$HOME/bios"` avec ses BIOS autorisés. Le [banc public](GEOLITH.md) compile Geolith et isole les 34 cartes et les 21 références. Les tests simulent notamment des retraits, des cartes pleines et des données corrompues.
+Depuis la racine du dépôt, exécuter `bash test-geolith.sh "$HOME/bios"` avec ses BIOS autorisés. Le [banc public](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md) compile Geolith et isole les 34 cartes et les 21 références. Les tests simulent notamment des retraits, des cartes pleines et des données corrompues.
 
-From the repository root, run `bash test-geolith.sh "$HOME/bios"` with your own BIOS files. The [public runner](GEOLITH.md#english-instructions) builds Geolith and isolates the 34 cards and 21 references. Tests simulate removal, full media and damaged records.
+From the repository root, run `bash test-geolith.sh "$HOME/bios"` with your own BIOS files. The [public runner](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md#english-instructions) builds Geolith and isolates the 34 cards and 21 references. Tests simulate removal, full media and damaged records.
 
 Le [catalogue](Sources/scenarios.txt) fixe l’ordre d’exécution. Certains scénarios fabriquent la carte utilisée par le suivant. Ainsi, persistence précède cold, checks précède pad et le parcours de la graine 36402 précède appel191. Le lanceur crée bilan.txt et un journal par commande. Chaque ligne du [bilan publié](Validation/bilan.txt) se termine par le code de sortie. Chaque nouvel essai dispose de son propre dossier.
 
