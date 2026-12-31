@@ -2,7 +2,7 @@
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-[Rebuilding M200 from both public repositories](Validation/Reconstruction-M200.md#english-overview) · Pinned IR68 revisions, byte comparisons and Geolith runs on SER5.
+[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · Pinned IR68 revisions, byte comparisons and Geolith runs on SER5.
 
 **M200 is a playable release candidate for 1.0.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
@@ -68,6 +68,6 @@ M200 keeps the PD68 M5 save format and the original layout of older runs. The 34
 
 [Report an issue](https://github.com/mindofillusion/pixel-dungeon-neogeo/issues) with your ROM variant, emulator version or hardware, AES or MVS mode, card status, hero, seed, difficulty, floor and steps to reproduce. A screenshot helps. Please leave out BIOS files.
 
-[Sources](Sources/README.md) includes the game, converters, tests and original assets used in this adaptation. The IR68 kit is external. See the [IR68 review and compiler tests](Revue-IR68.md). See [build and test instructions](Reconstruction.md) for the development environment.
+[Sources](Sources/README.md) includes the game, converters, tests and original assets used in this adaptation. Full Git clones and public Debian 13 tools are sufficient to build the game with VASM. See the [IR68 review and compiler tests](Revue-IR68.md). See [build and test instructions](Reconstruction.md) for the development environment.
 
 Original Pixel Dungeon © 2012–2015 Oleg Dolya (Watabou). [GNU GPL version 3 or later](LICENSE.txt).

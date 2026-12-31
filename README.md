@@ -2,11 +2,11 @@
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
-[Reproduire les ROM M200 depuis les deux dépôts publics](Validation/Reconstruction-M200.md) · Révisions d’IR68, comparaison des octets et essais Geolith sur SER5.
+[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Comparer les ROM M200](Validation/Reconstruction-M200.md) · Révisions d’IR68, comparaison des octets et essais Geolith sur SER5.
 
 **M200 est une version candidate pour la 1.0, jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
-**Pour commencer, télécharge [Pixel-Dungeon-M200.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Les archives « Source code » servent à la construction du jeu.
+**Pour commencer, télécharge [Pixel-Dungeon-M200.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M200/Pixel-Dungeon-M200.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Pour recompiler le jeu, utiliser les deux clones Git complets.
 
 ## Ce qui fonctionne et ce qui reste à tester
 
@@ -21,7 +21,7 @@
 ## Lancer le jeu sous Geolith
 
 1. Configure Geolith avec ton propre BIOS AES ou MVS. Affecte le stick et les quatre boutons du joueur 1. Pour jouer avec crédits, affecte aussi Coin 1 et Start 1.
-2. Choisis une ROM ci-dessous et ouvre directement le fichier .neo dans Geolith. Le kit IR68 est nécessaire uniquement pour recompiler le jeu.
+2. Choisis une ROM ci-dessous et ouvre directement le fichier .neo dans Geolith.
 3. En jeu libre, garde le guerrier, la graine 00001 et le mode normal pour découvrir la campagne. Appuie sur **A**. Si la démonstration a commencé, appuie une fois, relâche, puis valide au titre.
 
 | ROM | Usage |
@@ -82,4 +82,4 @@ La [suite de tests](Sources/scenarios.txt) regroupe 281 scénarios. Le [bilan br
 
 ## Sources et attribution
 
-Le dossier Sources contient le jeu, ses scripts de construction, ses tests et les ressources adaptées de l’archive de [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) de Watabou, © Oleg Dolya. Licence [GPL version 3 ou ultérieure](LICENSE.txt). Le kit IR68 et les BIOS sont externes. Le dossier Cartes contient uniquement des parties de test.
+Le dossier Sources contient le jeu, ses scripts de construction, ses tests et les ressources adaptées de l’archive de [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) de Watabou, © Oleg Dolya. Licence [GPL version 3 ou ultérieure](LICENSE.txt). Les BIOS ne sont pas inclus. Le dossier Cartes contient uniquement des parties de test.

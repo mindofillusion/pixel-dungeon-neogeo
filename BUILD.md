@@ -1,0 +1,74 @@
+# Construire M200 sans kit privé · Build M200 without a private SDK
+
+[Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/ROM-SHA256.txt)
+
+## Debian 13 amd64
+
+Le chemin public utilise deux clones Git complets et des outils publics. Il recrée les métadonnées Rust m68k, les bibliothèques, les graphismes, les effets sonores et les trois cartouches. Il ne consulte pas l’atelier IR68, n’utilise pas d’adaptateur privé et ne télécharge aucune ROM de référence. Aucun BIOS, émulateur ou fichier de sauvegarde n’est requis pour compiler.
+
+### 1. Installer les dépendances publiques
+
+Exécuter ces commandes avec les droits d’administration sur Debian 13 amd64. Sous Windows, utiliser une distribution Debian 13 dans WSL 2. Le répertoire /tmp doit permettre l’exécution des programmes.
+
+```bash
+apt-get update
+apt-get install --no-install-recommends git ca-certificates curl gcc libc6-dev rustc rust-src librust-compiler-builtins-dev binutils-m68k-linux-gnu python3 python3-pil python3-llvmlite pasmo ffmpeg
+```
+
+### 2. Construire les trois ROM avec un compte ordinaire
+
+Dans un dossier de travail vide, exécuter les commandes suivantes. Utiliser les clones complets. Les archives ZIP du site et les clones superficiels peuvent manquer des objets Git historiques.
+
+```bash
+git clone https://github.com/mindofillusion/ir68.git
+git clone https://github.com/mindofillusion/pixel-dungeon-neogeo.git
+cd pixel-dungeon-neogeo
+bash rebuild-public.sh ../ir68
+```
+
+La dernière ligne `Verified ROMs (release)` indique le dossier de sortie dans `/tmp/pd-m200.XXXXXXXX/rom/`. Chaque exécution crée un nouveau dossier. Conserver les fichiers voulus avant le nettoyage de /tmp.
+
+| Fichier | Utilisation |
+|---|---|
+| Pixel-Dungeon-M200.neo | Campagne libre |
+| Pixel-Dungeon-M200-Finale.neo | Départ devant Yog |
+| Pixel-Dungeon-M200-Arcade.neo | Crédits sur MVS |
+| SHA256SUMS.txt | Contrôle indépendant avec `sha256sum -c SHA256SUMS.txt` depuis le dossier rom |
+
+Chaque ROM de la version publiée mesure 3 411 968 octets. Le script contrôle les ressources, le format des cartouches et les empreintes des trois fichiers. Un écart provoque un échec. La [procédure d’origine](Reconstruction.md) reste disponible pour consulter l’historique du projet. Pour reproduire M200, commencer par le script à la racine du dépôt.
+
+### 3. Conserver une copie de VASM pour recompiler hors ligne
+
+Le [script Debian d’IR68](https://github.com/mindofillusion/ir68/blob/3e0e78d5a3563fae05b59db1b59747dff1e58b01/neogeo/tools/bootstrap_debian.sh) télécharge [VASM pour Linux x86_64](https://sun.hasenbraten.de/vasm/index.php?view=binrel) et contrôle le SHA-256 avant extraction. Le fichier d’origine et la licence se trouvent dans `sdk/vasm.tar.gz` et `sdk/LICENSE` à côté du répertoire rom. Archiver le fichier tar.gz intact. Une fois les paquets et l’historique Git disponibles, on peut réutiliser cette archive sans accès réseau.
+
+```bash
+VASM_ARCHIVE="$HOME/archives/vasm.tar.gz" bash rebuild-public.sh ../ir68
+```
+
+Empreinte attendue de l’archive VASM, `d08bb418a5ac4607dc5135020b1cd246e2f5c5aee46a137a389511acb57555ae`. Si l’éditeur remplace la version en ligne, utiliser une copie correspondant à cette empreinte. Les mises à jour des paquets Debian peuvent également nécessiter une nouvelle validation.
+
+## Révisions et variantes
+
+Le script extrait des objets Git précis dans un dossier temporaire. Il ignore les modifications locales des sources. Les noms de mode identifient les trois configurations du [rapport comparatif](Validation/Reconstruction-M200.md). Le mode `current` reste fixé à la révision du comparatif, indépendamment de l’évolution ultérieure de main.
+
+| Mode | IR68 utilisé pour compiler le jeu | Attendu |
+|---|---|---|
+| `release` par défaut | [73d962b](https://github.com/mindofillusion/ir68/tree/73d962b97e67491394afe46ae8df6d2de7923fad/neogeo) | ROM M200 publiées |
+| `current` | [4eab496](https://github.com/mindofillusion/ir68/tree/4eab496abd760865fb0e67a4e91391c100b44c4e/neogeo) | Deux octets différents par ROM, file audio Z80 élargie |
+| `control` | 4eab496 avec le pilote Z80 de 73d962b | ROM M200 publiées |
+
+Le jeu provient du [commit 647a4af](https://github.com/mindofillusion/pixel-dungeon-neogeo/tree/647a4afe35f484bf7345142e41b7658201618830/Sources). Seule la préparation du répertoire d’outils utilise [IR68 3e0e78d](https://github.com/mindofillusion/ir68/blob/3e0e78d5a3563fae05b59db1b59747dff1e58b01/neogeo/DEBIAN.md). Les sources Debian de core et compiler_builtins remplacent les fichiers .rmeta préfabriqués. Le réglage `-Zalways-encode-mir` préserve les implémentations génériques. Le compilateur public pilote directement GNU as avec `--word-guards`. Le script n’importe pas les adaptateurs de l’ancien atelier.
+
+## Essais du 31 décembre 2026
+
+Construction sous compte non privilégié dans une racine isolée Debian 13 amd64 créée à partir des paquets publics, sans montage du kit privé. Rust 1.85.1, LLVM 19.1.7, compiler_builtins 0.1.139, Python 3.13.5, llvmlite 0.44.0, Pillow 11.1.0, GNU binutils 2.44, Pasmo 0.5.3 et FFmpeg 7.1.5. Les trois modes ont produit les neuf empreintes attendues. La préparation avec téléchargement et celle avec archive locale ont été vérifiées. Une archive incorrecte a été rejetée avant extraction.
+
+Les essais d’intégration sous Geolith nécessitent séparément le cœur instrumenté et les BIOS autorisés du banc. Voir le [protocole](Reconstruction.md#essais-sur-le-ser5--ser5-integration-tests).
+
+## English instructions
+
+Use Debian 13 on x86_64 with an executable /tmp. Install the packages in step 1 as root. As an ordinary user, run the two full Git clones and the build command in step 2. No private kit, prebuilt Rust metadata, ROM download, BIOS or emulator is required. The script uses pinned Git objects and ignores local source edits. It builds and verifies the three release ROMs in a new temporary directory. Save the contents of the printed rom directory before /tmp is cleared.
+
+The only build-time download after installing dependencies and cloning the repositories is the publisher’s Linux VASM archive. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. Use `release` or `control` for the published bytes.
+
+Geolith integration tests separately require the instrumented core and authorized BIOS images. These are not used by the build.

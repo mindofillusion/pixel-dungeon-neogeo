@@ -1,18 +1,18 @@
 # Reconstruire M200 et reproduire les essais
 
-Pour repartir des deux dépôts publics, suivre la [procédure du 31 décembre](Validation/Reconstruction-M200.md) et utiliser le mode `release` de [rebuild-public.sh](rebuild-public.sh). Le mode `current` utilise le pilote Z80 plus récent et change deux octets par ROM. Les instructions ci-dessous décrivent le banc initial.
+Pour repartir des deux dépôts publics sans kit privé, suivre le [guide Debian 13](BUILD.md) et utiliser le mode `release` de [rebuild-public.sh](rebuild-public.sh). Le mode `current` utilise le pilote Z80 plus récent et change deux octets par ROM. Les instructions ci-dessous décrivent le banc initial.
 
-To reproduce the published bytes from both public repositories, use [rebuild-public.sh](rebuild-public.sh) in `release` mode. The [comparison report](Validation/Reconstruction-M200.md#english-overview) explains the newer Z80 driver. The original workshop procedure follows.
+To reproduce the published bytes from both public repositories, follow the [standalone build guide](BUILD.md#english-instructions) and use [rebuild-public.sh](rebuild-public.sh) in `release` mode. The [comparison report](Validation/Reconstruction-M200.md#english-overview) explains the newer Z80 driver. The original workshop procedure follows.
 
 [Accueil](README.md) · [English home](README.en.md) · [Guide FR](Jouer.md) · [Guide EN](Playing.md) · [Sources](Sources/README.md) · [Cartes / Cards](Cartes/README.md) · [Validation](Validation/README.md)
 
-**English overview.** The Linux build requires IR68 and the external dependencies listed below. Run the build in a fresh copy of Sources. Geolith integration tests require the instrumented core and your own BIOS files. Only use disposable copies of memory cards.
+**English overview.** Only the historical workflow below uses the private environment. Run the build in a fresh copy of Sources. Geolith integration tests require the instrumented core and your own BIOS files. Only use disposable copies of memory cards.
 
-## Construction dans IR68-PC · Building in IR68-PC
+## Ancien banc IR68-PC · Historical workshop
 
-Start in a fresh copy of Sources on Linux. All directories below are specific to the development bench. The external IR68 kit, host libraries, SDK adapters, audio driver, assemblers and cross-tools are required. The repository alone cannot rebuild the game on a stock Linux installation. You can play a release ROM in Geolith without these tools.
+Start in a fresh copy of Sources on Linux. All directories below are specific to the development bench. The external IR68 kit, host libraries, SDK adapters, audio driver, assemblers and cross-tools are required. The public build replaces this process. You can play a release ROM in Geolith without these tools.
 
-Travailler sous Linux dans une copie neuve de Sources. Le script écrit ses intermédiaires dans le répertoire courant. Le kit installé dans l’atelier reste nécessaire. La livraison ne comprend ni le SDK IR68 ni les BIOS.
+Travailler sous Linux dans une copie neuve de Sources. Le script écrit ses intermédiaires dans le répertoire courant. Seule cette procédure historique requiert le kit installé dans l’atelier. La livraison ne comprend ni le SDK IR68 ni les BIOS.
 
 | Dépendance | Emplacement ou version du banc |
 |---|---|

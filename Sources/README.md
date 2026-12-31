@@ -2,9 +2,9 @@
 
 [Accueil](../README.md) · [English home](../README.en.md) · [Guide FR](../Jouer.md) · [Guide EN](../Playing.md)
 
-Le jeu associe Rust et assembleur Motorola 68000. Travaille dans une copie de ce dossier. Le script de construction écrit ses intermédiaires sur place et dépend du kit IR68. Pour jouer, télécharge directement une ROM.
+Le jeu associe Rust et assembleur Motorola 68000. Pour reconstruire M200 sans kit privé, suivre le [guide Debian 13](../BUILD.md). Pour jouer, télécharge directement une ROM.
 
-The game combines Rust and Motorola 68000 assembly. Work in a copy of this directory. The build writes intermediate files here and requires an external IR68 kit. To play, download a ROM directly.
+The game combines Rust and Motorola 68000 assembly. Follow the [Debian 13 build guide](../BUILD.md#english-instructions) to reproduce M200 without a private SDK. To play, download a ROM directly.
 
 | Entrée / Entry point | Rôle | Purpose |
 |---|---|---|
@@ -13,7 +13,8 @@ The game combines Rust and Motorola 68000 assembly. Work in a copy of this direc
 | [save.inc](save.inc) · [persist.inc](persist.inc) | Sauvegarde et reprise | Saving and checkpoints |
 | [video.inc](video.inc) · [art.py](art.py) · [atlas.rs](atlas.rs) | Affichage et conversion des tuiles | Display and tile conversion |
 | [assets](assets/README.md) · [fx.py](fx.py) | Ressources et bruitages | Assets and sound effects |
-| [build.sh](build.sh) · [pack.py](pack.py) | Construction et assemblage des ROM | Build and ROM packaging |
+| [rebuild-public.sh](../rebuild-public.sh) · [pack.py](pack.py) | Construction publique et assemblage des ROM | Public build and ROM packaging |
+| [build.sh](build.sh) | Ancien banc de développement uniquement | Legacy workshop only |
 | [english.py](english.py) · [art.py](art.py) | Textes et écrans bilingues | Bilingual messages and screens |
 | [arsenal.inc](arsenal.inc) · [gravure.inc](gravure.inc) | Armes, armures et runes | Weapons, armor and runes |
 | [exhaustif.py](exhaustif.py) | Géométrie des 65 536 graines | Map checks for all 65,536 seeds |

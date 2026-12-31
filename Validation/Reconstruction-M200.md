@@ -28,15 +28,9 @@ Pendant les essais, [IR68 7ea45fa](https://github.com/mindofillusion/ir68/commit
 
 ## Reproduire la comparaison
 
-Sur Linux, utiliser des clones avec leur historique et le [kit externe de compilation](../Reconstruction.md). Les sources du compilateur, les bibliothèques Rust hôtes et m68k, l’encodeur audio, le pilote Z80 et les outils d’emballage sont extraits des révisions publiques. Le script recompile les bibliothèques et convertit les ressources du jeu dans un nouveau répertoire à chaque appel.
-
-Les deux dépôts seuls ne suffisent pas sur une installation vierge. Le script utilise le sysroot Rust et les métadonnées m68k du kit, VASM, les binutils GNU m68k, le paquet Pasmo, les adaptateurs adapter.py, spill68.py et bool68.py, ainsi que l’environnement Python et FFmpeg décrits dans le guide de reconstruction. Aucun BIOS n’intervient dans la compilation.
+La première comparaison avait utilisé le kit externe. La [procédure autonome sous Debian 13](../BUILD.md) remplace maintenant ce kit par les paquets publics et VASM. Après installation des dépendances et clonage complet des deux dépôts, exécuter depuis la racine du jeu les commandes suivantes.
 
 ```bash
-git clone https://github.com/mindofillusion/ir68.git
-git clone https://github.com/mindofillusion/pixel-dungeon-neogeo.git
-cd pixel-dungeon-neogeo
-export IR68_KIT=/srv/ir68/atelier
 bash rebuild-public.sh ../ir68 release
 bash rebuild-public.sh ../ir68 current
 bash rebuild-public.sh ../ir68 control
@@ -70,6 +64,6 @@ Le contrôle porte sur les scripts automatisés du cœur. Il ne valide pas le fr
 
 ## English overview
 
-All three published M200 ROMs were reproduced byte for byte from the pinned public game and IR68 sources using the external build kit. IR68 at 4eab496 changes exactly two Z80 queue masks in each ROM. Restoring only the older audio driver with the newer compiler restores the published hashes. Use `release` for the published bytes, `current` for the newer driver and `control` to isolate the driver change. The existing release assets have not been replaced.
+All three published M200 ROMs were reproduced byte for byte from the pinned public game and IR68 sources using the original workshop. The [standalone build](../BUILD.md#english-instructions) now reproduces these results without the private kit. IR68 at 4eab496 changes exactly two Z80 queue masks in each ROM. Restoring only the older audio driver with the newer compiler restores the published hashes. Use `release` for the published bytes, `current` for the newer driver and `control` to isolate the driver change. The existing release assets have not been replaced.
 
 Both builds passed all 281 Geolith scenarios on SER5, including 145 AES and 136 MVS scenarios per build. All 16 complete runs per build matched the original 816 route records. The 1,834 screenshot hashes also matched the published set in both runs. These tests use disposable cards and an instrumented emulator core. They do not establish physical hardware compatibility or identical audio output.
