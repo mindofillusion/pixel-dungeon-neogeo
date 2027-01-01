@@ -39,12 +39,15 @@ spawn62:
  cmpi.b #1,(a0,d2.w)
  bne.s .next
  ifd ROOMS207
- ; The M62 quest garden runs after ambient painting. Keep bridges dry.
+ ; Before rendering, vision still holds the immutable room roles. Never
+ ; regrow a tuft on an emptied pickup or spent trap during a cold load.
  cmpi.b #12,layout34
  bne.s .plant
+ lea (a0,d2.w),a6
+ tst.b vision-terrain(a6)
+ beq.s .next
  cmpi.w #3,depth
  bne.s .plant
- lea (a0,d2.w),a6
  cmpi.b #14,sewerPlane207-terrain(a6)
  beq.s .next
 .plant:

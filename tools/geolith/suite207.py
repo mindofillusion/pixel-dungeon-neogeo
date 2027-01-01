@@ -32,9 +32,9 @@ def scenarios(mode):
             # Room painter witnesses, weak floors, first-attempt and
             # high-numbered seeds. Every saved position is cold-booted.
             for seed in (1, 2, 7, 11, 18, 65, 148, 177, 308, 596, 5920,
-                         16081, 16147, 28989, 43893, 47003, 65535):
+                         7469, 10777, 16081, 16147, 28989, 43893, 47003, 65535):
                 yield system, f"sewer{seed}", [
-                    f"{seed%4} sewer seed {seed}",
+                    f"{2 if seed == 10777 else seed%4} sewer seed {seed}",
                     *[f"0 restart sewer{floor}" for floor in range(1, 5)],
                 ]
             continue
