@@ -10,13 +10,17 @@ La [nouvelle campagne](Campaign.md) intègre les plans de l’Atlas aux combats,
 
 ![Choix du héros en M207](Validation/M207-Campaign/aes/aes-depart.png) ![Utiliser le feu liquide](Validation/M207-Campaign/aes/aes-fire.png)
 
-**Fais une copie de ta carte avant de jouer.** Commence une nouvelle partie pour voir les plans M207. Une sauvegarde M5 ou M6 reprend sur son ancien plan. Les anciennes ROM ne relisent pas les nouvelles parties. Le jeu reste en développement. La fidélité des salles, des objets et des créatures et les essais sur console restent à compléter.
+**Fais une copie de ta carte avant de jouer.** Commence une nouvelle partie pour voir les plans M207. Les sauvegardes M5 et M6 classiques gardent leurs anciens plans. Sans carte, utilise les deux points de reprise en RAM pendant la session. Les anciennes ROM ne relisent pas les nouvelles parties. Les salles, les objets et les créatures restent partiellement adaptés. Les essais sur console physique restent à faire.
+
+**Pour un premier essai sous Geolith**, utilise ton BIOS AES ou MVS et la graine **00001**. Presse **A** au titre pour commencer. Pour voir une serrure et une barricade dès le premier étage, essaie **00011**. Le [guide de campagne](Campaign.md) explique aussi comment confirmer ou annuler une chute.
+
+[Recompiler la campagne](BUILD.md) · [Rejouer les scénarios M207](GEOLITH.md) · [Écarts avec le jeu d’origine](Fidelity.md)
 
 ## Autres versions disponibles
 
-**[Atlas M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Explore à la manette les plans de 20 étages pour une graine de ton choix. Cette ROM expérimentale est séparée de la campagne M206. [Commandes et graines à essayer](Atlas.md) · [Mesures](Validation/M207/README.md)
+**[Atlas M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Explore à la manette les plans de 20 étages pour une graine de ton choix. Cette ROM expérimentale permet d’explorer sans combat. [Commandes et graines à essayer](Atlas.md) · [Mesures](Validation/M207/README.md)
 
-[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Historique M200](Validation/Reconstruction-M200.md) · [Rejouer les 311 tests avec ses BIOS](GEOLITH.md)
+[Compiler sous Debian 13 sans kit privé](BUILD.md) · [Historique M200](Validation/Reconstruction-M200.md) · [Rejouer les 311 tests M206 avec ses BIOS](GEOLITH.md)
 
 [Validation M206](Validation/M206/README.md) · [Suivre les mises à jour de Watabou](UPSTREAM.md)
 
@@ -94,7 +98,9 @@ Dans les [issues du projet](https://github.com/mindofillusion/pixel-dungeon-neog
 
 ## Validation
 
-La [suite de tests](Sources/scenarios.txt) regroupe 311 scénarios. Le [bilan brut](Validation/M206/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Consulte les [empreintes des trois ROM](Validation/M206/ROM-SHA256.txt), le [rapport technique](Rapport-M200.md) et le [carnet de développement](Journal-M200.md).
+Sur le SER5, la [campagne M207](Validation/M207-Campaign/README.md) a passé 92 scénarios et 16 reprises sur la 29ᵉ porte sous Geolith, avec 88 retours à la surface. Les diagnostics de génération ont contrôlé les 65 536 graines sur les deux BIOS. Ils portent sur les états initiaux des étages.
+
+La [suite de tests M206](Sources/scenarios.txt) regroupe 311 scénarios. Le [bilan brut](Validation/M206/bilan.txt) conserve les reprises éventuelles. Le dernier résultat de chaque scénario vaut zéro en cas de succès. Consulte les [empreintes des trois ROM](Validation/M206/ROM-SHA256.txt), le [rapport technique](Rapport-M200.md) et le [carnet de développement](Journal-M200.md).
 
 ## Explorer le dépôt
 

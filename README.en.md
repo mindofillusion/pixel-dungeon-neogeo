@@ -12,11 +12,15 @@ The [new campaign](Campaign.en.md) integrates Atlas maps with combat, quests and
 
 **Back up your card first.** Start a fresh run for M207 layouts. M5 and M6 saves resume on their original maps. Older ROMs cannot read new runs. Development continues on room details, items, creatures and physical hardware testing.
 
+**For a first Geolith run**, supply your own AES or MVS BIOS. At the title, hold **D** to switch to English, keep seed **00001** and press **A** to start. Try **00011** to find a locked door and a barricade on the first floor. Two RAM checkpoints support play without a card during the current session.
+
+[Build the campaign](BUILD.md) · [Run the M207 scenarios](GEOLITH.md) · [Differences from the original](Fidelity.md#english-summary)
+
 ## Other available versions
 
-**[M207 Atlas](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Pick a seed and walk the layouts of 20 floors. This experimental ROM is separate from the M206 campaign. [Controls and sample seeds](Atlas.en.md) · [Results](Validation/M207/README.md)
+**[M207 Atlas](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Pick a seed and walk the layouts of 20 floors. This experimental ROM lets you explore without combat. [Controls and sample seeds](Atlas.en.md) · [Results](Validation/M207/README.md)
 
-[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 311 tests with your BIOS files](GEOLITH.md#english-instructions)
+[Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 311 M206 tests with your BIOS files](GEOLITH.md#english-instructions)
 
 [M206 validation](Validation/M206/README.md) · [Tracking Watabou updates](UPSTREAM.md#english-workflow)
 
@@ -38,7 +42,9 @@ New games use angled corridors, side chambers and hidden vaults. Throw a seed on
 
 The stick and four buttons handle all game actions. The maps, enemy groups, equipment and quests have been adapted for Neo Geo. Android saves are incompatible. The game has 29 sound effects and no music. BIOS files are excluded.
 
-The [test suite](Sources/scenarios.txt) covers 311 scenarios on the [public Geolith bench tested on SER5](Validation/M206/README.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
+On SER5, [M207 Campaign](Validation/M207-Campaign/README.md) passed 92 cases and 16 cold reloads at door 29 under Geolith, including 88 returns to the surface. Separate generation diagnostics checked initial floor states for all 65,536 seeds on both BIOS variants.
+
+The [M206 test suite](Sources/scenarios.txt) covers 311 scenarios on the [public Geolith bench tested on SER5](Validation/M206/README.md). The Windows frontend, physical controller feel and real Neo Geo hardware still need hands-on testing. See the [results](Validation/README.md), [M200 report](Report-M200.md) and [roadmap](ROADMAP.md).
 
 ## Run the game in Geolith
 
