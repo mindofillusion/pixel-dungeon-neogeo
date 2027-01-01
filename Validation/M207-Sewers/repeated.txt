@@ -1,0 +1,3 @@
+sewer cases 40 boots 200 frames 254422 identical
+sample cases 2048 boots 10240 frames 13709318 identical
+survey cases 92 boots 112 frames 2703540 identical
