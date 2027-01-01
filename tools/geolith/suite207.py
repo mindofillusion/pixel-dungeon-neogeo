@@ -15,6 +15,18 @@ DRIVER = Path(__file__).with_name("route207.py").resolve()
 
 
 def scenarios(mode):
+    if mode == "sample":
+        # Four seeds per high byte, one in each 64-seed interval.
+        # The low six bits run through all values every 64 cases.
+        for i in range(1024):
+            seed = 64*i + ((55*i + 1) % 64)
+            hero = (i + i//4) % 4
+            for system in ("aes", "mvs"):
+                yield system, f"sewer{seed}", [
+                    f"{hero} sewer seed {seed}",
+                    *[f"0 restart sewer{floor}" for floor in range(1, 5)],
+                ]
+        return
     for system in ("aes", "mvs"):
         if mode == "sewer":
             # Room painter witnesses, weak floors, first-attempt and
@@ -129,5 +141,5 @@ if __name__ == "__main__":
     for name in ("bench", "bios", "rom", "out"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--jobs", type=int, default=1)
-    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer"), default="full")
+    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer", "sample"), default="full")
     run(**vars(cli.parse_args()))
