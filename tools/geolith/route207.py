@@ -68,17 +68,21 @@ def packed():
     return disk
 
 
+NATURE = cart[44:77].startswith(b"PD M207 NATURE")
+LAYOUT = 12 if NATURE else 11
+
+
 def sewer_marks():
     # Ignore non-visual bytes such as the open/closed state of a chest.
-    if not cart[44:77].startswith(b"PD M207 SEWERS") or state()[2] > 4 or not word(0x9800):
+    if not (NATURE or cart[44:77].startswith(b"PD M207 SEWERS")) or state()[2] > 4 or not word(0x9800):
         return b""
-    return bytes(c if c in (16, 18) else 0 for c in C.string_at(w + 0xA800, 1024))
+    return bytes(c if c in (2, 16, 18) else 0 for c in C.string_at(w + 0xA800, 1024))
 
 
 def compare():
     op(4, 28)
     before = ram(), terrain(), C.string_at(w + 0x9B00, 140), sewer_marks()
-    assert word(0x501A) == 7 and C.string_at(w + 0x5000, 832) == packed()
+    assert word(0x501A) == (8 if NATURE else 7) and C.string_at(w + 0x5000, 832) == packed()
     tap(128)
     op(8, 29)
     settle()
@@ -145,7 +149,7 @@ def oldcard():
 
 
 def start207():
-    if "boundary" in sys.argv:
+    if "boundary" in sys.argv or "sewer" in sys.argv:
         # Enter a five-digit seed through the title editor, starting at 00001.
         go(7, 129)
         go(7)
@@ -168,7 +172,7 @@ def start207():
     settle()
     tap(16)
     settle()
-    assert ram()[169] == 11 and not state()[7]
+    assert ram()[169] == LAYOUT and not state()[7]
 
 
 def value_arg():
@@ -271,6 +275,12 @@ def run():
         if "cards" in sys.argv and level in (1, 5, 11, 19, 24, 25):
             writecard(str(level))
         snap("exit" + str(level))
+        if "sewer" in sys.argv:
+            assert NATURE and ram()[169] == 12
+            writecard("sewer" + str(level))
+            if level == 4:
+                print("PASS sewer", frames, sha)
+                return
         tap(16)
         settle()
     assert state()[2] == 26
@@ -415,7 +425,7 @@ def access():
 def storage():
     start207()
     original = signature()
-    assert word(0x5B1A) == 7
+    assert word(0x5B1A) == (8 if NATURE else 7)
     tap(128)
     op(4, 28)
     saved = signature()
@@ -448,7 +458,7 @@ def storage():
             (785, 11),
             (786, 1),
             (799, 1),
-            (169, 12),
+            (169, 11 if NATURE else 12),
         ]:
             bad = bytearray(good)
             if value is None:
@@ -497,7 +507,7 @@ if "attract" in sys.argv:
     assert d.errors25() == 0 and ram()[169] == 10
     tap(16)
     settle()
-    assert ram()[169] == 11 and word(0x9800) == 1
+    assert ram()[169] == LAYOUT and word(0x9800) == 1
     print("PASS attract", frames, sha)
 elif "previous" in sys.argv:
     previous("write" in sys.argv)

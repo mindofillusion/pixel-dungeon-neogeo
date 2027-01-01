@@ -100,7 +100,7 @@ def check(page, seed, depth, stats):
     return raw
 
 
-def run(system, rom, bios, library, base, count, trace=None, sewers=None):
+def run(system, rom, bios, library, base, count, trace=None, sewers=None, nature=False):
     if not __debug__ or not 0 <= base < base + count <= 65536:
         raise ValueError("Invalid run")
     core = C.CDLL(str(library.resolve()))
@@ -163,6 +163,10 @@ def run(system, rom, bios, library, base, count, trace=None, sewers=None):
                     entry = struct.unpack_from(">H", page, 44)[0]
                     assert pair[entry] == pair[entry + 1024] == 7
                     extra.write(pair)
+                    if nature:
+                        # Initial reservation roles and final collisions.
+                        extra.write(C.string_at(ram + 0xE000 + 1024 * (seq & 1), 1024))
+                        extra.write(raw)
                 if depth < 26 and depth % 5:
                     extra.write(page[177:178])  # low byte of numberDoors207
             digest.update(raw)
@@ -200,4 +204,8 @@ if __name__ == "__main__":
     cli.add_argument("--count", type=int, default=64)
     cli.add_argument("--trace", type=Path)
     cli.add_argument("--sewers", type=Path, help="write sewer and threshold evidence")
-    run(**vars(cli.parse_args()))
+    cli.add_argument("--nature", action="store_true", help="include Patch source and output")
+    args = cli.parse_args()
+    if args.nature and not args.sewers:
+        cli.error("--nature requires --sewers")
+    run(**vars(args))

@@ -1,5 +1,31 @@
 [
   {
+    "area": "M207 Sewers",
+    "paths": [
+      "levels/SewerLevel.java",
+      "levels/Level.java",
+      "levels/RegularLevel.java",
+      "levels/Patch.java",
+      "levels/Room.java",
+      "levels/Terrain.java",
+      "levels/painters/StandardPainter.java",
+      "levels/painters/Painter.java",
+      "levels/features/HighGrass.java"
+    ],
+    "targets": [
+      "nature207.inc", "sewers207.inc", "integration207.inc", "video.inc",
+      "herbe.inc", "lieux.inc", "world.inc", "save.inc", "compact203.py", "lire_carte.py"
+    ],
+    "tests": [],
+    "files": [
+      "tools/SewerNature.java.in", "tools/SewerRooms.java.in",
+      "tools/parity/sewer_reference.py", "tools/parity/sewer_rooms.py",
+      "tools/parity/door_prefix.py", "tools/geolith/sewer_cards.py",
+      "tools/geolith/matrix207.py", "tools/test_storage.py"
+    ],
+    "checks": ["test-campaign.sh", "rebuild-campaign.sh"]
+  },
+  {
     "area": "M207 Campaign",
     "paths": [
       "Dungeon.java",

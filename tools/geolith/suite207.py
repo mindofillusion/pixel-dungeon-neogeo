@@ -16,6 +16,16 @@ DRIVER = Path(__file__).with_name("route207.py").resolve()
 
 def scenarios(mode):
     for system in ("aes", "mvs"):
+        if mode == "sewer":
+            # Room painter witnesses, weak floors, first-attempt and
+            # high-numbered seeds. Every saved position is cold-booted.
+            for seed in (1, 2, 7, 11, 18, 65, 148, 177, 308, 596, 5920,
+                         16081, 16147, 28989, 43893, 47003, 65535):
+                yield system, f"sewer{seed}", [
+                    f"{seed%4} sewer seed {seed}",
+                    *[f"0 restart sewer{floor}" for floor in range(1, 5)],
+                ]
+            continue
         if mode == "boundary":
             # All eight occurrences of 29 stored thresholds in the Java projection.
             for seed, level in (
@@ -119,5 +129,5 @@ if __name__ == "__main__":
     for name in ("bench", "bios", "rom", "out"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--jobs", type=int, default=1)
-    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary"), default="full")
+    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer"), default="full")
     run(**vars(cli.parse_args()))

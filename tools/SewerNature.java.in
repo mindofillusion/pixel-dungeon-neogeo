@@ -1,0 +1,58 @@
+    static class Level {
+        static final int WIDTH=32, HEIGHT=32, LENGTH=1024;
+        static final int[] NEIGHBOURS8={-33,-32,-31,-1,1,31,32,33};
+        enum Feeling {NONE, WATER, GRASS}
+        Feeling feeling=Feeling.NONE;
+        Room[] rooms=new Room[0];
+        int[] map=new int[LENGTH];
+        @@levels/SewerLevel:protected boolean[] water()@@
+        @@levels/SewerLevel:protected boolean[] grass()@@
+        @@levels/RegularLevel:protected void paintWater()@@
+        @@levels/RegularLevel:protected void paintGrass()@@
+    }
+    enum Type {NULL,PASSAGE,TUNNEL}
+    static class Room { int left,top,right,bottom; Type type; }
+    static class Patch {
+        static boolean[] cur,off;
+        @@levels/Patch:public static boolean[] generate(@@
+    }
+    static int wetCells,lowGrass,highGrass;
+    static void nature(DataInputStream in,int seed,int depth,byte[] before) throws IOException {
+        byte[] roles=new byte[1024], raw=new byte[1024];
+        in.readFully(roles);in.readFully(raw);
+        Level level=new Level();
+        for(int p=0;p<1024;p++) level.map[p]=roles[p]==4 ? Terrain.EMPTY : Terrain.WALL;
+        Patch.cur=new boolean[1024]; Patch.off=new boolean[1024];
+        Random.value=(seed+40503*depth)&65535;
+        level.paintWater();
+        level.paintGrass();
+        int garden=-1;
+        if(depth==3) {
+            for(int i=0;i<1024;i++) if(raw[i]==41) garden=i;
+            if(garden<0) throw new IOException("missing M62 garden");
+        }
+        for(int p=0;p<1024;p++){
+            int t=level.map[p];
+            if(roles[p]==12) t=Terrain.WATER;
+            if(roles[p]==13) t=Terrain.HIGH_GRASS;
+            if(t==Terrain.WALL) {
+                if(before[p]==2 || before[p]==9) throw new IOException("overpainted reservation");
+                continue;
+            }
+            int expected=t==Terrain.HIGH_GRASS ? 2 : t;
+            int collision=t==Terrain.GRASS ? Terrain.EMPTY : expected;
+            // The later M62 garden pass turns neighbouring plain floor
+            // into harvestable grass. Keep checking both stages separately.
+            if(depth==3 && collision==Terrain.EMPTY) {
+                switch(Math.abs(p-garden)){
+                case 2: case 30: case 32: case 34: collision=2;
+                }
+            }
+            if(before[p]!=expected || raw[p]!=collision)
+                throw new IOException("nature seed="+seed+" depth="+depth+" pos="+p+
+                    " role="+roles[p]+" expected="+expected+"/"+collision+" actual="+before[p]+"/"+raw[p]);
+            if(t==Terrain.WATER) wetCells++;
+            if(t==Terrain.GRASS) lowGrass++;
+            if(t==Terrain.HIGH_GRASS) highGrass++;
+        }
+    }

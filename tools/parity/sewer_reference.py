@@ -14,16 +14,22 @@ import java.io.*;
 class SewerCheck {
     // Limit this adapter to the only terrain symbols used by the two passes.
     static final class Terrain {
-        static final int WALL=4, WATER=9, EMPTY=1, WALL_DECO=18, EMPTY_DECO=16;
+        static final int WALL=4, WATER=9, EMPTY=1, WALL_DECO=18, EMPTY_DECO=16,
+                         GRASS=2, HIGH_GRASS=15;
     }
     static final int WIDTH=32, LENGTH=1024;
     static final class Random {
         static int value;
+        static float Float() {
+            value=(25173*value+13849)&65535;
+            return value/65536f;
+        }
         static int Int(int n) {
             value=(25173*value+13849)&65535;
             return (value*n)>>>16;
         }
     }
+    /*NATURE*/
     static void decorate(byte[] map) {
         /*PAINT*/
     }
@@ -39,6 +45,7 @@ class SewerCheck {
                     if (depth<=4) {
                         in.readFully(before);
                         in.readFully(actual);
+                        /*COMPARE*/
                         Random.value=(seed^(40503*depth))&65535;
                         decorate(before);
                         for (int i=0;i<LENGTH;i++) {
@@ -58,13 +65,13 @@ class SewerCheck {
         }
         if (walls==0 || floors==0 || dry==0 || wet==0)
             throw new IOException("missing terrain coverage");
-        System.out.println(base+" "+count+" "+walls+" "+floors+" "+wet+" "+dry);
+        System.out.println(base+" "+count+" "+walls+" "+floors+" "+wet+" "+dry/*COUNTS*/);
     }
 }
 """
 
 
-def extract(archive):
+def extract(archive, nature=False):
     with zipfile.ZipFile(archive) as z:
         entry, = (n for n in z.namelist()
                   if n.endswith("/src/com/watabou/pixeldungeon/levels/SewerLevel.java"))
@@ -76,22 +83,31 @@ def extract(archive):
     loops, _ = method.split("while (true)", 1)
     if loops.count("Random.Int(") != 3:
         raise ValueError("Unexpected draw sites")
-    return JAVA.replace("/*PAINT*/", loops)
+    source = JAVA.replace("/*PAINT*/", loops)
+    if nature:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from oracle import fixture
+        source = (source.replace("/*NATURE*/", fixture(archive, "SewerNature.java.in"))
+                  .replace("/*COMPARE*/", "nature(in,seed,depth,before);")
+                  .replace("/*COUNTS*/", '+ " " +wetCells+" "+lowGrass+" "+highGrass'))
+    return source
 
 
-def verify(archive, directory, count):
+def verify(archive, directory, count, nature=False):
     if count != 65536 and not 1 <= count <= 4096:
         raise ValueError("Expected 1..4096 seeds or the complete set")
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / "SewerCheck.java"
-        source.write_text(extract(archive))
+        source.write_text(extract(archive, nature))
         subprocess.run(["javac", "-proc:none", str(source)], check=True)
-        print("first count walls floors water plain_floor", flush=True)
-        totals = [0] * 4
+        print("first count walls floors water plain_floor" +
+              (" nature_water low high" if nature else ""), flush=True)
+        totals = [0] * (7 if nature else 4)
         for base in range(0, count, 4096):
             size = min(count, 4096)
             a, b = [directory / f"{system}-{base}.bin" for system in ("aes", "mvs")]
-            if a.stat().st_size != size * RECORD or a.read_bytes() != b.read_bytes():
+            if a.stat().st_size != size * (RECORD + (8192 if nature else 0)) or a.read_bytes() != b.read_bytes():
                 raise ValueError(f"{base}: incomplete or mismatched AES/MVS traces")
             line = subprocess.check_output(
                 ["java", "-cp", work, "SewerCheck", str(base), str(size), str(a)],
@@ -108,4 +124,5 @@ if __name__ == "__main__":
     cli.add_argument("archive", type=Path)
     cli.add_argument("directory", type=Path)
     cli.add_argument("--count", type=int, default=65536)
+    cli.add_argument("--nature", action="store_true")
     verify(**vars(cli.parse_args()))
