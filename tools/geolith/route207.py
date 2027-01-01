@@ -76,7 +76,7 @@ def sewer_marks():
     # Ignore non-visual bytes such as the open/closed state of a chest.
     if not (NATURE or cart[44:77].startswith(b"PD M207 SEWERS")) or state()[2] > 4 or not word(0x9800):
         return b""
-    return bytes(c if c in (2, 16, 18) else 0 for c in C.string_at(w + 0xA800, 1024))
+    return bytes(c if c in (2, 14, 16, 18) else 0 for c in C.string_at(w + 0xA800, 1024))
 
 
 def compare():

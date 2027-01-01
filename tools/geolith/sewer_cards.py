@@ -27,9 +27,13 @@ def on_console(rom_is_new, phase):
         start207()
         assert state()[8] == value_arg()
         if NATURE:
+            snap("start308")
+            route.clear()
             move(360)
+            print("PATH", route)
             settle()
             assert terrain()[360] == 9
+            snap("pool308")
     else:
         loadcard("cross")
         tap(32)
@@ -60,7 +64,7 @@ def on_console(rom_is_new, phase):
                 if screen[pos] == 2:
                     code = 17
                 tile = word(0x4000 + 4*(13*x + y))
-                assert tile == code + 9, (x, y, pos, tile, code)
+                assert tile == (6541 if code == 14 else code + 9), (x, y, pos, tile, code)
                 if code in counts:
                     counts[code] += 1
         print("DECOR", counts)

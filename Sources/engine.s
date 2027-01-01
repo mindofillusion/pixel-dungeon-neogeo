@@ -163,6 +163,9 @@ duelstart:
     include "sewers207.inc"
     ifd NATURE207
     include "nature207.inc"
+    ifd ROOMS207
+    include "rooms207.inc"
+    endif
     endif
     endif
     ifd MATRIX207

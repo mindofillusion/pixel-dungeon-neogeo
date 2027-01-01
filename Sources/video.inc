@@ -414,6 +414,22 @@ prepare:
  bne.s .dry44
  jsr collect44.l
 .dry44:
+ ifd ROOMS207
+ cmpi.w #1,d0
+ bne.s .normalFloor
+ tst.w liveMap207
+ beq.s .normalFloor
+ cmpi.w #4,depth
+ bhi.s .normalFloor
+ lea sewerPlane207,a6
+ cmpi.b #14,(a6,d5.w)
+ bne.s .normalFloor
+ addq.w #1,d1
+ lsl.w #8,d1
+ move.w #6541,d0
+ bra.w .put5
+.normalFloor:
+ endif
  tst.w skin5
  beq.s .common
  cmpi.w #32,d1

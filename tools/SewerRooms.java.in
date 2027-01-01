@@ -102,8 +102,76 @@ class SewerRooms extends Atlas {
             out.writeByte(t | (level.tombs.get(p)?128:0));
         }
     }
+    // Replay the upstream dispatch on an independent stream per room.
+    // Paint all six variants but retain only stripes and water bridges.
+    static int striped, bridges, postponed, reserved, protectedTiles;
+    static void retained(Atlas atlas,int seed,int depth,DataInputStream in) throws IOException {
+        byte[] roles=new byte[1024];
+        in.skipNBytes(2048);
+        in.readFully(roles);
+        in.skipNBytes(1024);
+        int[] expected=new int[1024];
+        for(Room room:atlas.rooms) if(room.type==Type.STANDARD){
+            Level level=new Level();
+            Arrays.fill(level.map,Terrain.WALL);
+            rng=(seed+40503*depth+32749*room.id)&65535;
+            draws=variant=0;
+            Painter.paint(level,room);
+            boolean keep=variant==3;
+            if(keep) striped++;
+            if(variant==5){
+                keep=true;
+                for(int value:level.map) if(value==Terrain.CHASM) keep=false;
+                if(keep) bridges++; else postponed++;
+            }
+            for(int y=room.top+1;y<room.bottom;y++) for(int x=room.left+1;x<room.right;x++){
+                int cell=32*y+x;
+                int value=keep ? 128+level.map[cell] : 4;
+                if(value!=4 && value!=142 && value!=143 && value!=191)
+                    throw new IOException("Unexpected room terrain "+value);
+                expected[cell]=value;
+            }
+        }
+        for(int p=0;p<1024;p++){
+            int role=roles[p]&255;
+            if(role==0){
+                if(expected[p]>4) reserved++;
+                continue;
+            }
+            if(expected[p]!=0 || role>=128 || role==4){
+                if(role!=expected[p]) throw new IOException("seed "+seed+" depth "+depth+
+                    " cell "+p+" expected "+expected[p]+" saw "+role);
+                if(role>=128) protectedTiles++;
+            }
+        }
+        in.skipNBytes(1);
+    }
+    static void checkRooms(int count,String directory) throws IOException {
+        Atlas a=new Atlas();
+        DataOutputStream ignore=new DataOutputStream(OutputStream.nullOutputStream());
+        for(int base=0;base<count;base+=4096) {
+            try(DataInputStream data=new DataInputStream(new BufferedInputStream(
+                    new FileInputStream(new File(directory,"aes-"+base+".bin"))))){
+                for(int seed=base;seed<Math.min(base+4096,count);seed++){
+                    Room.SPECIALS.clear();Room.SPECIALS.addAll(initial);
+                    rng=seed;draws=0;Room.shuffleTypes();
+                    boolean pit=false;
+                    for(int d=1;d<=4;d++){
+                        pit=a.stage(seed,d,pit,ignore);
+                        retained(a,seed,d,data);
+                    }
+                    data.skipNBytes(16);
+                }
+                if(data.read()!=-1) throw new IOException("Unexpected trailer");
+            }
+        }
+        System.out.println("PASS "+count+" seeds "+4*count+" floors "+striped+
+            " striped "+bridges+" water bridges "+postponed+" deferred chasm requests "+
+            protectedTiles+" special cells "+reserved+" reserved positions");
+    }
     public static void main(String[] args) throws IOException {
         int count=Integer.parseInt(args[0]);
+        if(args.length==2){checkRooms(count,args[1]);return;}
         Atlas a=new Atlas();
         DataOutputStream ignore=new DataOutputStream(OutputStream.nullOutputStream());
         try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(System.out))){

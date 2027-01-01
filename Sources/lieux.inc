@@ -3,7 +3,11 @@ garden62 equ campaign+50
 roots81 equ campaign+63
 spawn62:
  cmpi.b #3,layout34
+ ifd ROOMS207
+ blo.w .end
+ else
  blo.s .end
+ endif
  move.w region5,d0
  mulu.w #5,d0
  addq.w #3,d0
@@ -34,6 +38,17 @@ spawn62:
  move.w (a1)+,d2
  cmpi.b #1,(a0,d2.w)
  bne.s .next
+ ifd ROOMS207
+ ; The M62 quest garden runs after ambient painting. Keep bridges dry.
+ cmpi.b #12,layout34
+ bne.s .plant
+ cmpi.w #3,depth
+ bne.s .plant
+ lea (a0,d2.w),a6
+ cmpi.b #14,sewerPlane207-terrain(a6)
+ beq.s .next
+.plant:
+ endif
  move.b #2,(a0,d2.w)
 .next:
  dbra d1,.loop

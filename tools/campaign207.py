@@ -62,6 +62,37 @@ def title(image):
                                 image[addr + p] ^= bit
 
 
+def special_ground(image):
+    """Reuse the six native EMPTY_SP colours in spare normal/dim floor slots."""
+    from PIL import Image
+    import struct
+
+    with Image.open(ROOT / "Sources/assets/tiles0.png") as sheet:
+        pixels = list(sheet.convert("RGBA").crop((224, 0, 240, 16)).getdata())
+    colours = sorted(set(pixels))
+    if len(colours) != 6 or any(p[3] != 255 for p in colours):
+        raise ValueError("Check upstream sewer EMPTY_SP palette")
+    for palette, light in ((33, 100), (65, 50)):
+        offset = 4096 + 0x20000 + palette*32 + 14
+        if any(image[offset:offset+12]):
+            raise ValueError("EMPTY_SP palette occupied")
+        for i, pixel in enumerate(colours):
+            r, g, b = ((v*light*31 + 12750)//25500 for v in pixel[:3])
+            word = ((r & 1)<<14 | (g & 1)<<13 | (b & 1)<<12 |
+                    (r>>1)<<8 | (g>>1)<<4 | b>>1)
+            struct.pack_into("<H", image, offset + 2*i, word)
+    start = len(image) - 1048576 + 6541*128
+    if any(image[start:start+128]):
+        raise ValueError("EMPTY_SP tile occupied")
+    for i, pixel in enumerate(pixels):
+        x, y = i%16, i//16
+        slot = colours.index(pixel) + 7
+        pos = start + (64 if x < 8 else 0) + 4*y
+        for bit, plane in enumerate((0, 2, 1, 3)):
+            if slot & (1 << bit):
+                image[pos+plane] |= 1 << (x & 7)
+
+
 def sink_frames(image):
     """Ten 50 ms phases using the campaign's existing drain and water tiles."""
     base = len(image) - 1048576
@@ -201,7 +232,8 @@ def art(image):
             )
 
 
-def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=False):
+def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=False, rooms=False):
+    nature = nature or rooms
     sewers = sewers or nature
     image = bytearray(rom.read_bytes())
     if hashlib.sha256(image).hexdigest() != BASE:
@@ -250,6 +282,7 @@ def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=Fal
             raise ValueError("Classic engine mismatch")
         code = assemble(
             "-DCAMPAIGN207=1", *(["-DSEWERS207=1"] if sewers else []),
+            *(["-DROOMS207=1"] if rooms else []),
             *(["-DNATURE207=1"] if nature else []),
             *(["-DSINK207=1"] if nature and not matrix else []),
             *(["-DMATRIX207=1", f"-DBASE207={base}"] if matrix else [])
@@ -271,6 +304,8 @@ def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=Fal
             title(image)
             if nature:
                 sink_frames(image)
+            if rooms:
+                special_ground(image)
         with output.open("xb") as f:
             f.write(image)
         print("M207", len(main), len(atlas), hashlib.sha256(image).hexdigest())
@@ -284,6 +319,7 @@ if __name__ == "__main__":
     cli.add_argument("--base", type=int, default=0, help="first seed in diagnostic")
     cli.add_argument("--sewers", action="store_true", help="SewerLevel decoration on depths 1-4")
     cli.add_argument("--nature", action="store_true", help="sewer water and grass on layout 12")
+    cli.add_argument("--rooms", action="store_true")
     args = cli.parse_args()
     if not 0 <= args.base <= 65535 or (args.base and not args.matrix):
         cli.error("Invalid starting seed")

@@ -33,6 +33,12 @@
         }
         for(int p=0;p<1024;p++){
             int t=level.map[p];
+            if((roles[p]&255)==142) {
+                if(before[p]!=14 || raw[p]!=1) throw new IOException("invalid deck "+seed+"/"+depth+"/"+p);
+                continue;
+            }
+            if((roles[p]&255)==143) t=Terrain.HIGH_GRASS;
+            if((roles[p]&255)==191) t=Terrain.WATER;
             if(roles[p]==12) t=Terrain.WATER;
             if(roles[p]==13) t=Terrain.HIGH_GRASS;
             if(t==Terrain.WALL) {

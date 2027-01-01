@@ -58,7 +58,7 @@ matrix() {
     local profile=()
     if [[ $variant == nature ]]; then
         rom="$B/nature-matrix.neo"
-        profile=(--nature)
+        profile=(--rooms)
     fi
     if (( base )); then
         rom="$B/matrix-$base.neo"
@@ -115,6 +115,10 @@ if [[ $variant == nature ]]; then
     if [[ -n ${SEWER_ZIP:-} ]]; then
         python3 -IBu "$root/tools/parity/sewer_reference.py" "$SEWER_ZIP" "$out" \
             --nature --count "$seeds" | tee "$out/sewer-java.log"
+        if [[ -n ${SEWER_ENGINE:-} ]]; then
+            python3 -IBu "$root/tools/parity/sewer_rooms.py" "$SEWER_ZIP" "$SEWER_ENGINE" \
+                --live "$out" --count "$seeds" | tee "$out/rooms-java.log"
+        fi
     fi
 fi
 echo "OK $level"
