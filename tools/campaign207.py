@@ -232,9 +232,7 @@ def art(image):
             )
 
 
-def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=False, rooms=False):
-    nature = nature or rooms
-    sewers = sewers or nature
+def build(assembler, rom, output, matrix=False, base=0, nature=False):
     image = bytearray(rom.read_bytes())
     if hashlib.sha256(image).hexdigest() != BASE:
         raise ValueError("Original M206 campaign cartridge required")
@@ -281,8 +279,7 @@ def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=Fal
         if assemble() != original:
             raise ValueError("Classic engine mismatch")
         code = assemble(
-            "-DCAMPAIGN207=1", *(["-DSEWERS207=1"] if sewers else []),
-            *(["-DROOMS207=1"] if rooms else []),
+            "-DCAMPAIGN207=1",
             *(["-DNATURE207=1"] if nature else []),
             *(["-DSINK207=1"] if nature and not matrix else []),
             *(["-DMATRIX207=1", f"-DBASE207={base}"] if matrix else [])
@@ -296,15 +293,14 @@ def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=Fal
         image[start : start + len(main)] = swap(main)
         image[4096 + 0x80000 : 4096 + 0x80000 + len(atlas)] = swap(atlas)
         image[44:77] = (b"PD M207 MATRIX" if matrix else b"PD M207 CAMPAIGN").ljust(33, b"\0")
-        if sewers and not matrix:
-            image[44:77] = (b"PD M207 NATURE" if nature else b"PD M207 SEWERS").ljust(33, b"\0")
+        if nature and not matrix:
+            image[44:77] = b"PD M207 NATURE".ljust(33, b"\0")
         art(image)
         # The diagnostic image never displays the title.
         if not matrix:
             title(image)
             if nature:
                 sink_frames(image)
-            if rooms:
                 special_ground(image)
         with output.open("xb") as f:
             f.write(image)
@@ -317,9 +313,7 @@ if __name__ == "__main__":
         cli.add_argument(key, type=Path)
     cli.add_argument("--matrix", action="store_true", help="diagnostic cartridge only")
     cli.add_argument("--base", type=int, default=0, help="first seed in diagnostic")
-    cli.add_argument("--sewers", action="store_true", help="SewerLevel decoration on depths 1-4")
-    cli.add_argument("--nature", action="store_true", help="sewer water and grass on layout 12")
-    cli.add_argument("--rooms", action="store_true")
+    cli.add_argument("--nature", action="store_true", help="M207-Sewers campaign on layout 12")
     args = cli.parse_args()
     if not 0 <= args.base <= 65535 or (args.base and not args.matrix):
         cli.error("Invalid starting seed")

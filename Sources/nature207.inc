@@ -11,12 +11,8 @@ nature207:
  lea patchOff207,a2
  lea patchCur207,a3
  movea.l a3,a4
- ifd ROOMS207
  bsr.w roles207
  move.w #95,d7
- else
- moveq #63,d7
- endif
 .clear:
  clr.l (a4)+
  dbra d7,.clear
@@ -44,10 +40,8 @@ nature207:
  moveq #0,d5
 .water:
  move.b (a1,d5.w),d1
- ifd ROOMS207
  cmpi.b #191,d1
  beq.s .pool
- endif
  cmpi.b #12,d1
  beq.s .pool
  cmpi.b #4,d1
@@ -73,7 +67,6 @@ nature207:
  moveq #33,d5
 .grass:
  move.b (a1,d5.w),d1
- ifd ROOMS207
  cmpi.b #142,d1
  bne.s .high
  move.w d5,d0
@@ -86,7 +79,6 @@ nature207:
 .high:
  cmpi.b #143,d1
  beq.w .garden
- endif
  cmpi.b #13,d1
  beq.s .garden
  cmpi.b #4,d1

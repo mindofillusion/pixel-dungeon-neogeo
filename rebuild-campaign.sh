@@ -50,10 +50,10 @@ rom=Pixel-Dungeon-M207-Campaign.neo
 if [[ $nature == yes ]]; then
     checks="$root/Validation/M207-Sewers"
     rom=Pixel-Dungeon-M207-Sewers.neo
-    build "$rom" --rooms
+    build "$rom" --nature
     (cd "$stage" && sha256sum -c "$checks/ROM-SHA256.txt")
     if [[ ${1:-} == --matrix ]]; then
-        build nature-matrix.neo --matrix --rooms
+        build nature-matrix.neo --matrix --nature
         (cd "$stage" && sha256sum -c "$checks/matrix.sha256")
     fi
 fi

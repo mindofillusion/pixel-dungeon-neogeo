@@ -61,7 +61,7 @@ matrix() {
     local profile=()
     if [[ $variant == nature ]]; then
         rom="$B/nature-matrix.neo"
-        profile=(--rooms)
+        profile=(--nature)
     fi
     if (( base )); then
         rom="$B/matrix-$base.neo"

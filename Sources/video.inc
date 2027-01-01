@@ -107,15 +107,13 @@ prepare:
  tst.b (a2,d5.w)
  beq.w .dark
  move.b (a3,d5.w),d0
- ifd SEWERS207
+ ifd NATURE207
  tst.w liveMap207
  beq.s .oldLook
  cmpi.w #4,depth
  bhi.s .oldLook
- ifd NATURE207
  cmpi.b #2,d0
  beq.s .sewer
- endif
  cmpi.b #1,d0
  beq.s .sewer
  cmpi.b #4,d0
@@ -242,7 +240,7 @@ prepare:
  btst d3,(a4,d2.w)
  beq.s .unknown
  move.b (a3,d5.w),d0
- ifd SEWERS207
+ ifd NATURE207
  tst.w liveMap207
  beq.s .unknown
  cmpi.w #4,depth
@@ -414,7 +412,7 @@ prepare:
  bne.s .dry44
  jsr collect44.l
 .dry44:
- ifd ROOMS207
+ ifd NATURE207
  cmpi.w #1,d0
  bne.s .normalFloor
  tst.w liveMap207
@@ -479,12 +477,11 @@ prepare:
  add.w #21,d2
  move.w d2,d0
  bra.w .put5
- ifd SEWERS207
+ ifd NATURE207
  ; Check both the current terrain and its initial variant. Never cover
  ; a newly placed object, a revealed passage or an inactive plate.
 sewerTile207:
  lea sewerPlane207,a6
- ifd NATURE207
  cmpi.b #12,layout34
  bne.s .classic
  cmpi.b #2,(a6,d5.w)
@@ -509,7 +506,6 @@ sewerTile207:
  moveq #17,d0
  rts
 .normal:
- endif
  cmpi.b #1,d0
  bne.s .wall
  cmpi.b #16,(a6,d5.w)

@@ -159,14 +159,10 @@ duelstart:
     dc.b "END207"
     org $80000
     include "integration207.inc"
-    ifd SEWERS207
-    include "sewers207.inc"
     ifd NATURE207
+    include "sewers207.inc"
     include "nature207.inc"
-    ifd ROOMS207
     include "rooms207.inc"
-    endif
-    endif
     endif
     ifd MATRIX207
     include "matrix207.inc"

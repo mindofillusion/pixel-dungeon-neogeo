@@ -48,7 +48,7 @@ def on_console(rom_is_new, phase):
     # Reuse the controller driver without executing its scenario dispatcher.
     routes = (HERE / "route207.py").read_text().split('if "attract" in sys.argv:')[0]
     exec(routes, globals())
-    assert (NATURE or cart[44:77].startswith(b"PD M207 SEWERS")) == rom_is_new
+    assert NATURE == rom_is_new
     if phase.removesuffix("-resume") in VISITS:
         visit(phase.removesuffix("-resume"), phase.endswith("-resume"))
         return
@@ -138,12 +138,9 @@ def compare(bench, bios, old, new, out):
     out.mkdir()
     for system in ("aes", "mvs"):
         cases = {"forward": (("create", False), ("load", True), ("return", False))}
-        if new.read_bytes()[44:77].startswith(b"PD M207 NATURE"):
-            cases["fresh"] = (("create", True), ("reject", False), ("resume", True))
-            for name in VISITS:
-                cases[name] = ((name, True), (name + "-resume", True))
-        else:
-            cases["back"] = (("create", True), ("load", False), ("return", True))
+        cases["fresh"] = (("create", True), ("reject", False), ("resume", True))
+        for name in VISITS:
+            cases[name] = ((name, True), (name + "-resume", True))
         for label, phases in cases.items():
             folder = (out / (system + "-" + label)).resolve()
             folder.mkdir()

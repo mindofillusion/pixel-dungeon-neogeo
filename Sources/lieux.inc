@@ -3,7 +3,7 @@ garden62 equ campaign+50
 roots81 equ campaign+63
 spawn62:
  cmpi.b #3,layout34
- ifd ROOMS207
+ ifd NATURE207
  blo.w .end
  else
  blo.s .end
@@ -38,7 +38,7 @@ spawn62:
  move.w (a1)+,d2
  cmpi.b #1,(a0,d2.w)
  bne.s .next
- ifd ROOMS207
+ ifd NATURE207
  ; Before rendering, vision still holds the immutable room roles. Never
  ; regrow a tuft on an emptied pickup or spent trap during a cold load.
  cmpi.b #12,layout34
