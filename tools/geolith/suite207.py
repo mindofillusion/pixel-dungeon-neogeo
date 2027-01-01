@@ -20,7 +20,9 @@ def scenarios(mode):
         # Save after the RAM check at all five M62 garden exits.
         for i in range(128):
             seed = 512*i + ((131*i + 7) % 512)
-            hero = (i + i//4) % 4
+            # The warrior on 13653 runs out of healing at depth 19.
+            # Keep this seed and take the huntress through all five gardens.
+            hero = 3 if seed == 13653 else (i + i//4) % 4
             for system in ("aes", "mvs"):
                 yield system, f"gardens{seed}", [
                     f"{hero} gardens seed {seed}",
