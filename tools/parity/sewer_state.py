@@ -57,10 +57,42 @@ def restore(image, depth, raw):
     return bytes(out)
 
 
+# Alternative without changing door storage. The former sewer plot slots
+# cover bits 0..35. Floors 6..24 excluding bosses and the market keep bits
+# 36..170. Bits 171..183 have no corresponding harvestable region.
+KEEP = ((1 << 171) - 1) ^ ((1 << 36) - 1)
+DIRECT = 133
+
+
+def split_plots(old, widths, masks):
+    """Return two candidate fields, without touching any card image."""
+    if len(old) != 23 or any(n > 127 for n in widths) or sum(widths) > DIRECT:
+        raise ValueError("Plot budget")
+    _, cuts = unpack(pack(widths, masks))
+    fields = sum(n << (7*d) for d, n in enumerate(widths))
+    plots = int.from_bytes(old, "little") & KEEP
+    plots |= fields | ((cuts & 255) << 28) | ((cuts >> 120) << 171)
+    tail = (cuts >> 8) & ((1 << 112)-1)
+    return plots.to_bytes(23, "little"), tail.to_bytes(14, "little")
+
+
+def join_plots(plots, tail):
+    if len(plots) != 23 or len(tail) != 14:
+        raise ValueError("Plot field size")
+    word = int.from_bytes(plots, "little")
+    widths = tuple((word >> (7*d)) & 127 for d in range(4))
+    cuts = ((word >> 28) & 255) | (int.from_bytes(tail, "little") << 8) | ((word >> 171) << 120)
+    if sum(widths) > DIRECT or cuts >> sum(widths):
+        raise ValueError("Noncanonical plot fields")
+    return INDEX.pack(*widths) + cuts.to_bytes(SIZE - INDEX.size, "little")
+
+
 def check(directory, count):
     if count != 65536 and not 1 <= count <= 4096:
         raise ValueError("Expected 1..4096 or all 65536")
     example = ()
+    above120 = outside = maximum_width = 0
+    other = bytes([0xa5])*23
     largest = peak = total = over = doorpeak = combined = 0
     record = doors.RECORD
     dense = [doors.worst(n) for n in range(30)]
@@ -87,6 +119,10 @@ def check(directory, count):
             cells = sum(widths)
             total += cells
             over += cells > 112
+            above120 += cells > 120
+            maximum_width = max(maximum_width, *widths)
+            fits = cells <= DIRECT and max(widths) <= 127
+            outside += not fits
             if cells > largest:
                 largest, peak, example = cells, seed, widths
             combined = max(combined, payload + (cells+7)//8)
@@ -100,6 +136,11 @@ def check(directory, count):
                 if len(test) != 156 or doors.decode(test[:97]) != block:
                     raise ValueError(f"{seed}: door corruption")
                 image = test[-SIZE:]
+                if fits:
+                    plots, tail = split_plots(other, widths, masks)
+                    changed = int.from_bytes(plots, "little") ^ int.from_bytes(other, "little")
+                    if changed & KEEP or join_plots(plots, tail) != image:
+                        raise ValueError(f"{seed}: direct model mismatch")
                 for d in (4, 3, 2, 1):
                     raw = raws[d-1]
                     restored = restore(image, d, raw)
@@ -114,6 +155,8 @@ def check(directory, count):
     print("campaigns", count, "floors", 4*count, "initial_high_grass", total)
     print("max_bits", largest, "seed", peak, "per_floor", *example)
     print("seeds_above_112_bits", over)
+    print("max_single_floor", maximum_width, "above_120_bits", above120)
+    print("unchanged_doors_budget", DIRECT, "outside", outside, "round_trips", 3*(count-outside))
     print("max_door_payload", doorpeak, "max_joint_payload_excluding_indices_and_slow", combined)
     print("fixed_grass_budget_bits", BITS, "remaining_whole_bytes", (BITS-largest)//8)
     print("PASS host model only", count*12, "single-floor restores")

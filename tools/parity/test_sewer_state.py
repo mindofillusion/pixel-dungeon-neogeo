@@ -1,9 +1,32 @@
 """Bounds and independently regenerated floors for the host-only model."""
 import unittest
-from sewer_state import BITS, SIZE, pack, restore, unpack
+from sewer_state import BITS, SIZE, DIRECT, KEEP, pack, restore, unpack, split_plots, join_plots
 
 
 class SewerStateTests(unittest.TestCase):
+    def test_plots(self):
+        for old in (bytes(23), b"\xff"*23):
+            for i in range(DIRECT):
+                widths = (38, 41, 28, 26)
+                masks = tuple((1 << i) >> sum(widths[:d]) & ((1 << n)-1)
+                              for d, n in enumerate(widths))
+                plots, tail = split_plots(old, widths, masks)
+                self.assertEqual(len(plots), 23)
+                self.assertEqual(len(tail), 14)
+                self.assertEqual(int.from_bytes(plots, "little") & KEEP,
+                                 int.from_bytes(old, "little") & KEEP)
+                self.assertEqual(join_plots(plots, tail), pack(widths, masks))
+
+    def test_plot_limits(self):
+        for widths in [(128, 0, 0, 0), (100, 34, 0, 0)]:
+            with self.assertRaises(ValueError):
+                split_plots(bytes(23), widths, (0,)*4)
+        for plots, tail in [(bytes(22), bytes(14)), (bytes(23), bytes(13)),
+                            (bytes(22)+b"\x80", bytes(14)), (bytes(23), bytes(13)+b"\1"),
+                            (b"\xff"*23, bytes(14))]:
+            with self.assertRaises(ValueError):
+                join_plots(plots, tail)
+
     def test_limit(self):
         image = pack((0, 0, 0, BITS), (0, 0, 0, 1 << (BITS-1)))
         self.assertEqual(len(image), 57)
