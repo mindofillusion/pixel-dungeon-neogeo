@@ -1,6 +1,6 @@
 # M207 · Du plan de référence à la partie sauvegardée
 
-[Guide du jeu](../../Campaign.md) · [English overview](#english-overview) · [Générateur de référence](Network.md) · [Validation](../../Validation/M207-Campaign/README.md)
+[Guide du jeu](../../Campaign.md) · [Étude des égouts / Sewer review](Sewers.md) · [English overview](#english-overview) · [Générateur de référence](Network.md) · [Validation](../../Validation/M207-Campaign/README.md)
 
 La cartouche transpose les plans de l’Atlas dans la campagne. Elle reprend la logique de construction de certaines méthodes du [source de Watabou](https://github.com/watabou/pixel-dungeon/tree/ca458a28f053612973d5d6059dae5f6f2ca4fcb7), dans les conditions définies par les [traces Java](Network.md). Le jeu Android complet utilise d’autres tirages, notamment pendant la peinture des salles. Une graine Neo Geo est un identifiant local à sa version de générateur.
 

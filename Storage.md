@@ -32,11 +32,13 @@ python3 -B Sources/lire_carte.py --en save.mcr
 python3 -B tools/test_storage.py
 ```
 
+**Étude complémentaire / Design study.** La [compression par préfixes](tools/parity/DoorStorage.md) pourrait libérer 43 octets supplémentaires sous certaines conditions. La ROM publiée conserve 14 octets réservés. The proposed codec has not been implemented. Published 6/7 saves still require 14 zero bytes.
+
 ## Format historique M206 · Classic M206 format
 
-## Sauvegarde
+### Sauvegarde M206
 
-Une nouvelle campagne utilise M6. La lecture puis la sauvegarde d’une partie M5 conservent M5. Les anciennes ROM M201 ne savent pas lire M6. Garder une copie de la carte avant de changer de ROM. L’identifiant 684F reste le même. Une nouvelle sauvegarde remplace celle du même jeu sur la carte.
+Une nouvelle campagne M206 utilise M6. La lecture puis la sauvegarde d’une partie M5 conservent M5. Les anciennes ROM M201 ne savent pas lire M6. Garder une copie de la carte avant de changer de ROM. L’identifiant 684F reste le même. Une nouvelle sauvegarde remplace celle du même jeu sur la carte.
 
 La campagne active conserve les fiches de 20 octets, pour éviter de modifier tous les accès de jeu. Sa paire de versions vaut 6/5 en mémoire. Les copies manuelle, automatique et sur carte portent 6/6. Leur CRC IEEE sur 832 octets exclut le champ 56 à 59. Le lecteur vérifie le CRC avant toute expansion, décompacte la zone de lecture du dernier étage au premier et recalcule le CRC de travail. Les validateurs de jeu s’appliquent avant remplacement de la partie. Le titre occupe 20 octets, les versions sont deux mots en grand-boutiste aux décalages 24 et 26.
 
@@ -60,9 +62,9 @@ Les coordonnées occupent déjà 10 bits sur une grille de 32 × 32. Le codec co
 
 Sur une carte vide de 27 blocs utiles, deux images de 13 blocs tiennent simultanément. Le jeu exige 13 blocs libres avant écriture puis relit la carte. Cela ne garantit pas une transaction atomique du BIOS. La partie active et les trois zones de copie ou relecture restent à 4 × 832 octets hors alignement. La copie locale de fiche sur la pile du codec utilise au plus 20 octets de données. Le maximum de pile de l’ensemble du jeu reste à instrumenter.
 
-## Compatibility
+### M206 compatibility
 
-Fresh campaigns use PD68 M6. Existing M5 runs retain their original format on save. M201 cannot read M6. Back up your card first, as the same game identifier replaces the previous save. No card is required to play or to resume within the current session.
+Fresh M206 campaigns use PD68 M6. Existing M5 runs retain their original format on save. M201 cannot read M6. Back up your card first, as the same game identifier replaces the previous save. No card is required to play or to resume within the current session.
 
 The game uses 20-byte expanded records internally (version pair 6/5), packing them into 14 bytes for both RAM snapshots and the optional card (6/6). The size remains 832 bytes with 156 bytes reserved. The on-card CRC is checked before decoding in the staging area. Gameplay validation is performed before the active session is replaced. Eight-bit HP is still a limit. Two full images fit an otherwise empty card. The BIOS does not guarantee atomic replacement.
 
@@ -79,7 +81,11 @@ Le test hôte exerce les 262 144 couples position/PV dans les quatre emplacement
 
 The host suite covers all position and HP pairs per slot, codec flags, full synthetic runs, legacy cards, reserved bytes and CRC rejection. Geolith tests compare the console output with the independent Python encoder. Corruption tests only alter simulated card data.
 
-## M207 · Budget expérimental des accès / Door state experiment
+## Atlas M207 · Budget expérimental des accès / Door state experiment
+
+Cette expérience précède l’intégration jouable. La [campagne publiée](Campaign.md) utilise vingt fiches de sept octets, un débordement dans les drapeaux et un compteur de chute. L’expérience ci-dessous emploie d’autres champs et d’autres longueurs.
+
+This experiment predates the playable campaign. Its simulated records differ from the published 6/7 format described at the top of this page.
 
 La [simulation Python](tools/parity/access_budget.py) rejoue les liens dans l’ordre de génération. Deux bits décrivent une porte ordinaire, secrète ou verrouillée (état initial, fermée après découverte ou déverrouillage, ouverte, détruite). Une barricade ou une bibliothèque prend un bit. Un bit supplémentaire par serrure ou barricade représente le ramassage de l’objet d’accès, clé de fosse comprise. Les liens fusionnés ou libres ne prennent aucun bit. Une partie ne contient ici que les 20 étages étudiés par l’Atlas.
 
@@ -91,6 +97,6 @@ La [simulation Python](tools/parity/access_budget.py) rejoue les liens dans l’
 
 L’index commence par le premier étage dans le demi-octet haut. Une longueur vaut de 0 à 8 octets. L’ordre suit les profondeurs de l’Atlas, sans les arènes. La somme des longueurs précédentes donne la position de la fiche. Pour interpréter ses bits, il reste nécessaire de régénérer les liens, avec la bonne version du générateur et l’ordre des salles spéciales. La simulation vérifie la relecture en sens inverse, les tailles et le remplissage nul. Elle ne mesure ni le temps de régénération ni la place nécessaire aux états intermédiaires.
 
-Il resterait **57 octets sur 156** pour d’autres besoins. La mesure exclut inventaire, clés transportées, objets déplacés, terrain, acteurs et étages absents. Aucune ROM ne lit ces données. M6 continue à exiger 156 octets nuls. Toute intégration demandera un format versionné et des essais de migration.
+Il resterait **57 octets sur 156** pour d’autres besoins. La mesure exclut inventaire, clés transportées, objets déplacés, terrain, acteurs et étages absents. Aucune ROM ne lit ces données expérimentales. Le format 6/6 de M206 continue à exiger 156 octets nuls. Toute intégration demandera un format versionné et des essais de migration.
 
-The [host experiment](Validation/M207/access_budget.txt) models door states and pickup flags across the 20 Atlas floors. Fixed slots take 140 bytes. A ten-byte length index and at most 89 payload bytes leave 57 bytes of the M6 reserve. This excludes carried items, actor changes, terrain and generator checkpoints. Both layouts round-trip in reverse floor order for every seed. M6 still requires zero padding. Neither layout is written to RAM snapshots or cards.
+The [host experiment](Validation/M207/access_budget.txt) models door states and pickup flags across the 20 Atlas floors. Fixed slots take 140 bytes. A ten-byte length index and at most 89 payload bytes leave 57 bytes of the M6 reserve. This excludes carried items, actor changes, terrain and generator checkpoints. Both layouts round-trip in reverse floor order for every seed. The M206 6/6 format still requires 156 zero bytes. Neither layout is written to RAM snapshots or cards.

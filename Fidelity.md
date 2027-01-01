@@ -1,6 +1,6 @@
 # M202 à M207 · Rapprochement de Pixel Dungeon
 
-[Accueil](README.md) · [English summary](#english-summary) · [Plan de travail](ROADMAP.md) · [Contrats Java](tools/parity/README.md) · [Validation](Validation/M206/README.md)
+[Accueil](README.md) · [English summary](#english-summary) · [Plan de travail](ROADMAP.md) · [Contrats Java](tools/parity/README.md) · [Validation M207](Validation/M207-Campaign/README.md) · [Validation M206](Validation/M206/README.md)
 
 **M206 est une préversion de développement.** Elle conserve la campagne complète de la M201. Les numéros M202 à M206 indiquent les sujets abordés. Les conditions de sortie de ces cinq jalons restent partiellement ouvertes. Pour comparer le comportement à la M201, choisir la même graine et démarrer une partie neuve dans chaque ROM. Charger une carte M5 dans M206 réactive les anciennes règles de cette campagne.
 
@@ -44,6 +44,14 @@ Suivre [UPSTREAM.md](UPSTREAM.md) depuis une copie propre. Examiner d’abord le
 
 Conserver l’ancienne référence et faire valider les nouvelles signatures avant d’autoriser un autre ZIP dans [oracle.py](tools/oracle.py). Comparer les lignes de trace qui changent puis reproduire chaque changement sur le 68000 et dans une partie jouable. La ROM de diagnostic et les ROM de diffusion sont séparées. Toute modification du format ou de la génération doit être testée à partir des cartes antérieures, avec relecture et réécriture, et à partir d’une partie neuve.
 
+## Études après publication de la campagne
+
+La lecture du code de Watabou a permis de préciser trois écarts. Ces études n’ajoutent aucune fonctionnalité à la ROM.
+
+- [Salles standard des égouts](tools/parity/Sewers.md). L’eau de certaines salles peut former des colonnes. La référence construit des nappes et protège les sols spéciaux des ponts.
+- [Pièges et brûlures](tools/parity/Traps.md). Une plaque inactive, un foyer qui se propage et un personnage en feu ont des états distincts. La campagne utilise un compteur simplifié.
+- [Capacité des sauvegardes](tools/parity/DoorStorage.md). Le format 6/7 garde 14 octets réservés. Une compression des portes pourrait porter la marge à 57 octets si la borne issue de l’Atlas se confirme en campagne.
+
 ## English summary
 
 **M206 is a development preview.** The 26-floor campaign is playable. The first five fidelity milestones are in progress. Start a fresh run for M6 rules. Loading an M5 card keeps its old rules and its on-disk version. Keep a backup before saving since both formats use the same game identifier. M201 cannot read M6.
@@ -53,3 +61,5 @@ The port now tracks half-turn movement for crabs and bats and half-turn attacks 
 The [comparison bench](tools/parity/README.md) covers individual rules with controlled inputs. It does not simulate the entire Android application. Changes to the [upstream archive](UPSTREAM.md) must be reviewed before updating the independently pinned Java fixture. The next steps are a more general scheduler, object identities, terrain effects and constrained procedural generation. See [save compatibility](Storage.md), [controls](Playing.md) and [validation](Validation/M206/README.md).
 
 The separate [M207 Atlas](Atlas.en.md) covers 20 walkable layouts per seed. [M207 Campaign](Campaign.en.md) integrates these layouts for new runs. Classic saves retain the old maps. See the [campaign tests](Validation/M207-Campaign/README.md) for what was compared. [Diagnostics](tools/parity/Network.md) also measure access policies and persistence costs on otherwise empty floors.
+
+Post-release source reviews cover [standard sewer rooms](tools/parity/Sewers.md#english-summary), [traps and fire](tools/parity/Traps.md#english-summary) and [a possible save format](tools/parity/DoorStorage.md#english-summary). The published ROM still uses 6/7 with 14 reserved bytes. The larger capacity is a design estimate.

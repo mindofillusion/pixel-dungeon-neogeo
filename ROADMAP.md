@@ -4,17 +4,17 @@
 
 ## M202 à M212 · Fidélité à Watabou
 
-**Prochaine étape M207.** Comparer les salles standard des égouts après décoration et mesurer la place nécessaire pour en conserver les transformations. Traiter ensuite les salles spéciales, les variantes de boutique et les chutes. Vérifier la compatibilité des cartes 6/7 avant de changer la numérotation des seuils. Les 1 703 936 couples graine et étage par BIOS mesurent la génération initiale. La reprise reste vérifiée sur des parcours ciblés.
+**Prochaine étape M207.** L’[analyse des salles standard des égouts](tools/parity/Sewers.md) détaille les six variantes de Watabou et les 14 octets réservés dans la sauvegarde. Commencer par les murs et les dalles décorés à collision inchangée. Comparer ensuite les étapes de peinture et mesurer le cumul des cases modifiables sur les quatre étages d’une même graine. Traiter ensuite les salles spéciales, les variantes de boutique et les chutes. Vérifier la compatibilité des cartes 6/7 avant de changer la numérotation des seuils. Les 1 703 936 couples graine et étage par BIOS mesurent la génération initiale. La reprise reste vérifiée sur des parcours ciblés.
 
 La [campagne M207](Campaign.md) reprend les cinq premiers jalons de [M206](Fidelity.md) et intègre le générateur. La fidélité de la génération reste en cours. Les numéros indiquent les sujets en cours. Les critères ci-dessous guident la suite. Les anciens jalons et leurs bilans restent consultables plus bas.
 
 | Jalon | État dans la préversion | Vérification encore attendue |
 |---|---|---|
 | M202 · Référence | ZIP épinglé, routage complet, 1 593 comparaisons par BIOS | Étendre les séquences à plusieurs acteurs et confronter une nouvelle archive |
-| M203 · Mémoire | 156 octets réservés dans les copies M6, lecture et écriture M5 | Borner les objets, les piles et le terrain dynamique dans une partie maximale |
+| M203 · Mémoire | Lecture et écriture M5, 156 octets réservés en 6/6 et 14 en 6/7. [Étude de compression](tools/parity/DoorStorage.md) | Borner les objets, les piles et le terrain dynamique dans une partie maximale |
 | M204 · Temps | Demi-tours de trois espèces, deux flux de combat, reprise sur 1 000 attentes | Coûts de toutes les actions, arbitrage des égalités, reprise en plein combat mixte |
 | M205 · Combat | Précision, esquive, protection au contact et six pertes consultables | Tir, dégâts bruts, progression, équipement et gardiens à rapprocher ensemble |
-| M206 · Survie | Poison par profondeur, brûlure simultanée et rinçage | Huit familles de pièges, résistance, feu, gaz, eau, vol et repos |
+| M206 · Survie | Poison par profondeur, brûlure simultanée et rinçage | [Huit familles de pièges](tools/parity/Traps.md), résistance, feu, gaz, eau, vol et repos |
 | M207 · Génération | [Campagne](Campaign.md) sur 26 étages. Vingt plans générés, portes, chutes, objets, reprise 6/7 et [mesures](Validation/M207-Campaign/README.md) | Reprendre les peintres de salles, l’ordre des tirages, les conditions des quêtes, les arènes et le temple. Étendre les reprises à des états de jeu plus variés |
 | M208 · Créatures | À venir | Tables pondérées, sommeil, fuite, réapparition et saturation des emplacements |
 | M209 · Objets et héros | À venir | Objets distincts, sac plein, identification, dépôt, achats, ventes, classes et voies |

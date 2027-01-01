@@ -10,6 +10,19 @@ Régénère les traces avec le ZIP de référence et les classes épinglées, pu
 
 Use the **M207 Campaign** group to route a new upstream archive to the relevant files. Changes to room painters, keys, falls or fire may alter random draw order or saved threshold semantics. Preserve 6/7 fixtures. Keep existing layouts readable or ship a tested migration. Regenerate reference traces, review differences before replacing expected hashes and rerun the boundary cases.
 
+### Relire les écarts connus après remplacement du ZIP
+
+Ces points d’entrée complètent les groupes du rapport. Les études décrivent le code de référence et les limites observées dans le portage. Elles ne modifient pas les fichiers attendus par le banc.
+
+| Si le rapport mentionne… | Examiner en priorité | Question de compatibilité |
+|---|---|---|
+| M207 Campaign, M207 Atlas, Terrain and fog | [Ordre des peintres, nappes et sols spéciaux](tools/parity/Sewers.md) | La modification change-t-elle les appels aléatoires, les cases admissibles ou la visibilité, même à géométrie normalisée identique ? |
+| Pressure plates, Character, Enemies | [Découverte, déplacement et activation](tools/parity/Traps.md) | Un monstre, un héros en vol ou un objet déposé déclenche-t-il encore les mêmes plaques ? |
+| Environment, Actor scheduling | [Feu, brûlure et gaz](tools/parity/Traps.md#ordre-des-effets) | La durée d’un foyer, le moment des dégâts ou les valeurs d’amorçage ont-ils changé ? |
+| M207 Campaign, modifications de liens ou de clés | [Budget des portes](tools/parity/DoorStorage.md) | Chaque seuil conserve-t-il sa position dans le flux et les deux bits ont-ils toujours le même sens ? |
+
+When reviewing a new ZIP, follow the groups above to the [sewer](tools/parity/Sewers.md#english-summary), [hazard](tools/parity/Traps.md#english-summary) and [save capacity](tools/parity/DoorStorage.md#english-summary) notes. A matching normalized map does not prove that draw order, visibility, trap activation or save fields are unchanged. Revisit these assumptions only where the change and its dependencies warrant it.
+
 ## Atlas M207 · Dépendance séparée / Separate dependency
 
 Le moteur externe [PD-classes](https://github.com/watabou/PD-classes/tree/c0b690a4163020963e70a58a7d4f27965dc8f134) n’est pas contenu dans le ZIP du jeu. Les trois fichiers Graph, Rect et Random sont contrôlés par leur SHA-256 dans [network.py](tools/parity/network.py). Conserver les fins de ligne LF. La révision décrit le profil de référence retenu, sans garantie qu’il s’agisse du moteur exact de chaque APK.

@@ -2,6 +2,8 @@
 
 [Retour au suivi des sources](../../UPSTREAM.md) · [Geolith](../../GEOLITH.md)
 
+[M207 · Campagne / Campaign](Campaign.md) · [Égouts / Sewers](Sewers.md) · [Pièges / Traps](Traps.md) · [Stockage / Save design](DoorStorage.md)
+
 [M207 · Connexions, plans, accès et parcours / Routes, floor plans, access and exploration](Network.md)
 
 [Prototype M207 · Graphe des salles / Room partition and adjacency](Rooms.md)

@@ -85,6 +85,14 @@ Les images proviennent des scénarios de la ROM jouable finale. Le guerrier de g
 
 **Dépendance de compilation.** L’URL courante de VASM a changé de contenu pendant la validation. Le contrôle a refusé la nouvelle archive. Les [scripts](../../BUILD.md) utilisent désormais une copie intégrale de VASM 2.0f de même empreinte que celle du banc. Le contrôle local après cette modification reproduit les trois ROM M206, la campagne, l’Atlas et ses six diagnostics. Les 92 scénarios étendus et les 16 cas limites repassent avec les mêmes nombres de démarrages et d’images.
 
+## Vérification de la publication
+
+Le [tag M207-Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Campaign) désigne le commit `74717da4fb6c35d4133a93480818897f1582d4b0`. La ROM et l’archive de l’assembleur retéléchargées depuis GitHub ont les empreintes du manifeste publié et sont identiques octet par octet aux fichiers du banc. Le SER5 a chargé la ROM téléchargée et réussi les 10 cas rapides en 12 démarrages. Cette sélection recoupe la série étendue.
+
+Un clone local propre du tag a exécuté `bash test-campaign.sh "$BIOS" --quick`, sans fournir d’archive VASM, de ROM M206 ou de source Geolith en cache. Les empreintes de la campagne et de son diagnostic concordent. Les reconstructions séparées de l’Atlas avec ses diagnostics et des trois ROM de base M206 avec IR68 ont également réussi.
+
+The downloaded release matched the bench files byte for byte. SER5 passed all ten quick cases with the published ROM. A clean local checkout of the tag passed the quick command using public downloads and locally supplied BIOS files. These checks overlap with the larger suites.
+
 ## Limites
 
 Les tests s’appuient sur le cœur Geolith du banc public et sur des BIOS fournis localement. Aucune mesure sur console physique. Ces scénarios automatisés connaissent le plan pour choisir leurs actions. Ils ne mesurent ni la difficulté perçue ni la facilité avec laquelle un joueur trouve les passages secrets. Les plans sont comparés à une projection de méthodes Java sélectionnées. Une graine Android ne garantit pas la même partie.

@@ -1,6 +1,6 @@
 # Geolith · Campagne M207, Atlas et 311 scénarios M206
 
-[English instructions](#english-instructions) · [Résultats SER5 / SER5 results](Validation/M206/README.md) · [Accueil](README.md)
+[English instructions](#english-instructions) · [SER5 · M207](Validation/M207-Campaign/README.md) · [SER5 · M206](Validation/M206/README.md) · [Accueil](README.md)
 
 ## Campagne M207 · Campaign
 
