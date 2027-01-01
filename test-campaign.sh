@@ -30,6 +30,8 @@ P=$(sed -n 's/^Bench: //p' "$out/prepare.log")
 test -f "$P/input/bench.so"
 M206_ROMS="$P/input" bash "$root/rebuild-campaign.sh" --matrix | tee "$out/build.log"
 B=$(sed -n 's/^Campaign: //p' "$out/build.log")
+python3 -IBu "$root/tools/geolith/title207.py" "$P/input" "$bios" \
+    "$B/Pixel-Dungeon-M207-Campaign.neo" "$out/titles" | tee "$out/titles.log"
 python3 -IBu "$root/tools/geolith/suite207.py" "$P/input" "$bios" \
     "$B/Pixel-Dungeon-M207-Campaign.neo" "$out/routes" --mode "$mode" --jobs "$jobs" | tee "$out/routes.log"
 

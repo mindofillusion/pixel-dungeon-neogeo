@@ -33,6 +33,35 @@ def swap(data):
     return result
 
 
+def title(image):
+    """Update title170's baked M206 caption using the cartridge's own FIX font."""
+    import struct
+
+    def glyph(char, u, v):
+        start = 4096 + 1048576 + ord(char) * 32
+        return bool(image[start + (16, 24, 0, 8)[u // 2] + v] & (1 << (4 * (u & 1))))
+
+    for bank in (0x54000, 0x56000):
+        for hero in range(4):
+            panel = 4096 + bank + 1092 * hero
+            for v in range(7):
+                for u in range(1, 6):
+                    x, y = 202 + u, 44 + v
+                    cell = (x // 16 * 13 + y // 16) * 4
+                    tile = struct.unpack_from("<H", image, panel + cell)[0]
+                    addr = len(image) - 1048576 + tile * 128 + (y % 16) * 4
+                    bit = 1 << (x % 8)
+                    planes = (0, 2, 1, 3)
+                    pixel = sum(1 << i for i, p in enumerate(planes) if image[addr + p] & bit)
+                    ink = 15 if hero == 2 and y >= 48 else 7
+                    if pixel != (ink if glyph("6", u, v) else 1):
+                        raise ValueError("Unexpected title artwork")
+                    if glyph("6", u, v) != glyph("7", u, v):
+                        for i, p in enumerate(planes):
+                            if (ink ^ 1) & (1 << i):
+                                image[addr + p] ^= bit
+
+
 def art(image):
     """Use Watabou's LOCKED_DOOR (tile 10) from each supplied biome."""
     from PIL import Image
@@ -190,6 +219,9 @@ def build(assembler, rom, output, matrix=False, base=0):
         image[4096 + 0x80000 : 4096 + 0x80000 + len(atlas)] = swap(atlas)
         image[44:77] = (b"PD M207 MATRIX" if matrix else b"PD M207 CAMPAIGN").ljust(33, b"\0")
         art(image)
+        # The diagnostic image never displays the title.
+        if not matrix:
+            title(image)
         with output.open("xb") as f:
             f.write(image)
         print("M207", len(main), len(atlas), hashlib.sha256(image).hexdigest())
