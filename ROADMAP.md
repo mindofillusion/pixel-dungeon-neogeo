@@ -4,7 +4,9 @@
 
 ## M202 à M212 · Fidélité à Watabou
 
-La [préversion M206](Fidelity.md) livre des améliorations des cinq premiers jalons de cette feuille de route. Les numéros indiquent les sujets en cours. Les critères ci-dessous guident la suite. Les anciens jalons et leurs bilans restent consultables plus bas.
+**Prochaine étape M207.** Comparer les salles standard des égouts après décoration et mesurer la place nécessaire pour en conserver les transformations. Traiter ensuite les salles spéciales, les variantes de boutique et les chutes. Vérifier la compatibilité des cartes 6/7 avant de changer la numérotation des seuils. Les 1 703 936 couples graine et étage par BIOS mesurent la génération initiale. La reprise reste vérifiée sur des parcours ciblés.
+
+La [campagne M207](Campaign.md) reprend les cinq premiers jalons de [M206](Fidelity.md) et intègre le générateur. La fidélité de la génération reste en cours. Les numéros indiquent les sujets en cours. Les critères ci-dessous guident la suite. Les anciens jalons et leurs bilans restent consultables plus bas.
 
 | Jalon | État dans la préversion | Vérification encore attendue |
 |---|---|---|
@@ -13,7 +15,7 @@ La [préversion M206](Fidelity.md) livre des améliorations des cinq premiers ja
 | M204 · Temps | Demi-tours de trois espèces, deux flux de combat, reprise sur 1 000 attentes | Coûts de toutes les actions, arbitrage des égalités, reprise en plein combat mixte |
 | M205 · Combat | Précision, esquive, protection au contact et six pertes consultables | Tir, dégâts bruts, progression, équipement et gardiens à rapprocher ensemble |
 | M206 · Survie | Poison par profondeur, brûlure simultanée et rinçage | Huit familles de pièges, résistance, feu, gaz, eau, vol et repos |
-| M207 · Génération | [Atlas séparé](Atlas.md) sur 20 étages, [connexions, rôles, tracé, accès et budget](tools/parity/Network.md) mesurés. Campagne M206 inchangée | Réunir décoration, chutes, objets, clés et secrets dans la campagne. Ajouter les cinq arènes et l’Amulette, puis vérifier les 1 703 936 couples graine et étage avec reprise |
+| M207 · Génération | [Campagne](Campaign.md) sur 26 étages. Vingt plans générés, portes, chutes, objets, reprise 6/7 et [mesures](Validation/M207-Campaign/README.md) | Reprendre les peintres de salles, l’ordre des tirages, les conditions des quêtes, les arènes et le temple. Étendre les reprises à des états de jeu plus variés |
 | M208 · Créatures | À venir | Tables pondérées, sommeil, fuite, réapparition et saturation des emplacements |
 | M209 · Objets et héros | À venir | Objets distincts, sac plein, identification, dépôt, achats, ventes, classes et voies |
 | M210 · Quêtes et arènes | À venir | Variantes des PNJ, reprise à chaque phase des gardiens et solutions de repli |

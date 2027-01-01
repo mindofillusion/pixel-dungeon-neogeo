@@ -1,6 +1,40 @@
-# M206 · Rejouer les 311 scénarios Geolith
+# Geolith · Campagne M207, Atlas et 311 scénarios M206
 
 [English instructions](#english-instructions) · [Résultats SER5 / SER5 results](Validation/M206/README.md) · [Accueil](README.md)
+
+## Campagne M207 · Campaign
+
+Installe les dépendances du banc public M206 ci-dessous et **python3-pil**. Le dossier BIOS doit contenir `aes.zip` et `neogeo.zip`. Les scripts isolent chaque partie dans un dossier temporaire. Tes cartes existantes restent hors du banc.
+
+Use the M206 bench dependencies below plus **python3-pil**. Supply your own `aes.zip` and `neogeo.zip` in the same directory. The scripts build the public core and the game and use temporary test cards.
+
+```bash
+bash test-campaign.sh /path/to/bios --quick
+bash test-campaign.sh /path/to/bios --full
+CAMPAIGN_JOBS=2 bash test-campaign.sh /path/to/bios --survey
+CAMPAIGN_JOBS=2 bash test-campaign.sh /path/to/bios --boundary
+CAMPAIGN_JOBS=4 bash test-campaign.sh /path/to/bios --exhaustive
+```
+
+| Mode | Scénarios / Cases | Plans examinés par BIOS / Floors per BIOS |
+|---|---|---|
+| `--quick` | 10 contrôles ciblés / focused checks | 16 × 26 |
+| `--full` | 28 dont les quatre classes / includes all four classes | 256 × 26 |
+| `--survey` | 92 dont 72 victoires / includes 72 victories | 1 024 × 26 |
+| `--boundary` | 16 sauvegardes et reprises sur la 29ᵉ porte / saves and cold boots on door 29 | 16 × 26 |
+| `--exhaustive` | Les 28 cas complets et toute la matrice / full suite and entire matrix | 65 536 × 26 |
+
+Les 16 comparaisons d’écran au titre sont comptées séparément. Chaque mode contrôle aussi la géométrie avec une ROM de diagnostic. Seuls les scénarios jouent à la manette. Les 311 tests historiques ciblent M206. Les variables de cache du banc M206 et `VASM_ARCHIVE` restent disponibles. `CAMPAIGN_JOBS` accepte 1 à 12 processus.
+
+The 16 title comparisons are separate. The playable ROM is driven by controller input. A diagnostic ROM generates fresh floors for structural checks. The 311 historical cases still target M206. The M206 cache variables and `VASM_ARCHIVE` are supported. Set `CAMPAIGN_JOBS` from 1 to 12.
+
+Pour ajouter la [comparaison avec Java](tools/parity/Campaign.md), passe le dossier `Reference` issu de `verify-atlas-reference.sh`. Prévois environ 1,75 Go supplémentaires pour les traces de la campagne. The optional Java comparison uses an existing reference directory and writes about 1.75 GB of extra traces.
+
+```bash
+CAMPAIGN_REFERENCE=/path/to/reference CAMPAIGN_JOBS=4 bash test-campaign.sh /path/to/bios --exhaustive
+```
+
+[Rapport de validation / Validation report](Validation/M207-Campaign/README.md)
 
 ## M207 · Atlas
 

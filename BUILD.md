@@ -1,6 +1,30 @@
-# Construire M206 sans kit privé · Build M206 without a private SDK
+# Construire M207 et M206 · Build M207 and M206
 
 [Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/M206/ROM-SHA256.txt)
+
+## Campagne M207 · Campaign cartridge
+
+Sur Debian 13 amd64, installe Bash, Python 3, **python3-pil**, curl, ca-certificates, coreutils, tar et gzip. La commande suivante télécharge l’archive Linux officielle de VASM et la ROM principale publique M206, vérifie les empreintes et écrit la ROM dans un dossier temporaire neuf.
+
+On Debian 13 amd64 install Bash, Python 3, **python3-pil**, curl, ca-certificates, coreutils, tar and gzip. The first command builds the game from the checked public M206 base. The second also builds the diagnostic cartridge. Each invocation prints a fresh output directory.
+
+```bash
+bash rebuild-campaign.sh
+bash rebuild-campaign.sh --matrix
+```
+
+Pour reconstruire aussi la base, suis les étapes Debian ci-dessous pour M206. Utilise le chemin imprimé à la ligne `Verified ROMs (m206)`. To rebuild the base too, follow the M206 steps below with full clones and pass the reported ROM directory to the campaign build.
+
+```bash
+bash rebuild-public.sh ../ir68 m206
+M206_ROMS=/path/to/rom VASM_ARCHIVE=/path/to/vasm.tar.gz bash rebuild-campaign.sh --matrix
+```
+
+Le [constructeur](tools/campaign207.py) retrouve les onze tables de données à partir des sources, exige une reconstruction à l’octet près du moteur classique puis active `CAMPAIGN207`. Le reste de la cartouche vient de la base vérifiée. Le script ajoute les graphismes et textes de campagne. Aucune modification du compilateur ou des bibliothèques IR68 n’est requise.
+
+The builder reconstructs the classic engine first and requires byte equality. It then assembles the new campaign, adds its artwork and strings, and retains the other verified cartridge components. No custom IR68 or private emulator core is required.
+
+[SHA-256](Validation/M207-Campaign/ROM-SHA256.txt) · [Architecture](tools/parity/Campaign.md) · [Tests](GEOLITH.md)
 
 ## Atlas M207 · ROM séparée / Separate cartridge
 

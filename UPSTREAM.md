@@ -2,6 +2,14 @@
 
 [Accueil](README.md) · [English workflow](#english-workflow) · [Banc de test](GEOLITH.md)
 
+## Campagne M207 · Campaign
+
+Pour une nouvelle archive, examine le groupe **M207 Campaign** dans [la table de correspondance](tools/upstream-map.json). Une modification de `RegularLevel`, des peintres de salles, des clés, des chutes ou des effets de feu peut changer l’ordre des tirages ou l’interprétation des deux bits par seuil. Conserve les témoins 6/7 avant de modifier cette convention. Si une graine change de sens, garde le générateur du format existant pour les reprises ou introduis une migration testée.
+
+Régénère les traces avec le ZIP de référence et les classes épinglées, puis compare les plans de campagne avec [la procédure complète](tools/parity/Campaign.md). Pour une mise à jour, examine les écarts avant de renouveler les empreintes. Vérifie aussi `--boundary` pour les huit graines où la sauvegarde dépasse 28 portes.
+
+Use the **M207 Campaign** group to route a new upstream archive to the relevant files. Changes to room painters, keys, falls or fire may alter random draw order or saved threshold semantics. Preserve 6/7 fixtures. Keep existing layouts readable or ship a tested migration. Regenerate reference traces, review differences before replacing expected hashes and rerun the boundary cases.
+
 ## Atlas M207 · Dépendance séparée / Separate dependency
 
 Le moteur externe [PD-classes](https://github.com/watabou/PD-classes/tree/c0b690a4163020963e70a58a7d4f27965dc8f134) n’est pas contenu dans le ZIP du jeu. Les trois fichiers Graph, Rect et Random sont contrôlés par leur SHA-256 dans [network.py](tools/parity/network.py). Conserver les fins de ligne LF. La révision décrit le profil de référence retenu, sans garantie qu’il s’agisse du moteur exact de chaque APK.

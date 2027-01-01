@@ -1,0 +1,24 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.725s
+
+OK
+OK aes 2 seeds 1589 steps 144 doors 20084 frames 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+OK mvs 2 seeds 1589 steps 144 doors 20089 frames 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+M207 Atlas OK --quick
+c943efe41bc691924d30d9d3d1ba83aaafa3799c310fa13ad768b5746c544eb7 bilan.txt
+c811ceca3ab3094363a387eb7d3b5e152785e0dd549ddde5d6265918c0fde9ee Runs.tsv
+5272ce5a44d5cc7063ddef4627f72b7181338697cb7a1041d24d2f089bfa16f9 captures.sha256
+1884 PNG
+M206 OK: 311 scenarios, 16 routes, 1884 PNG
+vasm.tar.gz: OK
+M207 52212 8568 dc75ec5358ef9a0d4648bdaa4769861acfd9193a87ebd52f79837392c2b88a13
+Pixel-Dungeon-M207-Campaign.neo: OK
+M207 52220 8832 49171282b8feac4b81b0c866331f9e2b91de2dbc43823e1148303bda7d21a86e
+matrix.neo: OK
+IDENTICAL

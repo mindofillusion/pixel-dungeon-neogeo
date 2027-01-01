@@ -1,6 +1,10 @@
-# Pixel Dungeon M206 • Guide de la manette Neo Geo
+# Pixel Dungeon M207 et M206 • Guide de la manette Neo Geo
 
 [Accueil](README.md) · **Français** · [English player guide](Playing.md) · [Cartes de test](Cartes/README.md)
+
+## [Démarrer une partie M207](Campaign.md)
+
+Utilise le [guide M207](Campaign.md) pour les nouveaux plans, la fouille, les clés, le feu liquide et les gouffres. Le stick et les boutons de base restent les mêmes. Les parcours pas à pas, les coordonnées et les conseils propres aux salles ci-dessous concernent la campagne M206 et les anciennes sauvegardes.
 
 Ces commandes concernent la campagne. Pour la cartouche d’exploration, voir le [guide de l’Atlas M207](Atlas.md).
 

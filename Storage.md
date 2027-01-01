@@ -1,6 +1,38 @@
-# PD68 M6 · Format compact / Compact layout
+# PD68 · Sauvegardes M207 et M206 / Campaign saves
 
 [Français](#sauvegarde) · [English](#compatibility) · [Codec 68000](Sources/compact203.inc) · [Python](Sources/compact203.py)
+
+## Campagne M207 · PD68 6/7
+
+**Conserve une copie de ta carte avant de démarrer.** M207 reprend le même identifiant de jeu et le même emplacement de carte. Une sauvegarde M5 ou 6/6 chargée garde son ancien générateur et son encodage. Une partie neuve M207 porte la valeur 11 à l’octet 169 et la paire 6/7 aux octets 24 à 27 sur carte, point manuel et point automatique. Les ROM précédentes refusent ce format.
+
+**Back up your card first.** The game ID and card slot are shared. M5 and 6/6 saves retain their old layout and encoding when loaded. New M207 runs use layout 11 at byte 169 and version pair 6/7 at bytes 24–27 on disk and in both RAM slots. Older ROMs cannot read those runs.
+
+| Octets inclus / Inclusive offsets | PD68 6/7 | Taille / Size |
+|---|---|---:|
+| 0–279 | En-tête et campagne / Header and common state | 280 |
+| 280–643 | 26 fiches compactes / 26 packed records | 364 |
+| 644–783 | 20 × 7 octets pour les portes / Door states | 140 |
+| 784–785 | Tours de ralentissement restants, 0 à 10 / Remaining slow turns, big endian | 2 |
+| 786–799 | Réserve vérifiée à zéro / Checked zero padding | 14 |
+| 800–831 | Exploration de l’étage courant / Current floor exploration | 32 |
+| **Total** | **13 blocs de 64 octets / 13 blocks of 64 bytes** | **832** |
+
+Pour les vingt étages procéduraux, en ordre croissant, chaque seuil utilise deux bits. Les 28 premiers occupent sept octets, en commençant par les bits de poids faible. Les seuils suivants utilisent les bits bas du mot de drapeaux de la fiche existante. Le maximum mesuré est de 29. Pour une porte ordinaire, le premier bit signale une porte ouverte et le second une porte visible et fermée. Zéro conserve un passage secret non découvert. Pour une serrure ou un obstacle inflammable, le premier bit indique que le passage est libre et le second que l’objet a été pris. Le nombre d’objets en main est recalculé par famille et par étage.
+
+Each of the twenty generated floors gets seven bytes in increasing depth order. Two bits per threshold cover the first 28, low bits first. Further pairs use the low bits of the existing floor flag word. The observed maximum is 29. Ordinary thresholds record open or visible-and-closed state, with zero retaining an undiscovered secret. Access barriers record removal and pickup separately. Held iron keys and liquid flame are derived per floor.
+
+La structure active en RAM reste en 6/5. Elle doit être accompagnée des 140 octets et du compteur de chute pour être complète. Le CRC des copies inclut l’extension. Le chargement passe par un tampon et vérifie le CRC, la version, les bornes, la réserve et les données de partie avant publication. Le cache des plans se reconstruit au chargement.
+
+Live 6/5 RAM requires the door extension and the slow counter alongside it. The saved CRC covers both. Loading validates the staged block before replacing live state. The map cache is reconstructed on load. See [compact203.py](Sources/compact203.py) for `pack_campaign` and `unpack_campaign`.
+
+```bash
+python3 -B Sources/lire_carte.py save.mcr
+python3 -B Sources/lire_carte.py --en save.mcr
+python3 -B tools/test_storage.py
+```
+
+## Format historique M206 · Classic M206 format
 
 ## Sauvegarde
 

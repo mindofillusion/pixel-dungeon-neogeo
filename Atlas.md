@@ -2,7 +2,7 @@
 
 [Accueil](README.md) · [English guide](Atlas.en.md) · [Télécharger la ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas) · [Essais sous Geolith](Validation/M207/README.md)
 
-**Pour jouer la campagne de 26 étages, choisis [M206](Jouer.md).** Cette seconde cartouche sert à tester la génération. Tu peux marcher, passer des portes, comparer deux étages et retrouver un plan à partir de sa graine. Les combats, les récompenses et les sauvegardes de la campagne sont désactivés.
+**Pour jouer la campagne de 26 étages, choisis [Campagne M207](Campaign.md).** Cette seconde cartouche sert à tester la génération. Tu peux marcher, passer des portes, comparer deux étages et retrouver un plan à partir de sa graine. Les combats, les récompenses et les sauvegardes de la campagne sont désactivés.
 
 ![Écran de sélection de la graine](Validation/M207/aes/aes-title.png) ![Plan du premier étage](Validation/M207/aes/aes-map-1.png)
 

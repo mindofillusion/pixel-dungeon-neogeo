@@ -1,8 +1,20 @@
-# Pixel Dungeon sur Neo Geo · M206
+# Pixel Dungeon sur Neo Geo · M207
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
-**Nouveau · [Atlas M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Explore à la manette les plans de 20 étages pour une graine de ton choix. Cette ROM expérimentale est séparée de la campagne M206. [Commandes et graines à essayer](Atlas.md) · [Mesures](Validation/M207/README.md)
+## [Campagne M207 · Préversion jouable](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)
+
+La [nouvelle campagne](Campaign.md) intègre les plans de l’Atlas aux combats, aux quêtes et à la sauvegarde. Pars du premier étage, affronte les cinq gardiens, prends l’Amulette au 26ᵉ puis remonte à la surface. Les vingt étages générés comprennent le marché. Les arènes et le temple conservent leurs plans M206.
+
+**[Télécharger la ROM M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · [Commandes et quatre graines à essayer](Campaign.md) · [Détails techniques](tools/parity/Campaign.md) · [Essais sous Geolith](Validation/M207-Campaign/README.md)
+
+![Choix du héros en M207](Validation/M207-Campaign/aes/aes-depart.png) ![Utiliser le feu liquide](Validation/M207-Campaign/aes/aes-fire.png)
+
+**Fais une copie de ta carte avant de jouer.** Commence une nouvelle partie pour voir les plans M207. Une sauvegarde M5 ou M6 reprend sur son ancien plan. Les anciennes ROM ne relisent pas les nouvelles parties. Le jeu reste en développement. La fidélité des salles, des objets et des créatures et les essais sur console restent à compléter.
+
+## Autres versions disponibles
+
+**[Atlas M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Explore à la manette les plans de 20 étages pour une graine de ton choix. Cette ROM expérimentale est séparée de la campagne M206. [Commandes et graines à essayer](Atlas.md) · [Mesures](Validation/M207/README.md)
 
 [Compiler sous Debian 13 sans kit privé](BUILD.md) · [Historique M200](Validation/Reconstruction-M200.md) · [Rejouer les 311 tests avec ses BIOS](GEOLITH.md)
 
@@ -10,7 +22,7 @@
 
 **M206 est une préversion de développement jouable de bout en bout.** Cette adaptation non officielle de Pixel Dungeon pour Neo Geo AES et MVS est réalisée avec IR68. Choisis l’un des quatre héros, descends les 26 étages, combats les cinq gardiens, récupère l’Amulette et remonte à la surface.
 
-**Pour commencer, télécharge [Pixel-Dungeon-M206.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Pour recompiler le jeu, utiliser les deux clones Git complets.
+**Pour la campagne précédente, télécharge [Pixel-Dungeon-M206.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo)** et consulte le [guide illustré](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/main/Jouer.md). Pour recompiler le jeu, utiliser les deux clones Git complets.
 
 **Nouveautés M206** · En partie neuve, les coups au contact peuvent rater, l’armure peut absorber le coup entier et le poison dépend de la profondeur. Les crabes et les chauves-souris se déplacent par demi-tours. Le moine peut frapper deux fois. Pour consulter les six dernières pertes de PV, maintiens **B**, relâche, puis appuie sur **D** et sur **A**. Sur borne payante, confirme uniquement depuis les missions. Si tu vois « FIN DU CREDIT », annule avec **B**. Consulte [les correspondances avec Watabou et les écarts restants](Fidelity.md).
 

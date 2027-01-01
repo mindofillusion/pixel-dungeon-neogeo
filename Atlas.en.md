@@ -2,7 +2,7 @@
 
 [Home](README.en.md) · [Guide français](Atlas.md) · [Download the ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas) · [Geolith results](Validation/M207/README.md)
 
-**For the 26-floor campaign, play [M206](Playing.md).** This separate cartridge lets you test the generator on foot. You can cross doors, compare floors and revisit a layout by entering its seed. Combat, loot and campaign saves are disabled.
+**For the 26-floor campaign, play [M207 Campaign](Campaign.en.md).** This separate cartridge lets you test the generator on foot. You can cross doors, compare floors and revisit a layout by entering its seed. Combat, loot and campaign saves are disabled.
 
 ![Seed selection](Validation/M207/mvs/mvs-title.png) ![First floor map](Validation/M207/mvs/mvs-map-1.png)
 

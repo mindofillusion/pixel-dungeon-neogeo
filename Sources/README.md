@@ -2,6 +2,8 @@
 
 [Accueil](../README.md) · [English home](../README.en.md) · [Guide FR](../Jouer.md) · [Guide EN](../Playing.md)
 
+[Campagne M207 / M207 campaign](../tools/parity/Campaign.md) · [Moteur 68000](integration207.inc) · [Constantes et emplacements](anchors207.inc) · [Diagnostic](matrix207.inc) · [Reconstruction](../rebuild-campaign.sh)
+
 Le jeu associe Rust et assembleur Motorola 68000. Pour reconstruire M201 sans kit privé, suivre le [guide Debian 13](../BUILD.md). Pour jouer, télécharge directement une ROM.
 
 The game combines Rust and Motorola 68000 assembly. Follow the [Debian 13 build guide](../BUILD.md#english-instructions) to reproduce M201 without a private SDK. To play, download a ROM directly.

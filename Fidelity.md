@@ -32,11 +32,11 @@ La référence est l’archive originale de Watabou à la révision [ca458a2](ht
 - Le piège à poison pose `4 + profondeur // 2` tours. Chaque tour suivant retire `1 + tours_avant_décrément // 3` PV. À l’étage 2, cela donne 2, 2, 2, 1, 1. Le compteur peut atteindre 16 dans le format. L’essai à 16 utilise une carte synthétique avec CRC valide. Si une brûlure agit en même temps, le panneau cumule les dégâts et le journal conserve les événements séparés. D près de l’eau éteint le feu. L’ancienne formule M5 reste à quatre fois un PV.
 - La faim avance par dizaines, avec la cadence du voleur et les modificateurs Neo Geo. La famine reste déterministe. Le [test d’endurance](Sources/endurance206.py) compare les 832 octets après chacune des 1 000 attentes, y compris après deux retours sur carte. Le CRC est normalisé avant comparaison car une copie recalcule ce champ. Ce test ne couvre pas toutes les combinaisons de vitesse et de statuts.
 
-## M207 en laboratoire
+## M207 · De l’Atlas à la campagne
 
 L’[Atlas M207](Atlas.md) permet de parcourir les 20 plans ordinaires d’une graine. Le [premier prototype](tools/parity/Rooms.md) reste reproductible. La suite s’appuie sur les classes utilitaires de Watabou pour choisir les deux chemins, les boutiques et les salles spéciales. Une cartouche distincte contrôle les portes verrouillées ou cachées et les points de chute. Les [mesures](Validation/M207/README.md) séparent les essais de géométrie des parcours à la manette.
 
-La campagne continue d’utiliser ses plans précédents. Avant de basculer le générateur, il faudra stabiliser l’ordre des tirages avec les peintres de salles, décider de la reprise des anciennes graines, borner les modifications persistantes et rejouer les parcours avec les obstacles et les acteurs.
+La [campagne M207](Campaign.md) applique la projection aux nouvelles parties, avec portes, chutes et placement des acteurs. Les cartes M5 et M6 classiques gardent l’ancien plan. Les [contrôles](Validation/M207-Campaign/README.md) distinguent la géométrie des parties jouées. Les peintres de salles, l’ordre des tirages et la densité de population restent des écarts importants.
 
 ## Prochaine mise à jour de Watabou
 
@@ -52,4 +52,4 @@ The port now tracks half-turn movement for crabs and bats and half-turn attacks 
 
 The [comparison bench](tools/parity/README.md) covers individual rules with controlled inputs. It does not simulate the entire Android application. Changes to the [upstream archive](UPSTREAM.md) must be reviewed before updating the independently pinned Java fixture. The next steps are a more general scheduler, object identities, terrain effects and constrained procedural generation. See [save compatibility](Storage.md), [controls](Playing.md) and [validation](Validation/M206/README.md).
 
-The separate [M207 Atlas](Atlas.en.md) covers 20 walkable layouts per seed. The campaign still uses its previous generator. [Diagnostics](tools/parity/Network.md) also measure access policies and persistence costs on otherwise empty floors.
+The separate [M207 Atlas](Atlas.en.md) covers 20 walkable layouts per seed. [M207 Campaign](Campaign.en.md) integrates these layouts for new runs. Classic saves retain the old maps. See the [campaign tests](Validation/M207-Campaign/README.md) for what was compared. [Diagnostics](tools/parity/Network.md) also measure access policies and persistence costs on otherwise empty floors.

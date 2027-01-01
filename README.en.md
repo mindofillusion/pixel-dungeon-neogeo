@@ -1,8 +1,20 @@
-# Pixel Dungeon for Neo Geo · M206
+# Pixel Dungeon for Neo Geo · M207
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-**New · [M207 Atlas](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Pick a seed and walk the layouts of 20 floors. This experimental ROM is separate from the M206 campaign. [Controls and sample seeds](Atlas.en.md) · [Results](Validation/M207/README.md)
+## [M207 campaign · Playable preview](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)
+
+The [new campaign](Campaign.en.md) integrates Atlas maps with combat, quests and saving. Start on floor one, defeat all five guardians, retrieve the Amulet on floor 26 and return to the surface. The twenty generated maps include the market. The arenas and temple retain their M206 layouts.
+
+**[Download the M207 ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · [Controls and four seeds to try](Campaign.en.md) · [Technical notes](tools/parity/Campaign.md) · [Geolith tests](Validation/M207-Campaign/README.md)
+
+![Selecting a hero](Validation/M207-Campaign/aes/aes-depart.png) ![Using liquid flame](Validation/M207-Campaign/aes/aes-fire.png)
+
+**Back up your card first.** Start a fresh run for M207 layouts. M5 and M6 saves resume on their original maps. Older ROMs cannot read new runs. Development continues on room details, items, creatures and physical hardware testing.
+
+## Other available versions
+
+**[M207 Atlas](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Pick a seed and walk the layouts of 20 floors. This experimental ROM is separate from the M206 campaign. [Controls and sample seeds](Atlas.en.md) · [Results](Validation/M207/README.md)
 
 [Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 311 tests with your BIOS files](GEOLITH.md#english-instructions)
 
@@ -10,7 +22,7 @@
 
 **M206 is a playable development preview.** This unofficial IR68 adaptation of [Watabou’s Pixel Dungeon](https://github.com/watabou/pixel-dungeon) runs on the Neo Geo AES and MVS targets. Pick one of four heroes, descend 26 floors, defeat five bosses, claim the Amulet and make it back to the surface.
 
-**[Download the campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M206)
+**[Download the M206 campaign ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M206/Pixel-Dungeon-M206.neo)** · [All builds and checksums](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M206)
 
 ![The four heroes on the M206 title screen](Validation/M206/aes-guide-lang170-1.png)
 
