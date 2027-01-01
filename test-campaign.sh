@@ -40,9 +40,14 @@ matrix() {
         rom="$B/matrix-$base.neo"
         python3 -B "$root/tools/campaign207.py" "$B/vasmm68k_mot" "$B/base.neo" "$rom" --matrix --base "$base"
     fi
+    local trace=()
     for sys in aes mvs; do
+        trace=()
+        if [[ $sys == aes && -n ${CAMPAIGN_REFERENCE:-} && $count == 4096 ]]; then
+            trace=(--trace "$out/$base.bin")
+        fi
         python3 -IBu "$root/tools/geolith/matrix207.py" "$sys" "$rom" "$bios" "$P/input/bench.so" \
-            --base "$base" --count "$count" >"$out/$sys-$base.log"
+            --base "$base" --count "$count" "${trace[@]}" >"$out/$sys-$base.log"
         tail -2 "$out/$sys-$base.log"
     done
     cmp <(awk '/^aes / {print $2,$3,$NF}' "$out/aes-$base.log") \
@@ -52,6 +57,9 @@ if [[ $level == --exhaustive ]]; then
     export -f matrix
     export root bios out P B count
     seq 0 4096 61440 | xargs -P "$jobs" -n1 bash -c 'matrix "$1"' _
+    if [[ -n ${CAMPAIGN_REFERENCE:-} ]]; then
+        python3 -IBu "$root/tools/parity/compare_campaign.py" "$CAMPAIGN_REFERENCE" "$out" | tee "$out/reference.log"
+    fi
 else
     matrix 0
 fi

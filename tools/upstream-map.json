@@ -26,7 +26,8 @@
       "tools/campaign207.py",
       "tools/geolith/route207.py",
       "tools/geolith/suite207.py",
-      "tools/geolith/matrix207.py"
+      "tools/geolith/matrix207.py",
+      "tools/parity/compare_campaign.py"
     ],
     "checks": [
       "test-campaign.sh",

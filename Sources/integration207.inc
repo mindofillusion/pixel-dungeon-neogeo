@@ -367,6 +367,9 @@ thresholds207:
  bsr.w spanWall207
  bra.s .next
 .single:
+ ; Door.Type.TUNNEL wins over EMPTY at e.g. an altar entrance.
+ cmpi.b #13,d2
+ beq.s .empty
  cmpi.b #1,d2
  bne.s .actual
 .empty:
