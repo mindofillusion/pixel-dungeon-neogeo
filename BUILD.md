@@ -2,6 +2,17 @@
 
 [Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/M206/ROM-SHA256.txt)
 
+## VASM 2.0f · Archive de compilation / Build dependency
+
+Les trois scripts de reconstruction utilisent [l’archive Linux x86-64 de VASM 2.0f](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/vasmm68k_mot_linux.tar.gz), conservée sans modification avec son fichier `LICENSE` dans les fichiers de la préversion M207. Il s’agit d’un outil tiers de Volker Barthelmann et Frank Wille. Le lien courant de l’éditeur a changé de version pendant les essais du 1ᵉʳ janvier 2027. La nouvelle archive a été refusée avant extraction. Les trois scripts conservent le contrôle de l’empreinte historique.
+
+All three build scripts use the unmodified VASM 2.0f Linux x86-64 archive distributed separately with the M207 campaign release. The archive includes its original `LICENSE`. The rolling upstream URL changed on 1 January 2027. The exact previously verified archive remains pinned. To build older revisions, pass this file as `VASM_ARCHIVE`. Players only need the game ROM and their own BIOS.
+
+```bash
+curl -fL --proto '=https' --proto-redir '=https' 'https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/vasmm68k_mot_linux.tar.gz' -o vasmm68k_mot_linux.tar.gz
+echo 'd08bb418a5ac4607dc5135020b1cd246e2f5c5aee46a137a389511acb57555ae  vasmm68k_mot_linux.tar.gz' | sha256sum -c -
+```
+
 ## Campagne M207 · Campaign cartridge
 
 Sur Debian 13 amd64, installe Bash, Python 3, **python3-pil**, curl, ca-certificates, coreutils, tar et gzip. La commande suivante télécharge l’archive Linux officielle de VASM et la ROM principale publique M206, vérifie les empreintes et écrit la ROM dans un dossier temporaire neuf.
@@ -79,7 +90,7 @@ Chaque ROM de la version publiée mesure 3 411 968 octets. Le script contrôle l
 
 ### 3. Conserver une copie de VASM pour recompiler hors ligne
 
-Le [script Debian d’IR68](https://github.com/mindofillusion/ir68/blob/3e0e78d5a3563fae05b59db1b59747dff1e58b01/neogeo/tools/bootstrap_debian.sh) télécharge [VASM pour Linux x86_64](https://sun.hasenbraten.de/vasm/index.php?view=binrel) et contrôle le SHA-256 avant extraction. Le fichier d’origine et la licence se trouvent dans `sdk/vasm.tar.gz` et `sdk/LICENSE` à côté du répertoire rom. Archiver le fichier tar.gz intact. Une fois les paquets et l’historique Git disponibles, on peut réutiliser cette archive sans accès réseau.
+Le [script Debian d’IR68](https://github.com/mindofillusion/ir68/blob/3e0e78d5a3563fae05b59db1b59747dff1e58b01/neogeo/tools/bootstrap_debian.sh) reçoit l’archive de [VASM pour Linux x86_64](https://sun.hasenbraten.de/vasm/index.php?view=binrel) via `VASM_ARCHIVE` et contrôle le SHA-256 avant extraction. Le fichier d’origine et la licence se trouvent dans `sdk/vasm.tar.gz` et `sdk/LICENSE` à côté du répertoire rom. Archiver le fichier tar.gz intact. Une fois les paquets et l’historique Git disponibles, on peut réutiliser cette archive sans accès réseau.
 
 ```bash
 VASM_ARCHIVE="$HOME/archives/vasm.tar.gz" bash rebuild-public.sh ../ir68
@@ -130,6 +141,6 @@ Pour [rejouer les 311 essais](GEOLITH.md), fournir ses BIOS et lancer `bash test
 
 Use Debian 13 on x86_64 with an executable /tmp. Install the packages in step 1 as root. As an ordinary user, run the two full Git clones and the build command in step 2. No private kit, prebuilt Rust metadata, ROM download, BIOS or emulator is required. The script uses pinned Git objects and ignores local source edits. It builds and verifies the three release ROMs in a new temporary directory. Save the contents of the printed rom directory before /tmp is cleared.
 
-The only build-time download after installing dependencies and cloning the repositories is the publisher’s Linux VASM archive. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. The default `m206` mode uses Sources at HEAD. Use `m201` to build the previous candidate from bc7ad3b. Use `release` or `control` only for M200.
+The only build-time download after installing dependencies and cloning the repositories is the pinned Linux VASM archive above. The script verifies its SHA-256 before extraction. Keep the original sdk/vasm.tar.gz for offline use with VASM_ARCHIVE as shown in step 3. A changed upstream archive will fail verification. The optional `current` mode selects the newer audio queue from the comparison report. The default `m206` mode uses Sources at HEAD. Use `m201` to build the previous candidate from bc7ad3b. Use `release` or `control` only for M200.
 
 The M200 release build from fresh public clones matched all three published downloads byte for byte. The SER5 ran all 281 Geolith scenarios successfully, including 145 AES and 136 MVS scenarios. All 816 records from 16 full runs and the 1,834 screenshot hashes matched the original reference. The other two modes were checked against their expected hashes. The [public test runner](GEOLITH.md#english-instructions) builds Geolith and needs only your authorized BIOS files. Set M206_ROMS to check a local byte-identical release build.

@@ -18,7 +18,7 @@ base=https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download
 if [[ -n ${VASM_ARCHIVE:-} ]]; then
     cp -- "$VASM_ARCHIVE" "$stage/vasm.tar.gz"
 else
-    fetch https://sun.hasenbraten.de/vasm/bin/rel/vasmm68k_mot_linux.tar.gz "$stage/vasm.tar.gz"
+    fetch "$base/M207-Campaign/vasmm68k_mot_linux.tar.gz" "$stage/vasm.tar.gz"
 fi
 (
     cd "$stage"

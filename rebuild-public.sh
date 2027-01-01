@@ -38,6 +38,14 @@ if [[ $mode == control ]]; then
     git -C "$repo" show "$old:neogeo/port/ir68_audio/ym2610.asm" > "$B/neo/port/ir68_audio/ym2610.asm"
 fi
 git -C "$repo" show "$bootstrap:neogeo/tools/bootstrap_debian.sh" > "$B/bootstrap.sh"
+# The vendor's rolling URL changes between releases. Keep the public
+# IR68 bootstrap and its SHA-256 verification unchanged.
+if [[ -z ${VASM_ARCHIVE:-} ]]; then
+    export VASM_ARCHIVE="$B/vasmm68k_mot_linux.tar.gz"
+    curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 \
+        "https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/vasmm68k_mot_linux.tar.gz" \
+        -o "$VASM_ARCHIVE"
+fi
 bash "$B/bootstrap.sh" "$IR68_KIT"
 cd "$B/neo"
 bash tools/compile_scene.sh
