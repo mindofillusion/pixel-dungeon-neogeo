@@ -85,10 +85,14 @@ def build(assembler, rom, output):
 
 
 def run(system, rom, bios, library, trace=None):
+    return compare(system, rom, bios, library, trace, HEADER, DIGEST, "partitions and adjacency lists")
+
+
+def compare(system, rom, bios, library, trace, header, digest, what):
     ref = None
     if trace:
         ref = Path(trace).read_bytes()
-        assert hashlib.sha256(ref).hexdigest() == DIGEST
+        assert hashlib.sha256(ref).hexdigest() == digest
     lib = C.CDLL(str(Path(library).resolve()))
     lib.boot.argtypes = [C.c_void_p, C.c_size_t, C.c_char_p, C.c_size_t, C.c_int]
     lib.step.restype = lib.workram.restype = C.c_void_p
@@ -101,7 +105,7 @@ def run(system, rom, bios, library, trace=None):
     ram = lib.workram()+0x7000
     seq = pos = 0
     checksum = hashlib.sha256()
-    for frame in range(900+CASES*5):
+    for frame in range(900+CASES*24):
         lib.step(0, 0)
         assert not lib.errors25()
         magic, count = struct.unpack(">II", C.string_at(ram, 8))
@@ -109,16 +113,16 @@ def run(system, rom, bios, library, trace=None):
             continue
         assert count == seq+1, (frame, seq, count)
         page = ram+16+(seq & 1)*0x500
-        meta = HEADER.unpack(C.string_at(page, HEADER.size))
-        minimum, seed, rng, rooms, links = meta
+        meta = header.unpack(C.string_at(page, header.size))
+        minimum, seed, rng, rooms, links = meta[:5]
         assert minimum == 7-seq//65536 and seed == seq%65536, (seq, frame, meta)
         assert 8 <= rooms <= 100 and links <= 3*rooms-6, meta
-        chunk = C.string_at(page, HEADER.size+4*rooms+2*links)
+        chunk = C.string_at(page, header.size+4*rooms+2*links)
         if ref is not None:
             expected = ref[pos:pos+len(chunk)]
             if chunk != expected:
                 first = next(i for i, pair in enumerate(zip(chunk, expected)) if pair[0]!=pair[1])
-                raise AssertionError((seq, first, meta, HEADER.unpack_from(expected),
+                raise AssertionError((seq, first, meta, header.unpack_from(expected),
                                       chunk[first:first+8].hex(), expected[first:first+8].hex()))
         checksum.update(chunk)
         pos += len(chunk)
@@ -126,8 +130,8 @@ def run(system, rom, bios, library, trace=None):
         if seq%8192 == 0:
             print(system, seq, frame+1, pos, checksum.hexdigest(), flush=True)
         if seq == CASES:
-            assert checksum.hexdigest() == DIGEST
-            print("OK", system, seq, "partitions and adjacency lists", frame+1, "frames")
+            assert checksum.hexdigest() == digest
+            print("OK", system, seq, what, frame+1, "frames")
             return
     raise AssertionError(("Incomplete run", seq))
 

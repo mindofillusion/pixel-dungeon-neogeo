@@ -86,7 +86,8 @@ def main():
         if status == "A" and rules:
             print("  REVIEW: new file, verify inferred dependencies")
         for rule in rules:
-            print(" ", rule["area"], "->", *rule["targets"], "|", *rule["tests"])
+            print(" ", rule["area"], "->", *rule["targets"], *rule.get("files", ()),
+                  "|", *rule["tests"], *rule.get("checks", ()))
         if args.previous and Path(path).suffix.lower() in {".java", ".xml", ".txt", ".md", ".properties"}:
             a = before.get(path, b"").decode("utf-8", "replace").splitlines()
             b = data.get(path, b"").decode("utf-8", "replace").splitlines()

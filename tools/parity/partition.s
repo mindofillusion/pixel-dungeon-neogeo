@@ -7,7 +7,14 @@ todo equ $107b00
 random207 macro
  mulu.w #25173,d6
  add.w #13849,d6
+ ifd NET207
+ addq.w #1,10(a3)
+ endif
  endm
+ ifd ATLAS207
+ include "atlas.inc"
+make207:
+ else
 partition:
  movem.l d0-d7/a0-a6,-(sp)
  lea serial,a5
@@ -31,12 +38,18 @@ partition:
  beq.s .min
  moveq #6,d0
 .min:
+ endif
  move.w d0,(a3)
  move.w d6,2(a3)
  mulu.w d0,d0
  move.w d0,8(a3)
  clr.w 6(a3)
+ ifd NET207
+ clr.w 10(a3)
+ lea 16(a3),a2
+ else
  lea 10(a3),a2
+ endif
  lea todo,a1
  move.l #$001f001f,(a1)
  clr.l -(a1)
@@ -83,7 +96,9 @@ partition:
  bhs.s .across
 .vertical:
  subq.w #6,d4
+ ifnd NET207
  beq.s .splitx
+ endif
  random207
  mulu.w d6,d4
  swap d4
@@ -100,7 +115,9 @@ partition:
  bra.w .pop
 .across:
  subq.w #6,d5
+ ifnd NET207
  beq.s .splity
+ endif
  random207
  mulu.w d6,d5
  swap d5
@@ -126,7 +143,12 @@ partition:
  clr.w 8(a3)
  ; Earlier children are always left of or above later ones. Rooms share
  ; a usable edge when the intersection spans at least three units.
+ ifd NET207
+ lea 16(a3),a0
+ movea.l a2,a4
+ else
  lea 10(a3),a0
+ endif
  moveq #0,d6
 .outer:
  lea 4(a0),a1
@@ -175,7 +197,18 @@ partition:
  addq.w #1,d6
  cmp.w 6(a3),d6
  blo.s .outer
+ ifd NET207
+ bsr.w network207
+ lea serial,a5
+ endif
+ ifd ATLAS207
+ rts
+ else
  addq.l #1,4(a5)
 .end:
  movem.l (sp)+,d0-d7/a0-a6
  rts
+ endif
+ ifd NET207
+ include "network.inc"
+ endif

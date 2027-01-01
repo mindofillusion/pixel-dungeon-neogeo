@@ -33,8 +33,11 @@ def fixture(archive, template_name="Oracle.java.in"):
         start = text.index(signature)
         if "static final" in signature:
             return text[start:text.index(";", start) + 1]
-        # Methods close at one tab in this exact upstream revision.
-        return text[start:text.index("\n\t}", start) + 3]
+        # Use the declaration's enclosing indentation. Door.set lives one
+        # level deeper than Room.connect in this exact archive.
+        indent = re.match(r"[ \t]*", text[text.rfind("\n", 0, start)+1:start])[0]
+        close = "\n" + indent + "}"
+        return text[start:text.index(close, start) + len(close)]
 
     template = (ROOT / template_name).read_text(encoding="utf-8")
     return re.sub(r"@@([^@\n]+):([^@\n]+)@@", extract, template)

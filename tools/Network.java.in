@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Host reference only. The audited upstream methods are expanded by oracle.fixture.
+package com.watabou.utils;
+import java.io.*;
+import com.watabou.utils.Network.Room.Type;
+import java.util.*;
+
+class Point {
+    int x,y;
+    Point(int x,int y){this.x=x;this.y=y;}
+}
+class Level {
+    static final int WIDTH=32;
+    final byte[] map=new byte[1024];
+    static boolean[] passable=new boolean[1024];
+    int tunnelTile(){return 1;}
+}
+
+class Network {
+    static int rng, draws, serial;
+    static double draw() {
+        if (++draws >= 65536) throw new AssertionError("exhausted random stream");
+        rng=(25173*rng+13849)&65535;
+        // Keep the split test strictly positive, including on wraparound.
+        return rng==0 ? 0x1p-32 : rng/65536.0;
+    }
+    // A repeatable convention for collections with unspecified Android order.
+    static class HashSet<T> extends LinkedHashSet<T> {}
+    static class Dungeon {
+        static int depth=6;
+        static boolean[] visible=new boolean[1024];
+        @@Dungeon:public static boolean bossLevel( int@@
+        @@Dungeon:public static boolean shopOnLevel(@@
+    }
+    static ByteArrayOutputStream edges = new ByteArrayOutputStream();
+    static class Room extends Rect implements Graph.Node {
+        int id = serial++;
+        int price=1, distance;
+        enum Type {
+            NULL, ENTRANCE, EXIT, SHOP, STANDARD, TUNNEL, PASSAGE, PIT,
+            ARMORY, WEAK_FLOOR, MAGIC_WELL, CRYPT, POOL, GARDEN, LIBRARY,
+            TREASURY, TRAPS, STORAGE, STATUE, LABORATORY, VAULT, ALTAR
+        }
+        static class Door extends Point {
+            enum Type { EMPTY, TUNNEL, REGULAR, UNLOCKED, HIDDEN, BARRICADE, LOCKED }
+            Type type=Type.EMPTY;
+            Door(int x,int y){super(x,y);}
+            @@levels/Room:public void set( Type@@
+        }
+        @@levels/Room:public static final ArrayList<Type> SPECIALS@@
+        @@levels/Room:public static void shuffleTypes(@@
+        @@levels/Room:public static void useType(@@
+        Type type=Type.NULL;
+        HashSet<Room> neigbours = new HashSet<>();
+        LinkedHashMap<Room,Door> connected = new LinkedHashMap<>();
+        public int distance(){return distance;}
+        public void distance(int n){distance=n;}
+        public int price(){return price;}
+        public void price(int n){price=n;}
+        public Collection<Room> edges(){return neigbours;}
+        @@levels/Room:public void addNeigbour(@@
+        @@levels/Room:public void connect(@@
+        @@levels/Room:public Point center(@@
+        @@levels/Room:public int random( int@@
+        @@levels/Room:public int random()@@
+    }
+    final int WIDTH=32, HEIGHT=32;
+    int minRoomSize,maxRoomSize=9;
+    Room roomEntrance,roomExit;
+    HashSet<Room> rooms;
+    ArrayList<Room.Type> specials;
+    // Stop after shop selection, before room types and painting.
+    int randomRespawnCell(){throw new UnsupportedOperationException();}
+    @@levels/Level:public int pitCell()@@
+    void assignRoomType(){}
+    void paint(){}
+    void paintWater(){}
+    void paintGrass(){}
+    void placeTraps(){}
+    @@levels/RegularLevel:protected void split(@@
+    @@levels/RegularLevel:protected boolean initRooms(@@
+    @@levels/RegularLevel:protected boolean build(@@
+
+    void emit(int min,int seed,DataOutputStream out) throws IOException {
+        minRoomSize=min;
+        rng=seed;
+        draws=serial=0;
+        edges.reset();
+        roomEntrance=roomExit=null;
+        boolean shop=build();
+        int vendor=255;
+        for(Room r:rooms) if(r.type==Room.Type.SHOP) vendor=r.id;
+        if(shop!=(vendor!=255) || rooms.size()!=serial || serial>100) throw new AssertionError();
+        out.writeShort(min);
+        out.writeShort(seed);
+        out.writeShort(rng);
+        out.writeShort(serial);
+        out.writeShort(edges.size()/2);
+        out.writeShort(draws);
+        out.writeByte(roomEntrance.id);
+        out.writeByte(roomExit.id);
+        out.writeByte(vendor);
+        out.writeByte(shop ? 2 : edges.size()==0 ? 0 : 1);
+        for(Room r:rooms) {
+            out.writeByte(r.left);out.writeByte(r.top);
+            out.writeByte(r.right);out.writeByte(r.bottom);
+        }
+        edges.writeTo(out);
+    }
+    public static void main(String[] args) throws IOException {
+        Network level=new Network();
+        try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(System.out))){
+            for(int min=7;min>=6;min--) for(int seed=0;seed<65536;seed++) level.emit(min,seed,out);
+        }
+    }
+}

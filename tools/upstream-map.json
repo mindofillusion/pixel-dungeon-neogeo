@@ -1,5 +1,31 @@
 [
   {
+    "area": "M207 Atlas",
+    "paths": [
+      "Dungeon.java",
+      "levels/",
+      "actors/mobs/npcs/Imp.java",
+      "actors/mobs/npcs/Blacksmith.java"
+    ],
+    "targets": [],
+    "tests": [],
+    "files": [
+      "tools/Network.java.in",
+      "tools/Atlas.java.in",
+      "tools/Access.java.in",
+      "tools/parity/partition.s",
+      "tools/parity/network.inc",
+      "tools/parity/atlas.inc",
+      "tools/parity/map.inc",
+      "tools/parity/gates.inc",
+      "tools/parity/walk.inc"
+    ],
+    "checks": [
+      "verify-atlas-reference.sh",
+      "test-atlas.sh"
+    ]
+  },
+  {
     "area": "Pressure plates",
     "paths": [
       "levels/RegularLevel.java",

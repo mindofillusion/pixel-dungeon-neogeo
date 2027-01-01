@@ -46,3 +46,19 @@ python3 -B Sources/lire_carte.py --en Cartes/Yog.mcr
 Le test hôte exerce les 262 144 couples position/PV dans les quatre emplacements, les combinaisons de drapeaux du codec, 256 parties synthétiques pleines, les cartes M5 du dépôt, chaque octet de la réserve avec CRC recalculé et un bit altéré dans chacun des 832 octets. Les contrôles Geolith comparent les copies réelles à l’encodeur Python indépendant. Les erreurs sont injectées uniquement sur le support simulé.
 
 The host suite covers all position and HP pairs per slot, codec flags, full synthetic runs, legacy cards, reserved bytes and CRC rejection. Geolith tests compare the console output with the independent Python encoder. Corruption tests only alter simulated card data.
+
+## M207 · Budget expérimental des accès / Door state experiment
+
+La [simulation Python](tools/parity/access_budget.py) rejoue les liens dans l’ordre de génération. Deux bits décrivent une porte ordinaire, secrète ou verrouillée (état initial, fermée après découverte ou déverrouillage, ouverte, détruite). Une barricade ou une bibliothèque prend un bit. Un bit supplémentaire par serrure ou barricade représente le ramassage de l’objet d’accès, clé de fosse comprise. Les liens fusionnés ou libres ne prennent aucun bit. Une partie ne contient ici que les 20 étages étudiés par l’Atlas.
+
+| Organisation | Pire cas sur 65 536 graines | Limite |
+|---|---:|---|
+| Flux continu | 645 bits, soit 81 octets | Reconstruire les longueurs pour se déplacer dans le flux |
+| Fiches de taille fixe par étage | 140 octets | Chaque étage paie son maximum séparément |
+| Fiches alignées avec index | 89 + 10 = **99 octets** | Relire 20 longueurs sur quatre bits chacune |
+
+L’index commence par le premier étage dans le demi-octet haut. Une longueur vaut de 0 à 8 octets. L’ordre suit les profondeurs de l’Atlas, sans les arènes. La somme des longueurs précédentes donne la position de la fiche. Pour interpréter ses bits, il reste nécessaire de régénérer les liens, avec la bonne version du générateur et l’ordre des salles spéciales. La simulation vérifie la relecture en sens inverse, les tailles et le remplissage nul. Elle ne mesure ni le temps de régénération ni la place nécessaire aux états intermédiaires.
+
+Il resterait **57 octets sur 156** pour d’autres besoins. La mesure exclut inventaire, clés transportées, objets déplacés, terrain, acteurs et étages absents. Aucune ROM ne lit ces données. M6 continue à exiger 156 octets nuls. Toute intégration demandera un format versionné et des essais de migration.
+
+The [host experiment](Validation/M207/access_budget.txt) models door states and pickup flags across the 20 Atlas floors. Fixed slots take 140 bytes. A ten-byte length index and at most 89 payload bytes leave 57 bytes of the M6 reserve. This excludes carried items, actor changes, terrain and generator checkpoints. Both layouts round-trip in reverse floor order for every seed. M6 still requires zero padding. Neither layout is written to RAM snapshots or cards.

@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Structural access experiment, with no actors or decorative obstacles.
+// Each record adds the final thresholds, ordinary-room drops and landing.
+class Access extends Atlas {
+    static class Actor { static Object findChar(int p){return null;} }
+    static class Terrain {
+        static final int EMPTY=1,DOOR=5,SECRET_DOOR=6,LOCKED_DOOR=9,
+                         BARRICADE=10,BOOKSHELF=11;
+    }
+    static class Painter {
+        static void fill(Access level,int x,int y,int w,int h,int tile){
+            if(tile!=Terrain.EMPTY) throw new AssertionError();
+            for(int j=y;j<y+h;j++) Arrays.fill(level.map,j*32+x,j*32+x+w,12);
+        }
+    }
+    int tunnelTile(){return 13;}
+    int[] map=new int[1024];
+    boolean[] passable=Level.passable;
+    int secretDoors;
+    @@levels/RegularLevel:protected void paintDoors(@@
+    @@levels/RegularLevel:protected boolean joinRooms(@@
+    @@levels/RegularLevel:protected int randomDropCell(@@
+    @@levels/RegularLevel:public int randomRespawnCell()@@
+    @@levels/RegularLevel:public int pitCell()@@
+
+    static Room.Door.Type policy(Type type){
+        switch(type){
+        case TUNNEL: case PASSAGE:return Room.Door.Type.TUNNEL;
+        case PIT: case ARMORY: case CRYPT: case LABORATORY: case LIBRARY:
+        case STATUE: case TREASURY: case VAULT:return Room.Door.Type.LOCKED;
+        case STORAGE:return Room.Door.Type.BARRICADE;
+        case ALTAR:return Room.Door.Type.EMPTY;
+        default:return Room.Door.Type.REGULAR;
+        }
+    }
+    void measure(Atlas stage,int seed,int depth,boolean incoming,DataOutputStream out) throws IOException {
+        rooms=stage.rooms;
+        Arrays.fill(passable,false);
+        int keys=0,fire=0;
+        for(Room r:rooms){
+            Room.Door.Type t=policy(r.type);
+            if(t==Room.Door.Type.LOCKED && r.type!=Type.PIT) keys++;
+            if(t==Room.Door.Type.BARRICADE) fire++;
+            for(Room.Door d:r.connected.values()) d.set(t);
+            if(r.type==Type.STANDARD)
+                for(int y=r.top+1;y<r.bottom;y++)
+                    Arrays.fill(passable,y*32+r.left+1,y*32+r.right,true);
+        }
+        for(Room r:rooms) paintDoors(r);
+        out.writeShort(seed);out.writeByte(depth);out.writeByte(edges.size()/2);
+        out.writeShort(rng);out.writeShort(secretDoors);
+        out.writeByte(keys);out.writeByte(fire);
+        byte[] pairs=edges.toByteArray();
+        Room[] list=rooms.toArray(new Room[0]);
+        for(int i=0;i<pairs.length;i+=2){
+            Room.Door door=list[pairs[i]].connected.get(list[pairs[i+1]]);
+            int code=map[door.x+32*door.y];
+            if(code==0) throw new AssertionError();
+            out.writeByte(code);
+        }
+        // Probe only guaranteed access items, before unrelated random loot.
+        for(int i=0;i<keys+fire;i++) out.writeShort(randomDropCell());
+        out.writeShort(incoming ? pitCell() : -2);
+        out.writeShort(rng);
+    }
+}

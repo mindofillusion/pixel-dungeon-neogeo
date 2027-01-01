@@ -67,6 +67,13 @@ class UpdateTests(unittest.TestCase):
             for target in rule["targets"]:
                 self.assertTrue((src / target).is_file(), target)
             self.assertTrue(set(rule["tests"]) <= scenarios, rule)
+            for path in rule.get("files", []) + rule.get("checks", []):
+                self.assertTrue((src.parent / path).is_file(), path)
+
+    def test_atlas_dependencies(self):
+        for path in ("Dungeon.java", "levels/Room.java", "levels/painters/VaultPainter.java"):
+            self.assertTrue(any("verify-atlas-reference.sh" in rule.get("checks", [])
+                                for rule in upstream.affected(upstream.JAVA + path)), path)
 
     def test_imported_assets(self):
         baseline = json.loads(upstream.BASELINE.read_text())["files"]

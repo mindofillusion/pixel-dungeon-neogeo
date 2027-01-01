@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Appended to the pinned Network fixture. One stream per floor plus
+// campaign-wide special-room priority and chasm-to-pit carry.
+class Atlas extends Network {
+    static boolean geometry,policy;
+    static class Painter {
+        static void set(Level level,int x,int y,int tile){level.map[x+32*y]=(byte)tile;}
+        static void set(Level level,Point point,int tile){set(level,point.x,point.y,tile);}
+    }
+    static class Tunnel extends Painter {
+        @@levels/painters/TunnelPainter:public static void paint(@@
+    }
+    static class PassageFloor extends Painter {
+        static int pasWidth,pasHeight;
+        @@levels/painters/PassagePainter:public static void paint(@@
+        @@levels/painters/PassagePainter:private static int xy2p(@@
+        @@levels/painters/PassagePainter:private static Point p2xy(@@
+    }
+    void map(int seed,int depth,DataOutputStream out) throws IOException {
+        Level level=new Level();
+        Arrays.fill(level.map,(byte)4);
+        for(Room r:rooms){
+            switch(r.type){
+                case NULL: break;
+                case TUNNEL: Tunnel.paint(level,r);break;
+                case PASSAGE: PassageFloor.paint(level,r);break;
+                default:
+                    for(int y=r.top+1;y<r.bottom;y++)
+                        Arrays.fill(level.map,y*32+r.left+1,y*32+r.right,(byte)1);
+                    if(r.type==Type.ENTRANCE || r.type==Type.EXIT)
+                        level.map[r.random(1)]=(byte)(r.type==Type.ENTRANCE ? 7 : 8);
+            }
+        }
+        for(Room r:rooms) for(Room n:r.connected.keySet()){
+            Room.Door d=r.connected.get(n);
+            boolean corridor=(r.type==Type.TUNNEL || r.type==Type.PASSAGE)
+                         && (n.type==Type.TUNNEL || n.type==Type.PASSAGE);
+            level.map[d.x+32*d.y]=(byte)(corridor?1:5);
+        }
+        out.writeShort(seed);out.writeShort(depth);out.writeShort(rng);
+        out.write(level.map);
+    }
+    boolean pitRoomNeeded, weakFloorCreated;
+    static final List<Type> initial = List.copyOf(Room.SPECIALS);
+    static class Imp {
+        static class Quest {static boolean isCompleted(){return true;}}
+    }
+    static class Last extends Atlas {
+        @@levels/LastShopLevel:protected boolean build(@@
+    }
+    static class Passage extends Atlas {
+        @@levels/PrisonLevel:protected void assignRoomType(@@
+    }
+    static class City extends Atlas {
+        @@levels/CityLevel:protected void assignRoomType(@@
+    }
+    @@levels/RegularLevel:protected void assignRoomType(@@
+    @@levels/RegularLevel:protected Room randomRoom(@@
+    @@levels/RegularLevel:private void placeDoors(@@
+    @Override void paint(){
+        for(Room r:rooms) if(r.type!=Type.NULL) placeDoors(r);
+    }
+    boolean stage(int seed, int depth, boolean pit, DataOutputStream out) throws IOException {
+        Dungeon.depth=depth;
+        minRoomSize=depth>=22 ? 6 : 7;
+        rng=(seed+40503*depth)&65535;
+        int start, attempts=0;
+        do {
+            if (++attempts>255) throw new AssertionError("cycle "+seed+" "+depth+" "+rng);
+            start=rng;
+            serial=draws=0;
+            edges.reset();
+            pitRoomNeeded=pit;
+            weakFloorCreated=false;
+        } while (!build());
+        int shop=255;
+        for(Room r:rooms) if(r.type==Type.SHOP) shop=r.id;
+        if(policy){new Access().measure(this,seed,depth,pit,out);return weakFloorCreated;}
+        if(geometry){map(seed,depth,out);return weakFloorCreated;}
+        out.writeShort(seed);out.writeByte(depth);out.writeByte(attempts);
+        out.writeShort(start);out.writeShort(rng);
+        out.writeShort(serial);out.writeShort(edges.size()/2);
+        out.writeByte(roomEntrance.id);out.writeByte(roomExit.id);
+        out.writeByte(shop);out.writeByte(weakFloorCreated?1:0);
+        for(Type t:Room.SPECIALS) out.writeByte(t.ordinal());
+        Room[] list=rooms.toArray(new Room[0]);
+        for(Room r:list) {
+            out.writeByte(r.left);out.writeByte(r.top);
+            out.writeByte(r.right);out.writeByte(r.bottom);
+            out.writeByte(r.type.ordinal());
+        }
+        byte[] pairs=edges.toByteArray();
+        for(int i=0;i<pairs.length;i+=2){
+            Room.Door d=list[pairs[i]].connected.get(list[pairs[i+1]]);
+            out.writeByte(pairs[i]);out.writeByte(pairs[i+1]);
+            out.writeByte(d.x);out.writeByte(d.y);
+        }
+        return weakFloorCreated;
+    }
+    public static void main(String[] args) throws IOException {
+        policy=args.length==3 && args[2].equals("policy");
+        geometry=args.length==3 && args[2].equals("map");
+        Atlas plain=new Atlas(), prison=new Passage(), city=new City(), last=new Last();
+        try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(System.out))){
+            for(int seed=Integer.parseInt(args[0]);seed<Integer.parseInt(args[1]);seed++){
+                Room.SPECIALS.clear();Room.SPECIALS.addAll(initial);
+                rng=seed;
+                draws=0;
+                Room.shuffleTypes();
+                boolean pit=false;
+                for(int d=1;d<=24;d++){
+                    if(Dungeon.bossLevel(d)){pit=false;continue;}
+                    Atlas a=d==21?last:d>=16&&d<=19?city:d>=6&&d<=9?prison:plain;
+                    pit=a.stage(seed,d,pit,out);
+                }
+            }
+        }
+    }
+}

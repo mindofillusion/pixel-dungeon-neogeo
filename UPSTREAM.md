@@ -2,6 +2,22 @@
 
 [Accueil](README.md) · [English workflow](#english-workflow) · [Banc de test](GEOLITH.md)
 
+## Atlas M207 · Dépendance séparée / Separate dependency
+
+Le moteur externe [PD-classes](https://github.com/watabou/PD-classes/tree/c0b690a4163020963e70a58a7d4f27965dc8f134) n’est pas contenu dans le ZIP du jeu. Les trois fichiers Graph, Rect et Random sont contrôlés par leur SHA-256 dans [network.py](tools/parity/network.py). Conserver les fins de ligne LF. La révision décrit le profil de référence retenu, sans garantie qu’il s’agisse du moteur exact de chaque APK.
+
+```bash
+git -c core.autocrlf=false clone https://github.com/watabou/PD-classes.git ../PD-classes
+git -C ../PD-classes -c core.autocrlf=false checkout --detach c0b690a4163020963e70a58a7d4f27965dc8f134
+bash verify-atlas-reference.sh /chemin/pixel-dungeon-master.zip ../PD-classes
+```
+
+Prérequis supplémentaires pour la référence hors émulateur : JDK 21, Python 3.11 ou ultérieur, GCC, libc de développement, diffutils et 3 Gio libres. Lancer sans optimisation Python. Le script ne télécharge rien. Il reconstruit les traces temporaires, compare les témoins, teste l’accès aux sorties et mesure les tailles des fiches. Le ZIP lui-même est épinglé par [oracle.py](tools/oracle.py).
+
+En cas de modification des salles, des peintres, de Dungeon ou des quêtes associées, `upstream.py` indique également les modèles Java, modules 68000 et scripts de l’Atlas. Lors d’une mise à jour du moteur, comparer séparément les trois classes, y compris les bornes aléatoires et l’ordre des voisins. Conserver les traces précédentes jusqu’à explication du premier écart. Relire les [conventions du profil](tools/parity/Network.md) avant de modifier les empreintes.
+
+**English.** The game ZIP does not pin the external engine. Use the reviewed engine checkout above with LF endings. The offline checks require JDK 21, Python 3.11+, GCC, development headers, diffutils and 3 GiB free. Review engine changes separately from the ZIP. Investigate the first differing record before replacing any hashes.
+
 La référence du port est l’archive de Watabou fournie pour le projet, dont le commentaire ZIP identifie la révision [ca458a2](https://github.com/watabou/pixel-dungeon/tree/ca458a28f053612973d5d6059dae5f6f2ca4fcb7). L’archive reçue a pour SHA-256 `fb9acac2c3d94f8cbec2bde628c588cfdea85e5a5c36df2fcbdeda43aebc96fa`. Le [manifeste](tools/upstream.json) relève les 646 fichiers par chemin relatif et par empreinte. Les dates, l’ordre des entrées, la compression et le nom du dossier racine sont ignorés.
 
 ## Recevoir une nouvelle archive

@@ -2,6 +2,8 @@
 
 [Retour au suivi des sources](../../UPSTREAM.md) · [Geolith](../../GEOLITH.md)
 
+[M207 · Connexions, plans, accès et parcours / Routes, floor plans, access and exploration](Network.md)
+
 [Prototype M207 · Graphe des salles / Room partition and adjacency](Rooms.md)
 
 Les commandes suivantes utilisent le dossier temporaire B indiqué par la construction M201 et le dossier P annoncé par le banc Geolith. Exécuter depuis la racine du dépôt, sous Debian 13 amd64. La vérification Java demande en plus un JDK 21 et l’archive exacte de Watabou (ca458a2, SHA-256 indiqué dans UPSTREAM.md). Les traces de référence sont déjà incluses pour vérifier le 68000 sans JDK. La ROM de diagnostic est temporaire. Ne jamais la distribuer comme version jouable.

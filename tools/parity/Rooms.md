@@ -2,6 +2,8 @@
 
 [Suivi des règles](../../Fidelity.md) · [Contrôles 68000](README.md) · [English summary](#english-summary)
 
+[Suite M207 · Profil du moteur et Atlas / Engine profile and Atlas](Network.md)
+
 **Prototype de diagnostic, indépendant des ROM jouables M206.** Cette expérience répond à deux questions. Le 68000 peut-il reproduire le découpage récursif de Watabou et la liste des voisins avec un espace borné ? Un découpage valide admet-il toujours une entrée et une sortie assez éloignées ?
 
 ## Référence et hypothèses
