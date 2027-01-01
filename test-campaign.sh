@@ -114,6 +114,7 @@ if [[ $variant == nature ]]; then
     seeds=$count
     if [[ $level == --exhaustive ]]; then seeds=65536; fi
     python3 -IBu "$root/tools/parity/door_prefix.py" "$out" --count "$seeds" | tee "$out/doors.log"
+    python3 -IBu "$root/tools/parity/sewer_state.py" "$out" --count "$seeds" | tee "$out/grass-budget.log"
     if [[ -n ${SEWER_ZIP:-} ]]; then
         python3 -IBu "$root/tools/parity/sewer_reference.py" "$SEWER_ZIP" "$out" \
             --nature --count "$seeds" | tee "$out/sewer-java.log"
