@@ -15,6 +15,16 @@ DRIVER = Path(__file__).with_name("route207.py").resolve()
 
 
 def scenarios(mode):
+    if mode == "migration":
+        # Play on the verified 6/7 ROM. Reload and save each depth on
+        # 6/8, then launch 6/7 again to check the resulting card.
+        for seed in range(1, 17):
+            for system in ("aes", "mvs"):
+                commands = [f"{seed%4} classic migration cards seed {seed}"]
+                for label in [*map(str, range(1, 26)), "amulet"]:
+                    commands += [f"0 migration restart {label}", f"0 classic migration restart {label}"]
+                yield system, f"migration{seed}", commands
+        return
     if mode == "gardens":
         # Complete expeditions, one per 512-seed interval on each BIOS.
         # Save after the RAM check at all five M62 garden exits.
@@ -111,6 +121,8 @@ def run(bench, bios, rom, out, mode="full", jobs=1):
         frames = 0
         for num, cmd in enumerate(commands):
             source = bench / "Pixel-Dungeon-M206.neo" if "write" in cmd else rom
+            if "classic" in cmd.split():
+                source = bench / "Pixel-Dungeon-M207-Campaign.neo"
             shutil.copyfile(source, folder / "demo.neo")
             log = folder / f"{num}.log"
             with log.open("xb") as file:
@@ -155,5 +167,5 @@ if __name__ == "__main__":
     for name in ("bench", "bios", "rom", "out"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--jobs", type=int, default=1)
-    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer", "sample", "gardens"), default="full")
+    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer", "sample", "gardens", "migration"), default="full")
     run(**vars(cli.parse_args()))

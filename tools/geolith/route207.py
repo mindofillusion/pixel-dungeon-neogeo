@@ -91,13 +91,13 @@ def compare():
         assert a1 == b1, [(i, x, y) for i, (x, y) in enumerate(zip(a1, b1)) if x != y][:16]
 
 
-def signature():
+def signature(include_decor=True):
     return (
         ram()
         + terrain()
         + C.string_at(w + 0x9B00, 140)
         + struct.pack(">HHH", word(0x9D90), word(0x9DB6), word(0x9DC0))
-        + sewer_marks()
+        + (sewer_marks() if include_decor else b"")
     )
 
 
@@ -120,10 +120,23 @@ def restart(label):
         op(2, 27)
     settle()
     ref = Path(label + ".sig").read_bytes()
-    assert initial == card() and signature() == ref, (
+    # A 6/7 cross-version check deliberately allows new cosmetic marks.
+    # Require the entire logical state, access flags and collision map.
+    migration = "migration" in sys.argv
+    actual = signature(include_decor=not migration)
+    assert initial == card() and actual == ref, (
         state(),
-        [(i, x, y) for i, (x, y) in enumerate(zip(ref, signature())) if x != y][:8],
+        [(i, x, y) for i, (x, y) in enumerate(zip(ref, actual)) if x != y][:8],
     )
+    if migration:
+        from lire_carte import extraire
+
+        assert ram()[169] == 11 and NATURE == ("classic" not in sys.argv)
+        assert state()[2] == (26 if label == "amulet" else int(label))
+        assert extraire(initial) == packed()
+        if NATURE:
+            save(label)
+            assert extraire(initial) == extraire(card())
     snap("resume" + label)
     print("PASS restart", label, frames, sha)
 
@@ -272,7 +285,7 @@ def run():
             while state()[3] < 29 and state()[6]:
                 tap(64)
         compare()
-        if "cards" in sys.argv and level in (1, 5, 11, 19, 24, 25):
+        if "cards" in sys.argv and ("migration" in sys.argv or level in (1, 5, 11, 19, 24, 25)):
             writecard(str(level))
         if "gardens" in sys.argv and level in (3, 8, 13, 18, 23):
             assert NATURE and ram()[169] == 12
