@@ -33,6 +33,8 @@
         }
         for(int p=0;p<1024;p++){
             int t=level.map[p];
+            if(roles[p]==0 && (raw[p]==2 || raw[p]==9))
+                throw new IOException("garden on reservation "+seed+"/"+depth+"/"+p);
             if((roles[p]&255)==142) {
                 if(before[p]!=14 || raw[p]!=1) throw new IOException("invalid deck "+seed+"/"+depth+"/"+p);
                 continue;
