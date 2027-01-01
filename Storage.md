@@ -14,9 +14,9 @@
 | PD68 6/7 | 11 | Nouvelle partie et reprise / Start and load | Reprise / Load |
 | PD68 6/8 | 12 | Refus / Rejected | Nouvelle partie et reprise / Start and load |
 
-Le plan 12 régénère les nappes, les bandes et les ponts à partir de la graine. Aucune tuile de décor supplémentaire n’est enregistrée. Le code de la version change pour empêcher une reprise du plan 12 avec l’ancienne distribution d’eau et d’herbe. Les 14 octets de réserve restent nuls. La [compression des seuils](tools/parity/DoorStorage.md) reste une étude.
+Le plan 12 régénère les nappes, les bandes et les ponts à partir de la graine. Aucune tuile de décor supplémentaire n’est enregistrée. Le code de la version change pour empêcher une reprise du plan 12 avec l’ancienne distribution d’eau et d’herbe. Les 14 octets de réserve restent nuls. Le [contrôle entre versions](Validation/M207-Sewers/migration.txt) recharge les cartes 6/7 aux 26 profondeurs, les réécrit depuis M207-Sewers puis les relit avec M207-Campaign. La [compression des seuils](tools/parity/DoorStorage.md) reste une étude.
 
-Layout 12 regenerates water, grass, stripes and bridges from the seed. No extra decoration data is stored. The version prevents loading layout 12 with the previous water and grass distribution. The 14 reserved bytes stay zero. Door compression is still experimental.
+Layout 12 regenerates water, grass, stripes and bridges from the seed. No extra decoration data is stored. The version prevents loading layout 12 with the previous water and grass distribution. The 14 reserved bytes stay zero. The [cross-version checks](Validation/M207-Sewers/migration.txt) load, save and reopen 6/7 cards at all 26 depths. Door compression is still experimental.
 
 | Octets inclus / Inclusive offsets | PD68 6/7 et 6/8 | Taille / Size |
 |---|---|---:|

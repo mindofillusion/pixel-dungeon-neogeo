@@ -1,0 +1,12 @@
+ROM dc75ec5358ef9a0d4648bdaa4769861acfd9193a87ebd52f79837392c2b88a13
+PASS aes-legacy 1 140 0.32
+PASS aes-previous 2 180 0.44
+PASS aes-storage 1 593 1.17
+PASS aes-pit 1 1349 2.42
+PASS mvs-legacy 1 414 0.67
+PASS mvs-storage 1 568 0.97
+PASS mvs-previous 2 728 1.09
+PASS aes-access 1 3870 7.38
+PASS mvs-pit 1 1623 3.07
+PASS mvs-access 1 4144 8.19
+OK quick 10 cases 12 boots

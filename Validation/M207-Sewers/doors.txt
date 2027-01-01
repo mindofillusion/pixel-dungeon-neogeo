@@ -1,0 +1,7 @@
+campaigns 65536 thresholds 16939062
+maximum_payload_bytes 86 first_seed 14789
+maximum_inline_pairs 312 first_seed 61635
+threshold29 (4249, 24) (9344, 24) (13550, 23) (19045, 22) (38583, 24) (44078, 23) (44752, 23) (49847, 23)
+remaining_if_89_reserved 57
+remaining_at_observed_bound 60
+PASS host model only

@@ -37,6 +37,7 @@ Pour vérifier la reprise, fais **B**, haut, **A** sur le plancher avec une cart
 
 - **Étages 1 à 4.** L’eau se rassemble en nappes. L’herbe basse et les hautes touffes se répartissent autour des zones sèches. Les dalles décorées se concentrent près des murs. Les écoulements se trouvent au-dessus de l’eau.
 - **En jeu.** L’eau reste traversable et peut éteindre une brûlure. Les hautes herbes restent soumises aux règles de récolte du portage. La coupe concerne une zone. L’herbe basse est un décor. Les cases réservées aux objets, monstres et accès sont protégées lors de la génération.
+- **Jardins.** Aux étages 3, 8, 13, 18 et 23, une clé ramassée ou un piège neutralisé près du jardin ne doit plus laisser place à une touffe d’herbe après une reprise.
 - **Après les égouts.** Affronte Goo au cinquième étage puis poursuis jusqu’à l’Amulette et au retour à la surface. Les [commandes de campagne](Campaign.md) restent valables pour les clés, la recherche, les obstacles et les chutes.
 
 ![Souvenir de l’eau au deuxième étage](Validation/M207-Sewers/aes/exit2.png) ![Avant Goo au quatrième étage](Validation/M207-Sewers/aes/exit4.png)

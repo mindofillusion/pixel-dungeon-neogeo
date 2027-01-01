@@ -37,6 +37,7 @@ To check a save, stand on the boards with a spare card inserted. Press **B**, up
 
 - **Floors 1–4.** Water collects in patches. Low and tall grass grow on dry ground. More decorated floor tiles appear near walls. Drains sit above water.
 - **Gameplay.** Water remains walkable and can extinguish burning. Tall grass retains the port’s group harvesting rules. Low grass is decorative. The generator protects reserved item, monster and access positions.
+- **Gardens.** On floors 3, 8, 13, 18 and 23, a collected key or a spent trap next to a garden should no longer turn into grass on reload.
 - **Beyond the sewers.** Fight Goo on floor five and continue to the Amulet and the surface. See the [campaign controls](Campaign.en.md) for keys, searching, obstacles and falls.
 
 ![Remembered water on floor two](Validation/M207-Sewers/aes/exit2.png) ![Before Goo on floor four](Validation/M207-Sewers/aes/exit4.png)

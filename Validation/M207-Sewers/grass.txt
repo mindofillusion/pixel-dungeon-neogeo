@@ -1,0 +1,8 @@
+campaigns 65536 floors 262144 initial_high_grass 2453428
+max_bits 125 seed 23038 per_floor 83 4 9 29
+seeds_above_112_bits 14
+max_single_floor 83 above_120_bits 1
+unchanged_doors_budget 133 outside 0 round_trips 196608
+max_door_payload 86 max_joint_payload_excluding_indices_and_slow 94
+fixed_grass_budget_bits 392 remaining_whole_bytes 33
+PASS host model only 786432 single-floor restores

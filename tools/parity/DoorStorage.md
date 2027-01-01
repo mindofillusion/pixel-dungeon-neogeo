@@ -63,6 +63,24 @@ La coïncidence avec les 57 octets de l’expérience Atlas est arithmétique. L
 
 Un budget de 57 octets représente 456 bits pour **toute la campagne**. Il ne garantit pas la persistance de toutes les herbes, plaques, flammes et piles d’objets. Les maxima des autres familles sont à établir séparément, puis conjointement, avant d’affecter cette place.
 
+## Deux expériences de reprise par touffe
+
+Les [mesures de la campagne](../../Validation/M207-Sewers/README.md) utilisent les terrains bruts de Geolith, après apparition du jardin. Les vingt nombres de portes et les quatre cartes sont regroupés par graine. Les deux expériences travaillent sur l’hôte et ne modifient aucune sauvegarde. La [ROM jouable](../../Storage.md) conserve les 140 octets des portes et la coupe par zone.
+
+1. **Conserver les portes.** Dans les 23 octets commençant à 133, les bits 0 à 35 sont les neuf indicateurs de chacune des quatre premières profondeurs. Le marché et les gardiens n’ont pas de récolte. L’étage 24 utilise les bits 162 à 170. Les bits 171 à 183 n’ont pas de zone récoltable dans cette campagne. On garde les bits 36 à 170 intacts. Dans les 36 premiers, quatre largeurs de sept bits indiquent les nombres de touffes à l’origine et les huit bits suivants marquent les premières coupes. Avec 112 bits de réserve et les treize bits de fin, cela donne **133 bits de coupe**. Un étage à plus de 127 touffes ou une campagne à plus de 133 nécessiterait un autre format. Le modèle compte explicitement ces dépassements.
+2. **Comprimer les portes.** Le modèle [door_prefix.py](door_prefix.py) réserve 97 octets en comptant l’index. Deux octets conservent le ralentissement. Dans les 57 octets restants, quatre largeurs de 16 bits laissent **392 bits de coupe**. Les bits du 29ᵉ seuil restent dans les fiches des étages. Le banc remplit toutes les paires utilisables des 28 premières portes, y compris les combinaisons inaccessibles en jeu.
+
+Dans [sewer_state.py](sewer_state.py), les cases initialement hautes portent le code 2 dans le terrain de collision. Les quatre listes, triées par position croissante, se suivent en ordre de profondeur. Le banc applique trois motifs (aucune coupe, toutes, alternance), puis relit les étages du quatrième au premier. Le test vérifie toutes les cases, y compris les cellules intactes. Il ne couvre ni une plante créée ultérieurement ni la création d’objets en récoltant. Le CRC et les contrôles du format jouable restent hors de cette simulation. Avant tout changement de version, adapter aussi `validate26`, `validate77` et les règles de butin. Un champ de longueur non nul ne doit jamais être interprété comme une récolte.
+
+```bash
+python3 -B tools/parity/test_door_prefix.py
+python3 -B tools/parity/test_sewer_state.py
+python3 -IB tools/parity/door_prefix.py /path/to/exhaustive-validation
+python3 -IB tools/parity/sewer_state.py /path/to/exhaustive-validation
+```
+
 ## English summary
+
+The [new host experiments](../../Validation/M207-Sewers/README.md) compare two ways to store individual cuts on the four sewer floors. Reusing the first four plot groups, spare plot bits and the 14 reserved bytes allows 133 cut flags and four seven-bit lengths. Prefix compression for doors allows 392 flags after four 16-bit lengths. Both models rely on the initial grass positions. Neither accounts for new plants or item drops. M207-Sewers still saves group cuts in version 6/8.
 
 The published 6/7 reader requires 14 zero bytes. This design keeps the live 140-byte door extension and stores only the nonzero-ended prefix of each seven-byte floor record. Twenty three-bit lengths take eight bytes. Door 29 stays in the floor flags. A conditional 89-byte payload bound follows from the earlier Atlas model if each retained threshold maps to a distinct budgeted link and unused state remains zero. With two bytes for the fall counter, that would leave 57 bytes in total, a gain of 43. The new layout is a proposal. It requires a separate codec version and independent worst-case coverage before any card can use it.

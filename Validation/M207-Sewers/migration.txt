@@ -1,0 +1,34 @@
+ROM f13856b6cb6ceb4d7418206d38cceacf10ebf219490b7d1fdb8d670d61f446d9
+PASS aes-migration2 53 42224 68.61
+PASS aes-migration1 53 42605 69.46
+PASS mvs-migration1 53 57127 83.1
+PASS aes-migration3 53 40144 63.28
+PASS mvs-migration2 53 56746 82.71
+PASS mvs-migration3 53 54666 78.94
+PASS aes-migration4 53 40889 57.67
+PASS aes-migration5 53 38098 53.63
+PASS mvs-migration4 53 55411 77.5
+PASS mvs-migration5 53 52620 71.55
+PASS aes-migration6 53 43909 59.16
+PASS mvs-migration6 53 58431 77.97
+PASS aes-migration7 53 42262 56.16
+PASS mvs-migration7 53 56784 75.51
+PASS aes-migration8 53 43341 57.77
+PASS mvs-migration8 53 57863 76.8
+PASS aes-migration9 53 42964 57.08
+PASS mvs-migration9 53 57486 75.5
+PASS aes-migration10 53 40936 53.13
+PASS mvs-migration10 53 55458 72.45
+PASS aes-migration11 53 39630 52.89
+PASS mvs-migration11 53 54152 71.1
+PASS aes-migration12 53 44547 59.06
+PASS mvs-migration12 53 59069 79.34
+PASS aes-migration13 53 42595 57.39
+PASS mvs-migration13 53 57117 75.1
+PASS aes-migration14 53 42415 58.03
+PASS mvs-migration14 53 56937 74.85
+PASS aes-migration15 53 45483 60.05
+PASS mvs-migration15 53 60005 79.13
+PASS aes-migration16 53 47709 63.59
+PASS mvs-migration16 53 62231 82.9
+OK migration 32 cases 1696 boots

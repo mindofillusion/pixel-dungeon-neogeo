@@ -8,7 +8,7 @@
 
 **Prochaines étapes, dans cet ordre**
 
-1. Valider les plafonds de stockage sur les cartes de campagne avant de passer de la coupe par zone à la coupe par case. Préserver la numérotation des seuils. Tester les retours, la visibilité, les graines, le butin et les effets de feu. Conserver les lecteurs 6/7 et 6/8.
+1. Transposer sur le 68000 le [modèle à 133 bits](tools/parity/DoorStorage.md) vérifié sur l’hôte. Le maximum mesuré est de 125 touffes pour les quatre étages d’une même graine. Valider le nouveau codec avant de passer de la coupe par zone à la coupe par case. Préserver la numérotation des seuils. Tester les retours, la visibilité, les graines, le butin et les effets de feu. Conserver les lecteurs 6/7 et 6/8.
 2. Relier les salles brûlées à la simulation des [plaques et des flammes](tools/parity/Traps.md). Accorder les états du terrain, les effets sur le héros et le signal visuel. Ajouter ensuite cimetières et cabinets avec leur butin persistant.
 3. Étendre les chutes aux ponts sur gouffre et aux fissures avec une destination vérifiée. Reprendre les ambiances d’étage et l’ordre des tirages avant les salles spéciales, les boutiques et les quêtes.
 4. Qualifier la préversion sur SER5 dès la reprise des essais sur cette machine. Garder la validation sur Neo Geo physique séparée.

@@ -1,0 +1,1 @@
+PASS 65536 seeds 262144 floors 53348 striped 11113 water bridges 3504 deferred chasm requests 993548 special cells 179922 reserved positions

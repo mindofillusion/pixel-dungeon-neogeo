@@ -13,7 +13,14 @@ bash rebuild-campaign.sh --nature
 bash rebuild-campaign.sh --nature --matrix
 ```
 
-[SHA-256](Validation/M207-Sewers/ROM-SHA256.txt) · [Diagnostic](Validation/M207-Sewers/matrix.sha256) · [Tests](GEOLITH.md)
+Pour la voie intégrale depuis les sources, prépare Debian et les deux clones complets comme indiqué dans la section M206. Récupère le répertoire affiché à la ligne `Verified ROMs (m206)`. To rebuild the base from both public repositories, follow the M206 prerequisites, then point the second command at the output directory from the first.
+
+```bash
+bash rebuild-public.sh ../ir68 m206
+M206_ROMS=/path/to/rom bash rebuild-campaign.sh --nature --matrix
+```
+
+[Journal de reconstruction / Source build](Validation/M207-Sewers/source-build.txt) · [SHA-256](Validation/M207-Sewers/ROM-SHA256.txt) · [Diagnostic](Validation/M207-Sewers/matrix.sha256) · [Tests](GEOLITH.md)
 
 ## VASM 2.0f · Archive de compilation / Build dependency
 

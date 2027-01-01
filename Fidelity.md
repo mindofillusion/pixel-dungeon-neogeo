@@ -45,13 +45,13 @@ Suivre [UPSTREAM.md](UPSTREAM.md) depuis une copie propre. Examiner d’abord le
 
 Conserver l’ancienne référence et faire valider les nouvelles signatures avant d’autoriser un autre ZIP dans [oracle.py](tools/oracle.py). Comparer les lignes de trace qui changent puis reproduire chaque changement sur le 68000 et dans une partie jouable. La ROM de diagnostic et les ROM de diffusion sont séparées. Toute modification du format ou de la génération doit être testée à partir des cartes antérieures, avec relecture et réécriture, et à partir d’une partie neuve.
 
-## Études après publication de la campagne
+## M207-Sewers · Ce qui a changé depuis M207-Campaign
 
-La lecture du code de Watabou a permis de préciser trois écarts. Ces études n’ajoutent aucune fonctionnalité à la ROM.
+La [campagne des égouts](Sewers.md) ajoute le plan 12 pour les nouvelles parties. Les [résultats locaux](Validation/M207-Sewers/README.md) séparent les fonctions jouables des mesures de capacité.
 
-- [Salles standard des égouts](tools/parity/Sewers.md). L’eau de certaines salles peut former des colonnes. La référence construit des nappes et protège les sols spéciaux des ponts.
+- [Salles standard des égouts](tools/parity/Sewers.md). Le plan 11 conserve la distribution d’eau par colonnes. Le plan 12 construit des nappes, protège les planchers et reprend les variantes à bandes et à pont sur eau.
 - [Pièges et brûlures](tools/parity/Traps.md). Une plaque inactive, un foyer qui se propage et un personnage en feu ont des états distincts. La campagne utilise un compteur simplifié.
-- [Capacité des sauvegardes](tools/parity/DoorStorage.md). Le format 6/7 garde 14 octets réservés. Une compression des portes pourrait porter la marge à 57 octets si la borne issue de l’Atlas se confirme en campagne.
+- [Capacité des sauvegardes](tools/parity/DoorStorage.md). Les formats 6/7 et 6/8 gardent 14 octets réservés. Le modèle sans compression des portes peut conserver 133 coupes, pour 125 observées au maximum dans les égouts. La simulation des portes par préfixes laisserait 57 octets en conservant une marge de trois octets.
 
 ## English summary
 

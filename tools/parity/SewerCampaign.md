@@ -9,7 +9,7 @@ Le plan 12 conserve les vingt étages procéduraux de [M207-Campaign](Campaign.m
 1. [integration207.inc](../../Sources/integration207.inc) établit le plan, les seuils et les emplacements. La réservation intervient même quand un objet a déjà été pris. L’entrée, la sortie, le butin, les acteurs et les obstacles restent prioritaires. Le jeu original place une partie de ces éléments après la peinture. Cette différence protège les accès et explique les interruptions visibles dans certaines bandes.
 2. [rooms207.inc](../../Sources/rooms207.inc) parcourt les rectangles standard. Le flux local commence à `graine + 40503 × profondeur + 32749 × numéro_de_salle`, modulo 65 536. Chaque tirage remplace `s` par `(25173 × s + 13849) mod 65536`. Le premier doit être inférieur à 13 108. Le deuxième sélectionne `(6 × s) >> 16`. La comparaison Java applique le même générateur sur les rectangles de l’Atlas. Cette convention permet de régénérer un étage isolé. Elle diffère du flux global de l’application Android.
 3. [nature207.inc](../../Sources/nature207.inc) calcule l’eau puis l’herbe avec un seul flux démarrant à `graine + 40503 × profondeur`. Les probabilités de départ en ambiance ordinaire valent 45 % et 40 % (seuils entiers 29 492 et 26 215). Cinq passes pour l’eau puis quatre pour l’herbe. Chaque passe compte les neuf cases, centre inclus. Le 68000 traite les 32 colonnes d’une ligne simultanément avec des opérations binaires. Les bordures des deux tableaux alternés suivent celles du code Java. Les tableaux sont réinitialisés à chaque étage.
-4. Seules les cellules disponibles des salles standard reçoivent les nappes ordinaires. L’eau prime. Les salles de type piscine et jardin conservent leurs règles propres. La densité du voisinage détermine les hautes herbes. Le plan graphique garde l’herbe basse, traversable comme le sol. La routine du jardin M62 peut encore ajouter des touffes près de sa plante à l’étage 3, sans recouvrir le bois.
+4. Seules les cellules disponibles des salles standard reçoivent les nappes ordinaires. L’eau prime. Les salles de type piscine et jardin conservent leurs règles propres. La densité du voisinage détermine les hautes herbes. Le plan graphique garde l’herbe basse, traversable comme le sol. La routine du jardin M62 peut encore ajouter des touffes près de sa plante à l’étage 3, sans recouvrir le bois. Sur les cinq étages à jardin, les anciens emplacements des plaques et des clés restent réservés même après utilisation. Les rôles sont encore disponibles dans `vision` à cet instant. La protection intervient avant la reconstruction de la visibilité.
 5. [sewers207.inc](../../Sources/sewers207.inc) copie le terrain avant la reprise des modifications de jeu. Les seuils et les positions de clés sont normalisés pour que le nombre de tirages reste stable après ouverture ou collecte. Le flux de décoration démarre à `graine XOR (40503 × profondeur)`. Les murs au-dessus de l’eau deviennent des écoulements avec une chance sur quatre sur la première ligne, une sur deux ailleurs s’il y a aussi un mur au-dessus. La probabilité d’une dalle décorée vaut le carré du nombre de murs orthogonaux voisins divisé par seize. Le panneau inflammable demanderait un état de jeu supplémentaire.
 6. [video.inc](../../Sources/video.inc) et [eau.inc](../../Sources/eau.inc) lisent le décor et les états de jeu. Les objets et acteurs gardent la priorité. La génération n’effectue aucune écriture de sauvegarde supplémentaire.
 
@@ -48,7 +48,7 @@ La [construction](../campaign207.py) vérifie que les emplacements des nouvelles
 
 ## Reproduire
 
-Les [tests Geolith](../../GEOLITH.md) de base ne demandent que les BIOS comme données privées. Les comparaisons ci-dessous ajoutent un JDK 21, [le ZIP du jeu et PD-classes](../../UPSTREAM.md). Le dossier du moteur doit contenir `com/watabou/utils` avec les sources à la révision `c0b690a4163020963e70a58a7d4f27965dc8f134`. Utiliser des chemins absolus pour les variables. Les trois premières commandes s’exécutent depuis la racine du dépôt.
+Les [tests Geolith](../../GEOLITH.md) de base ne demandent que les BIOS comme données privées. Les comparaisons ci-dessous ajoutent un JDK 21, [le ZIP du jeu et PD-classes](../../UPSTREAM.md). Le dossier du moteur doit contenir `com/watabou/utils` avec les sources à la révision `c0b690a4163020963e70a58a7d4f27965dc8f134`. Utiliser des chemins absolus pour les variables. Les commandes s’exécutent depuis la racine du dépôt.
 
 ```bash
 export SEWER_ZIP=/path/to/pixel-dungeon-master.zip
@@ -65,7 +65,24 @@ CAMPAIGN_REFERENCE=/path/to/reference CAMPAIGN_JOBS=4 \
   bash test-campaign.sh --nature /path/to/bios --exhaustive
 ```
 
-Dans le dossier `Validation` imprimé par le banc, les sommes de contrôle concernent la génération. Les essais à la manette exécutent la ROM jouable. Le mode `--sample` utilise `64 × i + ((55 × i + 1) mod 64)` pour `i` de 0 à 1 023, avec alternance des quatre héros. Les quatre sauvegardes par partie sont rechargées dans des processus séparés.
+Dans le dossier `Validation` imprimé par le banc, les sommes de contrôle concernent la génération. Les essais à la manette exécutent la ROM jouable. Le mode `--sample` utilise `64 × i + ((55 × i + 1) mod 64)` pour `i` de 0 à 1 023, avec alternance des quatre héros. Les quatre sauvegardes par partie sont rechargées dans des processus séparés. Le mode `--gardens` parcourt la campagne entière, avec une graine par tranche de 512 selon `512 × i + ((131 × i + 7) mod 512)`, puis vérifie les cartes des étages 3, 8, 13, 18 et 23.
+
+### Isoler les changements de terrain
+
+Pour la comparaison entre campagnes, lancer aussi la [commande exhaustive](../../GEOLITH.md) sans `--nature`, avec le même répertoire `Reference`. Passer les deux répertoires `Validation` dans l’ordre suivant. Le script contrôle les empreintes des traces avant toute comparaison. Il accepte les changements entre les codes 1, 2 et 9 aux étages 1 à 4 et les seuls changements 2 vers 1 aux huit positions du jardin sur les autres profondeurs concernées. Les comparaisons portent sur le terrain de collision initial. Le plan de décoration est vérifié séparément.
+
+```bash
+CAMPAIGN_REFERENCE=/path/to/reference CAMPAIGN_JOBS=4 \
+  bash test-campaign.sh /path/to/bios --exhaustive
+python3 -IB tools/parity/compare_sewers.py /path/to/classic-validation /path/to/sewers-validation
+python3 -B tools/parity/test_compare_sewers.py
+```
+
+Le parcours des jardins alterne les héros avec une exception documentée. Le guerrier a perdu la partie au 19ᵉ sur 13653. La chasseuse atteint les cinq jardins avec la même graine.
+
+### Vérifier les cartes entre versions
+
+Le mode `--migration` construit les deux ROM jouables vérifiées. Sur chaque BIOS et chacune des graines 1 à 16, la première ROM joue la campagne et écrit une carte à chaque sortie puis après la prise de l’Amulette. Pour chacune de ces 26 cartes, M207-Sewers charge l’image, vérifie le plan 11 et réécrit la carte. M207-Campaign relit ensuite la même sauvegarde. Le banc compare les données PD68 extraites, le terrain, la RAM de campagne, les états des portes, les clés, les charges et le ralentissement. Il exclut uniquement les marques décoratives absentes de la première ROM. Un test inverse sur la graine 00308 vérifie que l’ancienne ROM refuse une nouvelle carte 6/8 et préserve l’image insérée.
 
 ## English summary
 

@@ -12,6 +12,8 @@ Use the campaign dependencies below. **Put `--nature` before the BIOS path**. Ev
 bash test-campaign.sh --nature /path/to/bios --quick
 CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --sewer
 CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --sample
+CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --gardens
+CAMPAIGN_JOBS=3 bash test-campaign.sh --nature /path/to/bios --migration
 CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --survey
 CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --boundary
 CAMPAIGN_JOBS=4 bash test-campaign.sh --nature /path/to/bios --exhaustive
@@ -20,7 +22,9 @@ CAMPAIGN_JOBS=4 bash test-campaign.sh --nature /path/to/bios --exhaustive
 | Mode | Parcours à la manette / Controller routes | Graines de diagnostic par BIOS / Diagnostic seeds per BIOS |
 |---|---|---:|
 | `--quick` | 10 contrôles courts / Short checks | 16 |
-| `--sewer` | 17 graines × 2 BIOS, 4 reprises par parcours / Four cold loads per route | 64 |
+| `--sewer` | 20 graines × 2 BIOS, 4 reprises par parcours / Four cold loads per route | 64 |
+| `--migration` | 16 graines × 2 BIOS, aller-retour des cartes 6/7 aux 26 étages / Legacy card round trips on every floor | 16 |
+| `--gardens` | 128 campagnes × 2 BIOS, 5 reprises aux jardins / Five garden loads per full run | 128 |
 | `--sample` | 1 024 graines espacées × 2 BIOS, 4 reprises chacune / Stratified sample with four cold loads | 1 024 |
 | `--full` | 28 parcours dont les quatre classes / Includes all four classes | 256 |
 | `--survey` | 92 parcours dont 64 campagnes supplémentaires / Adds 64 campaigns | 1 024 |
