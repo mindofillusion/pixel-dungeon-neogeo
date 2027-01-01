@@ -20,7 +20,8 @@
     "files": [
       "tools/SewerNature.java.in", "tools/SewerRooms.java.in",
       "tools/parity/sewer_reference.py", "tools/parity/sewer_rooms.py",
-      "tools/parity/door_prefix.py", "tools/parity/sewer_state.py", "tools/geolith/sewer_cards.py",
+      "tools/parity/compare_sewers.py", "tools/parity/door_prefix.py",
+      "tools/parity/sewer_state.py", "tools/geolith/sewer_cards.py",
       "tools/geolith/matrix207.py", "tools/test_storage.py"
     ],
     "checks": ["test-campaign.sh", "rebuild-campaign.sh"]
