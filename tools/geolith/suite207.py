@@ -15,6 +15,18 @@ DRIVER = Path(__file__).with_name("route207.py").resolve()
 
 
 def scenarios(mode):
+    if mode == "gardens":
+        # Complete expeditions, one per 512-seed interval on each BIOS.
+        # Save after the RAM check at all five M62 garden exits.
+        for i in range(128):
+            seed = 512*i + ((131*i + 7) % 512)
+            hero = (i + i//4) % 4
+            for system in ("aes", "mvs"):
+                yield system, f"gardens{seed}", [
+                    f"{hero} gardens seed {seed}",
+                    *[f"0 restart garden{floor}" for floor in (3, 8, 13, 18, 23)],
+                ]
+        return
     if mode == "sample":
         # Four seeds per high byte, one in each 64-seed interval.
         # The low six bits run through all values every 64 cases.
@@ -141,5 +153,5 @@ if __name__ == "__main__":
     for name in ("bench", "bios", "rom", "out"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--jobs", type=int, default=1)
-    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer", "sample"), default="full")
+    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary", "sewer", "sample", "gardens"), default="full")
     run(**vars(cli.parse_args()))

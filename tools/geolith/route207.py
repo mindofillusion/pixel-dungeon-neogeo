@@ -149,7 +149,7 @@ def oldcard():
 
 
 def start207():
-    if "boundary" in sys.argv or "sewer" in sys.argv:
+    if any(flag in sys.argv for flag in ("boundary", "sewer", "gardens")):
         # Enter a five-digit seed through the title editor, starting at 00001.
         go(7, 129)
         go(7)
@@ -274,6 +274,9 @@ def run():
         compare()
         if "cards" in sys.argv and level in (1, 5, 11, 19, 24, 25):
             writecard(str(level))
+        if "gardens" in sys.argv and level in (3, 8, 13, 18, 23):
+            assert NATURE and ram()[169] == 12
+            writecard("garden" + str(level))
         snap("exit" + str(level))
         if "sewer" in sys.argv:
             assert NATURE and ram()[169] == 12

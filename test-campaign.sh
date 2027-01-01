@@ -10,7 +10,7 @@ if [[ ${1:-} == --nature ]]; then
     shift
 fi
 if [[ $# -lt 1 || $# -gt 2 || ! -d $1 ]]; then
-    echo "Usage: bash test-campaign.sh [--nature] BIOS_DIRECTORY [--quick|--full|--survey|--boundary|--sewer|--sample|--exhaustive]" >&2
+    echo "Usage: bash test-campaign.sh [--nature] BIOS_DIRECTORY [--quick|--full|--survey|--boundary|--sewer|--sample|--gardens|--exhaustive]" >&2
     exit 2
 fi
 root=$(cd "$(dirname "$0")" && pwd)
@@ -21,11 +21,12 @@ case "$level" in
     --full) mode=full; count=256 ;;
     --survey) mode=survey; count=1024 ;;
     --boundary) mode=boundary; count=16 ;;
-    --sewer|--sample)
+    --sewer|--sample|--gardens)
         [[ $variant == nature ]] || { echo "Use --nature for $level" >&2; exit 2; }
         mode=${level#--}
         count=64
-        if [[ $mode == sample ]]; then count=1024; fi ;;
+        if [[ $mode == sample ]]; then count=1024; fi
+        if [[ $mode == gardens ]]; then count=128; fi ;;
     --exhaustive) mode=full; count=4096 ;;
     *) echo "Unexpected mode: $level" >&2; exit 2 ;;
 esac
