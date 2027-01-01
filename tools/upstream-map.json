@@ -28,6 +28,7 @@
       "tools/geolith/suite207.py",
       "tools/geolith/title207.py",
       "tools/geolith/matrix207.py",
+      "tools/geolith/summary207.py",
       "tools/parity/compare_campaign.py"
     ],
     "checks": [

@@ -137,7 +137,20 @@ def oldcard():
 
 
 def start207():
-    if "seed" in sys.argv:
+    if "boundary" in sys.argv:
+        # Enter a five-digit seed through the title editor, starting at 00001.
+        go(7, 129)
+        go(7)
+        assert word(0x4EC) == 1
+        for _ in range(4):
+            tap(4)
+        for digit in f"{value_arg()-1:05d}":
+            for _ in range(int(digit)):
+                tap(1)
+            tap(8)
+        tap(16)
+        assert not word(0x4EC) and state()[8] == value_arg()
+    elif "seed" in sys.argv:
         value = int(sys.argv[sys.argv.index("seed") + 1])
         for _ in range((value - 1) % 65536 if value < 32769 and value else (1 - value) % 65536):
             tap(1 if 0 < value < 32769 else 2)
@@ -233,6 +246,15 @@ def run():
                     move(s[41])
                     tap(16)
                 assert state()[18] & 2, state()
+        if "boundary" in sys.argv and level == int(sys.argv[-1]):
+            assert len(doors()) == 29
+            gate = doors()[28]
+            move(gate)
+            assert terrain()[gate] == 6
+            compare()
+            assert ram()[283 + 20 * (level - 1)] & 3 == 1
+            writecard("gate")
+            print("GATE", level, gate, word(0x9830), frames)
         move(state()[23])
         if level % 5 == 4:
             while state()[3] < 29 and state()[6]:

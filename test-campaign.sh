@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 if [[ $# -lt 1 || $# -gt 2 || ! -d $1 ]]; then
-    echo "Usage: bash test-campaign.sh BIOS_DIRECTORY [--quick|--full|--survey|--exhaustive]" >&2
+    echo "Usage: bash test-campaign.sh BIOS_DIRECTORY [--quick|--full|--survey|--boundary|--exhaustive]" >&2
     exit 2
 fi
 root=$(cd "$(dirname "$0")" && pwd)
@@ -13,6 +13,7 @@ case "$level" in
     --quick) mode=quick; count=16 ;;
     --full) mode=full; count=256 ;;
     --survey) mode=survey; count=1024 ;;
+    --boundary) mode=boundary; count=16 ;;
     --exhaustive) mode=full; count=4096 ;;
     *) echo "Unexpected mode: $level" >&2; exit 2 ;;
 esac
@@ -59,8 +60,12 @@ if [[ $level == --exhaustive ]]; then
     export -f matrix
     export root bios out P B count
     seq 0 4096 61440 | xargs -P "$jobs" -n1 bash -c 'matrix "$1"' _
+    python3 -IB "$root/tools/geolith/summary207.py" "$out" | tee "$out/matrix.txt"
+    cmp <(grep '^sha256_of_' "$out/matrix.txt") \
+        <(grep '^sha256_of_' "$root/Validation/M207-Campaign/matrix.txt")
     if [[ -n ${CAMPAIGN_REFERENCE:-} ]]; then
         python3 -IBu "$root/tools/parity/compare_campaign.py" "$CAMPAIGN_REFERENCE" "$out" | tee "$out/reference.log"
+        cmp "$out/reference.log" "$root/Validation/M207-Campaign/reference.txt"
     fi
 else
     matrix 0

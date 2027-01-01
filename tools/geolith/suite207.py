@@ -16,6 +16,23 @@ DRIVER = Path(__file__).with_name("route207.py").resolve()
 
 def scenarios(mode):
     for system in ("aes", "mvs"):
+        if mode == "boundary":
+            # All eight occurrences of 29 stored thresholds in the Java projection.
+            for seed, level in (
+                (4249, 24),
+                (9344, 24),
+                (13550, 23),
+                (19045, 22),
+                (38583, 24),
+                (44078, 23),
+                (44752, 23),
+                (49847, 23),
+            ):
+                yield system, f"gate{seed}", [
+                    f"0 boundary seed {seed} {level}",
+                    "0 restart gate",
+                ]
+            continue
         pins = "" if system == "aes" else "ram"
         yield system, "legacy", ["0 old"]
         yield system, "storage", [f"0 {pins} storage"]
@@ -102,5 +119,5 @@ if __name__ == "__main__":
     for name in ("bench", "bios", "rom", "out"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--jobs", type=int, default=1)
-    cli.add_argument("--mode", choices=("quick", "full", "survey"), default="full")
+    cli.add_argument("--mode", choices=("quick", "full", "survey", "boundary"), default="full")
     run(**vars(cli.parse_args()))
