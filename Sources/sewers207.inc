@@ -29,6 +29,25 @@ sewerPaint207:
 .next:
  dbra d7,.door
 .ready:
+ ifd NATURE207
+ cmpi.b #12,layout34
+ bne.s .snapshotReady
+ lea grassPlane207,a1
+ moveq #33,d5
+.overlay:
+ move.w d5,d0
+ lsr.w #3,d0
+ move.w d5,d2
+ not.w d2
+ btst d2,(a1,d0.w)
+ beq.s .advanceGrass
+ move.b #2,(a0,d5.w)
+.advanceGrass:
+ addq.w #1,d5
+ cmpi.w #991,d5
+ blo.s .overlay
+.snapshotReady:
+ endif
  ifd MATRIX207
  lea $10d000,a2
  btst #0,$10aff7

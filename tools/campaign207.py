@@ -62,6 +62,47 @@ def title(image):
                                 image[addr + p] ^= bit
 
 
+def sink_frames(image):
+    """Ten 50 ms phases using the campaign's existing drain and water tiles."""
+    base = len(image) - 1048576
+    first = 6521
+    if any(image[base + first*128:base + (first+20)*128]):
+        raise ValueError("Sewer tile range occupied")
+
+    def dot(tile, x, y, colour):
+        pos = (64 if x < 8 else 0) + y*4
+        bit = 1 << (x & 7)
+        for i, delta in enumerate((0, 2, 1, 3)):
+            if colour & (1 << i):
+                tile[pos+delta] |= bit
+            else:
+                tile[pos+delta] &= ~bit
+
+    for phase in range(10):
+        src = base + 27*128
+        drain = image[src:src+128]
+        src = base + (232 + phase*8//10)*128
+        water = image[src:src+128]
+        # SewerLevel.WaterParticle starts at y=9 with acceleration 50 px/s².
+        # Quantize to the existing wall palette, no new sprite or alpha layer.
+        for age in range(9, -1, -1):
+            x = (7, 9, 8, 6, 8, 7, 6, 9, 7, 8)[(phase-age) % 10]
+            y = 9 + (age*age + 8)//16
+            dot(drain, x, y, 15 if age < 7 else 9)
+            if age < 5:
+                dot(drain, x+1, y+1, 8)
+        # One ripple every five phases, centred on the water's top edge.
+        r = phase % 5 + 1
+        for x in range(-r, r+1):
+            y = (r*r-x*x + r)//(2*r)
+            dot(water, x+8, y, 4 if r < 5 else 3)
+            if y:
+                dot(water, x+8, y-1, 1)
+        for index, tile in ((first+phase, drain), (first+10+phase, water)):
+            start = base + index*128
+            image[start:start+128] = tile
+
+
 def art(image):
     """Use Watabou's LOCKED_DOOR (tile 10) from each supplied biome."""
     from PIL import Image
@@ -160,7 +201,8 @@ def art(image):
             )
 
 
-def build(assembler, rom, output, matrix=False, base=0, sewers=False):
+def build(assembler, rom, output, matrix=False, base=0, sewers=False, nature=False):
+    sewers = sewers or nature
     image = bytearray(rom.read_bytes())
     if hashlib.sha256(image).hexdigest() != BASE:
         raise ValueError("Original M206 campaign cartridge required")
@@ -208,6 +250,8 @@ def build(assembler, rom, output, matrix=False, base=0, sewers=False):
             raise ValueError("Classic engine mismatch")
         code = assemble(
             "-DCAMPAIGN207=1", *(["-DSEWERS207=1"] if sewers else []),
+            *(["-DNATURE207=1"] if nature else []),
+            *(["-DSINK207=1"] if nature and not matrix else []),
             *(["-DMATRIX207=1", f"-DBASE207={base}"] if matrix else [])
         )
         if code.count(b"END207") != 1:
@@ -220,11 +264,13 @@ def build(assembler, rom, output, matrix=False, base=0, sewers=False):
         image[4096 + 0x80000 : 4096 + 0x80000 + len(atlas)] = swap(atlas)
         image[44:77] = (b"PD M207 MATRIX" if matrix else b"PD M207 CAMPAIGN").ljust(33, b"\0")
         if sewers and not matrix:
-            image[44:77] = b"PD M207 SEWERS".ljust(33, b"\0")
+            image[44:77] = (b"PD M207 NATURE" if nature else b"PD M207 SEWERS").ljust(33, b"\0")
         art(image)
         # The diagnostic image never displays the title.
         if not matrix:
             title(image)
+            if nature:
+                sink_frames(image)
         with output.open("xb") as f:
             f.write(image)
         print("M207", len(main), len(atlas), hashlib.sha256(image).hexdigest())
@@ -237,6 +283,7 @@ if __name__ == "__main__":
     cli.add_argument("--matrix", action="store_true", help="diagnostic cartridge only")
     cli.add_argument("--base", type=int, default=0, help="first seed in diagnostic")
     cli.add_argument("--sewers", action="store_true", help="SewerLevel decoration on depths 1-4")
+    cli.add_argument("--nature", action="store_true", help="sewer water and grass on layout 12")
     args = cli.parse_args()
     if not 0 <= args.base <= 65535 or (args.base and not args.matrix):
         cli.error("Invalid starting seed")

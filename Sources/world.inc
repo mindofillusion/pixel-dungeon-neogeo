@@ -140,7 +140,11 @@ generate:
  move.b #10,layout34
  tst.w demo7
  bne.s .scripted207
+ ifd NATURE207
+ move.b #12,layout34
+ else
  move.b #11,layout34
+ endif
 .scripted207:
  jsr reset207.l
  else
@@ -207,7 +211,11 @@ generate:
  dbra d0,.empty
  ifd CAMPAIGN207
  cmpi.b #11,layout34
+ ifd NATURE207
+ blo.s .old
+ else
  bne.s .old
+ endif
  tst.w boss5
  bne.s .old
  cmpi.w #26,depth

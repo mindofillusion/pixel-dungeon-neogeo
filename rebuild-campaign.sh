@@ -4,8 +4,13 @@
 set -euo pipefail
 umask 077
 root=$(cd "$(dirname "$0")" && pwd)
+nature=no
+if [[ ${1:-} == --nature ]]; then
+    nature=yes
+    shift
+fi
 if [[ $# -gt 1 || ( $# -eq 1 && $1 != --matrix ) ]]; then
-    echo "Usage: bash rebuild-campaign.sh [--matrix]" >&2
+    echo "Usage: bash rebuild-campaign.sh [--nature] [--matrix]" >&2
     exit 2
 fi
 stage=$(mktemp -d "${TMPDIR:-/tmp}/campaign207.XXXXXXXX")
@@ -41,4 +46,15 @@ if [[ ${1:-} == --matrix ]]; then
     build matrix.neo --matrix
     (cd "$stage" && sha256sum -c "$checks/matrix.sha256")
 fi
-echo "ROM: $stage/Pixel-Dungeon-M207-Campaign.neo"
+rom=Pixel-Dungeon-M207-Campaign.neo
+if [[ $nature == yes ]]; then
+    checks="$root/Validation/M207-Sewers"
+    rom=Pixel-Dungeon-M207-Sewers.neo
+    build "$rom" --nature
+    (cd "$stage" && sha256sum -c "$checks/ROM-SHA256.txt")
+    if [[ ${1:-} == --matrix ]]; then
+        build nature-matrix.neo --matrix --nature
+        (cd "$stage" && sha256sum -c "$checks/matrix.sha256")
+    fi
+fi
+echo "ROM: $stage/$rom"

@@ -161,6 +161,9 @@ duelstart:
     include "integration207.inc"
     ifd SEWERS207
     include "sewers207.inc"
+    ifd NATURE207
+    include "nature207.inc"
+    endif
     endif
     ifd MATRIX207
     include "matrix207.inc"

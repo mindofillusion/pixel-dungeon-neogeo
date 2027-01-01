@@ -112,6 +112,10 @@ prepare:
  beq.s .oldLook
  cmpi.w #4,depth
  bhi.s .oldLook
+ ifd NATURE207
+ cmpi.b #2,d0
+ beq.s .sewer
+ endif
  cmpi.b #1,d0
  beq.s .sewer
  cmpi.b #4,d0
@@ -395,6 +399,17 @@ prepare:
  move.w #$fa00,d1
  bra.w .put5
 .next28:
+ ifd SINK207
+ cmpi.w #18,d0
+ bne.s .water207
+ tst.w liveMap207
+ beq.s .dry44
+ cmpi.w #4,depth
+ bhi.s .dry44
+ jsr collect44.l
+ bra.s .dry44
+.water207:
+ endif
  cmpi.w #9,d0
  bne.s .dry44
  jsr collect44.l
@@ -453,6 +468,32 @@ prepare:
  ; a newly placed object, a revealed passage or an inactive plate.
 sewerTile207:
  lea sewerPlane207,a6
+ ifd NATURE207
+ cmpi.b #12,layout34
+ bne.s .classic
+ cmpi.b #2,(a6,d5.w)
+ bne.s .classic
+ cmpi.b #2,d0
+ bne.s .low
+ moveq #17,d0
+ rts
+.low:
+ cmpi.b #1,d0
+ bne.s .done
+ moveq #2,d0
+ rts
+.classic:
+ ; Retain the old high-grass variant on layout 11.
+ cmpi.b #2,d0
+ bne.s .normal
+ cmpi.w #32,d1
+ bne.s .done
+ btst #1,d2
+ beq.s .done
+ moveq #17,d0
+ rts
+.normal:
+ endif
  cmpi.b #1,d0
  bne.s .wall
  cmpi.b #16,(a6,d5.w)

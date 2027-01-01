@@ -298,7 +298,11 @@ manage:
  blo.w invalid
 .no35:
  ifd CAMPAIGN207
+ ifd NATURE207
+ cmpi.b #12,169(a0)
+ else
  cmpi.b #11,169(a0)
+ endif
  else
  cmpi.b #10,169(a0)
  endif

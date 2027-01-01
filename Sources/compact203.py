@@ -6,6 +6,8 @@ SIZE = 832
 M5 = b"PIXEL DUNGEON M5    PD68\0\5\0\5IR68"
 M6 = b"PIXEL DUNGEON M6    PD68\0\6\0\6IR68"
 CAMPAIGN = b"PIXEL DUNGEON M6    PD68\0\6\0\7IR68"
+NATURE = b"PIXEL DUNGEON M6    PD68\0\6\0\x08IR68"
+LAYOUTS = {11: CAMPAIGN, 12: NATURE}
 ACTIVE = b"PIXEL DUNGEON M6    PD68\0\6\0\5IR68"
 OLD = struct.Struct(">HHBBBB4H4B")
 NEW = struct.Struct(">6B4H")
@@ -71,23 +73,23 @@ def _unpack(data):
 
 
 def pack(data):
-    if checked(data)[169] == 11:
+    if checked(data)[169] >= 11:
         raise ValueError("use pack_campaign with the door and fall state")
     return _pack(data)
 
 
 def unpack(data):
-    if checked(data)[169] == 11:
-        raise ValueError("use unpack_campaign for layout 11")
+    if checked(data)[169] >= 11:
+        raise ValueError("use unpack_campaign for campaign layouts")
     return _unpack(data)
 
 
 def pack_campaign(data, doors, slow):
     """The expanded 832-byte block alone cannot describe this layout."""
-    if checked(data)[169] != 11 or len(doors) != 140 or not 0 <= slow <= 10:
+    if checked(data)[169] not in LAYOUTS or len(doors) != 140 or not 0 <= slow <= 10:
         raise ValueError("campaign fields")
     out = bytearray(_pack(data))
-    out[:32] = CAMPAIGN
+    out[:32] = LAYOUTS[data[169]]
     out[644:784] = doors
     out[784:786] = slow.to_bytes(2, "big")
     out[56:60] = checksum(out)
@@ -97,7 +99,7 @@ def pack_campaign(data, doors, slow):
 def unpack_campaign(data):
     checked(data)
     slow = int.from_bytes(data[784:786], "big")
-    if data[:32] != CAMPAIGN or data[169] != 11 or slow > 10 or any(data[786:800]):
+    if data[:32] != LAYOUTS.get(data[169]) or slow > 10 or any(data[786:800]):
         raise ValueError("campaign header, duration or padding")
     block = bytearray(data)
     block[:32] = M6

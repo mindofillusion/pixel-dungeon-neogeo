@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Sources"))
 from compact203 import ACTIVE, M5, M6, OLD, checked, checksum, pack, pack_floor, unpack, unpack_floor
-from compact203 import CAMPAIGN, pack_campaign, unpack_campaign
+from compact203 import CAMPAIGN, NATURE, pack_campaign, unpack_campaign
 from lire_carte import extraire, lecture
 
 
@@ -49,6 +49,28 @@ class StorageTests(unittest.TestCase):
             bad[offset] ^= 128
             with self.assertRaises(ValueError):
                 unpack_campaign(bad)
+
+    def test_sewer_versions(self):
+        data = bytearray(payload([bytes(20)] * 26))
+        data[60] = 4
+        for layout, tag in ((11, CAMPAIGN), (12, NATURE)):
+            data[169] = layout
+            data[56:60] = checksum(data)
+            for duration in range(11):
+                disk = pack_campaign(data, bytes(range(140)), duration)
+                self.assertEqual(disk[:32], tag)
+                self.assertEqual(unpack_campaign(disk), (data, bytes(range(140)), duration))
+                self.assertEqual("6/8" in lecture(disk), layout == 12)
+                self.assertEqual("6/8" in lecture(disk, True), layout == 12)
+            for offset, value in [(27, 8 if layout == 11 else 7), (169, 23 - layout),
+                                  (169, 13), (169, 10), (784, 1), (786, 1), (799, 255)]:
+                bad = bytearray(disk)
+                bad[offset] = value
+                bad[56:60] = checksum(bad)
+                with self.assertRaises(ValueError):
+                    unpack_campaign(bad)
+                with self.assertRaises(ValueError):
+                    lecture(bad)
 
     def test_domain(self):
         for pos in range(1024):

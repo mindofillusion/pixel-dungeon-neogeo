@@ -274,6 +274,14 @@ populate207:
  bne.s .paint
  clr.w mobs+6
 .paint:
+ ifd NATURE207
+ cmpi.b #12,layout34
+ bne.s .classicPaint
+ cmpi.w #4,depth
+ bhi.s .classicPaint
+ bra.w nature207
+.classicPaint:
+ endif
  ; Nature is walkable. Keep every threshold, anchor and stair clear.
  cmpi.w #21,depth
  beq.s .end
@@ -591,9 +599,17 @@ revealAll207:
 
  ; Layout 11 uses PD68 version pair 6/7 on disk. Keep 6/5 in live RAM.
 encode207:
+ ifd NATURE207
+ cmpi.b #12,169(a0)
+ bne.s .classic
+ move.w #8,26(a0)
+ bra.s .shared
+.classic:
+ endif
  cmpi.b #11,169(a0)
  bne.s .end
  move.w #7,26(a0)
+.shared:
  move.w slow207,784(a0)
  lea extension207,a1
  lea 644(a0),a2
@@ -604,10 +620,19 @@ encode207:
 .end:
  rts
 decode207:
+ ifd NATURE207
+ cmpi.b #12,169(a0)
+ bne.s .classic
+ cmpi.l #$00060008,24(a0)
+ bne.s .bad
+ bra.s .shared
+.classic:
+ endif
  cmpi.b #11,169(a0)
  bne.s .old
  cmpi.l #$00060007,24(a0)
  bne.s .bad
+.shared:
  cmpi.w #10,784(a0)
  bhi.s .bad
  move.w 784(a0),staged207+140
@@ -631,7 +656,11 @@ accept207:
  clr.w slow207
  clr.w fall207
  cmpi.b #11,169(a0)
+ ifd NATURE207
+ blo.s .end
+ else
  bne.s .end
+ endif
  move.w staged207+140,slow207
  lea staged207,a1
  lea extension207,a2

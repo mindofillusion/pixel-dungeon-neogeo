@@ -66,18 +66,20 @@ def lecture(image, english=False):
         image = extraire(image)
     elif len(image) != 832:
         raise ValueError("taille attendue de 2 048 ou 832 octets")
-    if image[:32] not in (compact203.M5, compact203.M6, compact203.CAMPAIGN, compact203.ACTIVE):
+    if image[:32] not in (compact203.M5, compact203.M6, compact203.CAMPAIGN, compact203.NATURE, compact203.ACTIVE):
         raise ValueError("entrée incompatible avec PD68 M5/M6")
     if zlib.crc32(image[:56] + image[60:]) != int.from_bytes(image[56:60], "big"):
         raise ValueError("CRC incorrect")
     suffix = ""
-    if image[:32] == compact203.CAMPAIGN:
+    if image[:32] in (compact203.CAMPAIGN, compact203.NATURE):
         try:
             image, _, slow = compact203.unpack_campaign(image)
         except ValueError as exc:
             raise ValueError("campagne M207 invalide") from exc
         suffix = f" · M207 · slow {slow}" if english else f" · M207 · lenteur {slow}"
-    elif image[:32] == compact203.M5 and image[169] == 11:
+        if image[169] == 12:
+            suffix += " · 6/8"
+    elif image[:32] == compact203.M5 and image[169] >= 11:
         raise ValueError("campagne M207 invalide")
     elif image[:32] == compact203.M6:
         try:
