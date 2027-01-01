@@ -68,14 +68,21 @@ def packed():
     return disk
 
 
+def sewer_marks():
+    # Ignore non-visual bytes such as the open/closed state of a chest.
+    if not cart[44:77].startswith(b"PD M207 SEWERS") or state()[2] > 4 or not word(0x9800):
+        return b""
+    return bytes(c if c in (16, 18) else 0 for c in C.string_at(w + 0xA800, 1024))
+
+
 def compare():
     op(4, 28)
-    before = ram(), terrain(), C.string_at(w + 0x9B00, 140)
+    before = ram(), terrain(), C.string_at(w + 0x9B00, 140), sewer_marks()
     assert word(0x501A) == 7 and C.string_at(w + 0x5000, 832) == packed()
     tap(128)
     op(8, 29)
     settle()
-    after = ram(), terrain(), C.string_at(w + 0x9B00, 140)
+    after = ram(), terrain(), C.string_at(w + 0x9B00, 140), sewer_marks()
     for a1, b1 in zip(before, after):
         assert a1 == b1, [(i, x, y) for i, (x, y) in enumerate(zip(a1, b1)) if x != y][:16]
 
@@ -86,6 +93,7 @@ def signature():
         + terrain()
         + C.string_at(w + 0x9B00, 140)
         + struct.pack(">HHH", word(0x9D90), word(0x9DB6), word(0x9DC0))
+        + sewer_marks()
     )
 
 

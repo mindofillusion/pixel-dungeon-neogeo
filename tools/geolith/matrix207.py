@@ -100,7 +100,7 @@ def check(page, seed, depth, stats):
     return raw
 
 
-def run(system, rom, bios, library, base, count, trace=None):
+def run(system, rom, bios, library, base, count, trace=None, sewers=None):
     if not __debug__ or not 0 <= base < base + count <= 65536:
         raise ValueError("Invalid run")
     core = C.CDLL(str(library.resolve()))
@@ -125,6 +125,9 @@ def run(system, rom, bios, library, base, count, trace=None):
     previous = seq = peak = 0
     stats = Counter()
     digest = hashlib.sha256()
+    # Optional stream for the SEWERS207 diagnostic. Both buffers are written
+    # before the serial changes, like the main double-buffered snapshot.
+    extra = sewers.open("xb") if sewers else None
     out = trace.open("xb") if trace else None
     try:
         for frame in range(1500 + count * 26 * 180):
@@ -153,6 +156,15 @@ def run(system, rom, bios, library, base, count, trace=None):
                     )
                 print("failed", seed, depth, frame, page[:128].hex(), flush=True)
                 raise
+            if extra:
+                if depth <= 4:
+                    pair = C.string_at(ram + 0xD000 + 2048 * (seq & 1), 2048)
+                    assert pair[:32] == bytes([4]) * 32, (seed, depth, "sewer bank")
+                    entry = struct.unpack_from(">H", page, 44)[0]
+                    assert pair[entry] == pair[entry + 1024] == 7
+                    extra.write(pair)
+                if depth < 26 and depth % 5:
+                    extra.write(page[177:178])  # low byte of numberDoors207
             digest.update(raw)
             if out:
                 out.write(raw)
@@ -174,6 +186,8 @@ def run(system, rom, bios, library, base, count, trace=None):
     finally:
         if out:
             out.close()
+        if extra:
+            extra.close()
     raise AssertionError("Incomplete matrix")
 
 
@@ -185,4 +199,5 @@ if __name__ == "__main__":
     cli.add_argument("--base", type=int, default=0)
     cli.add_argument("--count", type=int, default=64)
     cli.add_argument("--trace", type=Path)
+    cli.add_argument("--sewers", type=Path, help="write sewer and threshold evidence")
     run(**vars(cli.parse_args()))

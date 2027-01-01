@@ -107,6 +107,20 @@ prepare:
  tst.b (a2,d5.w)
  beq.w .dark
  move.b (a3,d5.w),d0
+ ifd SEWERS207
+ tst.w liveMap207
+ beq.s .oldLook
+ cmpi.w #4,depth
+ bhi.s .oldLook
+ cmpi.b #1,d0
+ beq.s .sewer
+ cmpi.b #4,d0
+ bne.s .oldLook
+.sewer:
+ bsr.w sewerTile207
+ bra.s .remember
+.oldLook:
+ endif
  ; Variantes graphiques stables, indépendantes du terrain de collision.
  move.w d5,d2
  mulu.w #197,d2
@@ -224,6 +238,13 @@ prepare:
  btst d3,(a4,d2.w)
  beq.s .unknown
  move.b (a3,d5.w),d0
+ ifd SEWERS207
+ tst.w liveMap207
+ beq.s .unknown
+ cmpi.w #4,depth
+ bhi.s .unknown
+ bsr.w sewerTile207
+ endif
 .unknown:
  moveq #64,d1
 .store:
@@ -427,6 +448,26 @@ prepare:
  add.w #21,d2
  move.w d2,d0
  bra.w .put5
+ ifd SEWERS207
+ ; Check both the current terrain and its initial variant. Never cover
+ ; a newly placed object, a revealed passage or an inactive plate.
+sewerTile207:
+ lea sewerPlane207,a6
+ cmpi.b #1,d0
+ bne.s .wall
+ cmpi.b #16,(a6,d5.w)
+ bne.s .done
+ moveq #16,d0
+ rts
+.wall:
+ cmpi.b #4,d0
+ bne.s .done
+ cmpi.b #18,(a6,d5.w)
+ bne.s .done
+ moveq #18,d0
+.done:
+ rts
+ endif
 shades201: dc.b 0,10,24,0,6,28,0,0,0,0,0,0,0,0,0,0,10,24,6,0
 mapping5: dc.b 0,1,2,8,4,5,6,0,0,9,0,0,12,13,14,0
  dc.b 1,2,4,15,16,17,13,13,1,0,14,18,19,1,3,7

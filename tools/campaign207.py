@@ -160,7 +160,7 @@ def art(image):
             )
 
 
-def build(assembler, rom, output, matrix=False, base=0):
+def build(assembler, rom, output, matrix=False, base=0, sewers=False):
     image = bytearray(rom.read_bytes())
     if hashlib.sha256(image).hexdigest() != BASE:
         raise ValueError("Original M206 campaign cartridge required")
@@ -207,7 +207,8 @@ def build(assembler, rom, output, matrix=False, base=0):
         if assemble() != original:
             raise ValueError("Classic engine mismatch")
         code = assemble(
-            "-DCAMPAIGN207=1", *(["-DMATRIX207=1", f"-DBASE207={base}"] if matrix else [])
+            "-DCAMPAIGN207=1", *(["-DSEWERS207=1"] if sewers else []),
+            *(["-DMATRIX207=1", f"-DBASE207={base}"] if matrix else [])
         )
         if code.count(b"END207") != 1:
             raise ValueError("Missing or repeated engine marker")
@@ -218,6 +219,8 @@ def build(assembler, rom, output, matrix=False, base=0):
         image[start : start + len(main)] = swap(main)
         image[4096 + 0x80000 : 4096 + 0x80000 + len(atlas)] = swap(atlas)
         image[44:77] = (b"PD M207 MATRIX" if matrix else b"PD M207 CAMPAIGN").ljust(33, b"\0")
+        if sewers and not matrix:
+            image[44:77] = b"PD M207 SEWERS".ljust(33, b"\0")
         art(image)
         # The diagnostic image never displays the title.
         if not matrix:
@@ -233,6 +236,7 @@ if __name__ == "__main__":
         cli.add_argument(key, type=Path)
     cli.add_argument("--matrix", action="store_true", help="diagnostic cartridge only")
     cli.add_argument("--base", type=int, default=0, help="first seed in diagnostic")
+    cli.add_argument("--sewers", action="store_true", help="SewerLevel decoration on depths 1-4")
     args = cli.parse_args()
     if not 0 <= args.base <= 65535 or (args.base and not args.matrix):
         cli.error("Invalid starting seed")

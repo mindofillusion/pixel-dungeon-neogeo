@@ -162,6 +162,9 @@ floor207:
  clr.b (a0,d0.w)
 .slots:
  bsr.w populate207
+ ifd SEWERS207
+ bsr.w sewerPaint207
+ endif
  lea terrain,a6
  rts
 copy16c207:
