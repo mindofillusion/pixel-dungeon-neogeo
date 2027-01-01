@@ -27,8 +27,22 @@ def java(archive, engine, program="Network", options=(), output=None):
     if source.count(observe) != 1:
         raise ValueError("Unexpected Room.connect")
     source = source.replace(observe, observe+" Network.edges.write(id); Network.edges.write(room.id);")
-    if program=="Atlas":
+    if program in ("Atlas", "SewerRooms"):
         source += fixture(archive, "Atlas.java.in") + fixture(archive, "Access.java.in")
+    if program == "SewerRooms":
+        source = source.replace("class Point {", """class Point {
+            Point(){this(0,0);}
+            Point(Point from){this(from.x,from.y);}
+            void set(int a,int b){x=a;y=b;}
+            Point offset(Point d){x+=d.x;y+=d.y;return this;}""")
+        rooms = fixture(archive, "SewerRooms.java.in")
+        for code, name in enumerate(("Graveyard", "Burned", "Striped", "Study", "Bridge", "Fissure"), 1):
+            # Record actual dispatch without adding any random draws.
+            call = f"paint{name}( level, room );"
+            if rooms.count(call) != 1:
+                raise ValueError(f"Unexpected painter call: {name}")
+            rooms = rooms.replace(call, f"variant={code}; " + call)
+        source += rooms
     with tempfile.TemporaryDirectory() as work:
         for name, digest in SOURCES.items():
             raw = (Path(engine)/"com/watabou/utils"/name).read_bytes()

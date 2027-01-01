@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Host projection. The supplied Java paints actual Atlas STANDARD rectangles.
+// Keep combat, loot generation and the separate Atlas RNG out of the paint pass.
+class SewerRooms extends Atlas {
+    static class Dungeon extends Network.Dungeon {
+        static boolean bossLevel() {return bossLevel(depth);}
+    }
+    static class Terrain {
+        static final int EMPTY=1, WALL=4, WATER=63, GRASS=2, HIGH_GRASS=15,
+            CHASM=0, EMBERS=9, PEDESTAL=11, EMPTY_SP=14, BOOKSHELF=41,
+            FIRE_TRAP=19, SECRET_FIRE_TRAP=20, INACTIVE_TRAP=23;
+    }
+    static class Heap {
+        enum Type {TOMB}
+        Type type;
+    }
+    static class Generator {static Object random(){return new Object();}}
+    static class Gold {}
+    static class Level {
+        static final int WIDTH=32, HEIGHT=32, LENGTH=1024;
+        enum Feeling {NONE,CHASM,WATER,GRASS}
+        Feeling feeling=Feeling.NONE;
+        int[] map=new int[LENGTH];
+        BitSet tombs=new BitSet();
+        Heap drop(Object item,int pos){
+            if(tombs.get(pos)) throw new AssertionError("overlapping tombs");
+            tombs.set(pos);
+            return new Heap();
+        }
+    }
+    static class Painter {
+        @@levels/painters/Painter:public static void set( Level level, int cell@@
+        @@levels/painters/Painter:public static void set( Level level, int x@@
+        @@levels/painters/Painter:public static void set( Level level, Point p@@
+        @@levels/painters/Painter:public static void fill( Level level, int x@@
+        @@levels/painters/Painter:public static void fill( Level level, Rect rect, int value@@
+        @@levels/painters/Painter:public static void fill( Level level, Rect rect, int m,@@
+        @@levels/painters/Painter:public static Point drawInside(@@
+        @@levels/painters/StandardPainter:public static void paint(@@
+        @@levels/painters/StandardPainter:private static void paintBurned(@@
+        @@levels/painters/StandardPainter:private static void paintGraveyard(@@
+        @@levels/painters/StandardPainter:private static void paintStriped(@@
+        @@levels/painters/StandardPainter:private static void paintStudy(@@
+        @@levels/painters/StandardPainter:private static void paintBridge(@@
+        @@levels/painters/StandardPainter:private static void paintFissure(@@
+    }
+    static class Patch {
+        static boolean[] cur,off;
+        @@levels/Patch:public static boolean[] generate(@@
+    }
+    // Only standard-room interiors are eligible. Other cells still take part
+    // in the noise masks, so adjacency and smoothing operate on the full map.
+    static class Nature extends Level {
+        HashSet<Room> rooms;
+        static final int[] NEIGHBOURS8={-33,-32,-31,-1,1,31,32,33};
+        @@levels/SewerLevel:protected boolean[] water()@@
+        @@levels/SewerLevel:protected boolean[] grass()@@
+        @@levels/RegularLevel:protected void paintWater()@@
+        @@levels/RegularLevel:protected void paintGrass()@@
+    }
+    static int variant;
+    static final String[] kinds={"ordinary","graveyard","burned","striped","study","bridge","fissure"};
+    static int[] totals=new int[7], first=new int[7];
+    static long[] cells=new long[64];
+    static int[] maxima=new int[6], witness=new int[6];
+    static int[] current;
+    static long tombs=0;
+    static void project(Atlas atlas,int seed,int depth,DataOutputStream out) throws IOException {
+        Nature level=new Nature();
+        Arrays.fill(level.map,Terrain.WALL);
+        level.rooms=atlas.rooms;
+        rng=(seed^(40503*depth))&65535;
+        draws=0;
+        if(depth>1) {
+            switch(Random.Int(10)){
+            case 0: if(depth!=4) level.feeling=Level.Feeling.CHASM; break;
+            case 1: level.feeling=Level.Feeling.WATER; break;
+            case 2: level.feeling=Level.Feeling.GRASS; break;
+            }
+        }
+        out.writeShort(seed);out.writeByte(depth);out.writeByte(level.feeling.ordinal());
+        for(Room room:atlas.rooms) if(room.type==Type.STANDARD){
+            variant=0;
+            Painter.paint(level,room);
+            if(totals[variant]++==0) first[variant]=seed*256+depth;
+            if((variant==2 && depth==1) || (variant==6 && depth==4))
+                throw new AssertionError("forbidden painter");
+            out.writeByte(room.id);out.writeByte(variant);
+        }
+        out.writeByte(255);
+        Patch.cur=new boolean[1024];Patch.off=new boolean[1024];
+        level.paintWater();level.paintGrass();
+        out.writeShort(draws);
+        for(int p=0;p<1024;p++){
+            int t=level.map[p];
+            cells[t]++;
+            if(t==Terrain.HIGH_GRASS) current[0]++;
+            if(t==Terrain.FIRE_TRAP) current[1]++;
+            if(t==Terrain.SECRET_FIRE_TRAP) current[2]++;
+            if(t==Terrain.BOOKSHELF) current[3]++;
+            if(level.tombs.get(p)) {current[4]++;tombs++;}
+            out.writeByte(t | (level.tombs.get(p)?128:0));
+        }
+    }
+    public static void main(String[] args) throws IOException {
+        int count=Integer.parseInt(args[0]);
+        Atlas a=new Atlas();
+        DataOutputStream ignore=new DataOutputStream(OutputStream.nullOutputStream());
+        try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(System.out))){
+            for(int seed=0;seed<count;seed++){
+                Room.SPECIALS.clear();Room.SPECIALS.addAll(initial);
+                rng=seed;draws=0;Room.shuffleTypes();
+                current=new int[6];
+                boolean pit=false;
+                for(int d=1;d<=4;d++){
+                    pit=a.stage(seed,d,pit,ignore);
+                    project(a,seed,d,out);
+                }
+                // Independent mutable state upper estimate for each initial cell.
+                current[5]=current[0]+current[1]+2*current[2]+current[3]+current[4];
+                for(int i=0;i<6;i++) if(current[i]>maxima[i]){
+                    maxima[i]=current[i];witness[i]=seed;
+                }
+            }
+        }
+        System.err.println("seeds "+count+" floors "+4*count);
+        for(int i=0;i<kinds.length;i++)
+            System.err.println(kinds[i]+" "+totals[i]+" first "+(first[i]/256)+" "+(first[i]%256));
+        for(int i=0;i<cells.length;i++) if(cells[i]!=0 && i!=4)
+            System.err.println("tile "+i+" "+cells[i]);
+        System.err.println("tombs "+tombs);
+        int k=0;
+        for(String label:new String[]{"high_grass","fire","hidden_fire","books","tombs","bits"}){
+            System.err.println("peak "+label+" "+maxima[k]+" seed "+witness[k]);k++;
+        }
+    }
+}
