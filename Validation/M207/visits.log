@@ -1,0 +1,85 @@
+Fri Jan  1 01:34:08 UTC 2027
+mem 2048
+title (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+walking (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+pcm step 168960 -3556 2124
+pcm door 168960 -1944 3508
+open (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+closed (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+pcm stairs 168960 -6952 4800
+route aes 0 790 10531
+floor-1 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-1 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-6 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-6 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-11 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-11 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-16 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-16 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-21 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-21 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-22 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-22 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-24 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-24 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+route aes 1 1606 19977
+route aes 2 2470 29946
+route aes 3 3226 38736
+route aes 7 4038 48084
+route aes 14197 4880 57861
+route aes 19778 5696 67441
+route aes 32768 6486 76716
+route aes 36402 7209 85125
+route aes 37857 7982 94402
+route aes 43764 8810 104223
+route aes 49671 9575 113370
+route aes 53584 10354 122491
+route aes 56009 11136 131655
+route aes 57343 11882 140446
+route aes 57932 12698 150023
+route aes 58787 13473 159191
+route aes 65535 14289 168747
+OK aes 18 seeds 14289 steps 1219 doors 168807 frames 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+mem 2048
+title (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+walking (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+pcm step 168960 -3556 2124
+pcm door 168960 -1944 3508
+open (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+closed (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+pcm stairs 168960 -6952 4800
+route mvs 0 790 10536
+floor-1 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-1 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-6 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-6 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-11 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-11 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-16 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-16 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-21 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-21 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-22 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-22 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+floor-24 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+map-24 (26702, 165, 1, 30, 0, 0, 1, 4, 1, 1) errors 0
+route mvs 1 1606 19982
+route mvs 2 2470 29951
+route mvs 3 3226 38741
+route mvs 7 4038 48089
+route mvs 14197 4880 57866
+route mvs 19778 5696 67446
+route mvs 32768 6486 76721
+route mvs 36402 7209 85130
+route mvs 37857 7982 94407
+route mvs 43764 8810 104228
+route mvs 49671 9575 113375
+route mvs 53584 10354 122496
+route mvs 56009 11136 131660
+route mvs 57343 11882 140451
+route mvs 57932 12698 150028
+route mvs 58787 13473 159196
+route mvs 65535 14289 168752
+OK mvs 18 seeds 14289 steps 1219 doors 168812 frames 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+Fri Jan  1 01:45:50 UTC 2027
+PASS

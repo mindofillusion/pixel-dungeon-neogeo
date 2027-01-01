@@ -2,6 +2,22 @@
 
 [Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/M206/ROM-SHA256.txt)
 
+## Atlas M207 · ROM séparée / Separate cartridge
+
+Sur Debian 13 amd64, installer Bash, Python 3, curl, ca-certificates, coreutils, tar et gzip. Le script télécharge VASM et la campagne publique M206, contrôle leurs SHA-256, assemble le code 68000, construit les panneaux bilingues et vérifie la ROM finale. L’option de diagnostic télécharge aussi la M201. Aucun BIOS n’est nécessaire à la construction. Le répertoire de sortie temporaire est indiqué par la ligne `Atlas`.
+
+```bash
+bash rebuild-atlas.sh
+# Inclure les six diagnostics / Include all six diagnostics
+bash rebuild-atlas.sh --diagnostics
+```
+
+[ROM attendue](Validation/M207/ROM-SHA256.txt) · [Diagnostics](Validation/M207/diagnostics.sha256) · [Commandes](Atlas.md) · [Architecture](tools/parity/Network.md)
+
+Pour une reconstruction hors ligne, fixer `VASM_ARCHIVE` à l’archive Linux officielle vérifiée, `M206_ROMS` au dossier contenant `Pixel-Dungeon-M206.neo` et, pour les diagnostics, `M201_ROMS` au dossier contenant `Pixel-Dungeon-M201.neo`. La reconstruction complète de la base IR68 est décrite ci-dessous. L'Atlas conserve le moteur de rendu, le son et les ressources de la base. Il ne modifie aucun fichier d’entrée.
+
+**English.** Run the commands above on Debian 13 amd64 with Bash, Python 3, curl, CA certificates, coreutils, tar and gzip. The script downloads and verifies VASM and the M206 cartridge, builds the new 68000 code and bilingual panels, then checks the result. Diagnostics also need the M201 base. No BIOS is required. See the printed Atlas directory. To work offline, set `VASM_ARCHIVE` to the verified tarball, and `M206_ROMS` and `M201_ROMS` to the respective release directories. To build the underlying game from source, follow the M206 instructions below.
+
 ## Debian 13 amd64
 
 Le chemin public utilise deux clones Git complets et des outils publics. Il recrée les métadonnées Rust m68k, les bibliothèques, les graphismes, les effets sonores et les trois cartouches. Il ne consulte pas l’atelier IR68, n’utilise pas d’adaptateur privé et ne télécharge aucune ROM de référence. Aucun BIOS, émulateur ou fichier de sauvegarde n’est requis pour compiler.

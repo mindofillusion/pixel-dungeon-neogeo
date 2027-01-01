@@ -2,6 +2,28 @@
 
 [English instructions](#english-instructions) · [Résultats SER5 / SER5 results](Validation/M206/README.md) · [Accueil](README.md)
 
+## M207 · Atlas
+
+Utiliser les mêmes dépendances et BIOS que pour M206. Le script prépare le cœur public, reconstruit l’Atlas et lance les deux BIOS. Les fichiers restent dans le dossier temporaire annoncé. Chaque commande crée un nouveau dossier.
+
+```bash
+bash test-atlas.sh /chemin/bios --quick
+bash test-atlas.sh /chemin/bios --full
+bash test-atlas.sh /chemin/bios --survey
+bash test-atlas.sh /chemin/bios --exhaustive
+```
+
+| Mode | Couverture par BIOS / Per BIOS |
+|---|---|
+| `--quick` | Graines 1 et 37857 / Two seeds |
+| `--full` (défaut / default) | 18 graines, descente, retour, carte, sons et téléportations de test / 18 routes, reverse checks, card, sounds and shortcuts |
+| `--survey` | Chaque case accessible de 80 étages, dans les deux sens sur un arbre de parcours / All walkable cells on 80 floors, traversing each tree edge both ways |
+| `--exhaustive` | `--full`, `--survey` et six diagnostics, dont trois séries de 1 310 720 plans / Full routes, survey and six diagnostics including three sets of 1,310,720 floors |
+
+Prévoir plusieurs heures pour le dernier mode. Le mode exhaustif inclut le parcours de chaque case. Pour accélérer les diagnostics, utiliser par exemple `ATLAS_JOBS=8 bash test-atlas.sh /chemin/bios --exhaustive` avec GNU xargs. Le défaut est un processus. Valeurs admises de 1 à 12. Chaque diagnostic écrit son propre journal. La suite historique M206 reste disponible ci-dessous. [Protocole technique](tools/parity/Network.md) · [Résultats et périmètre exact des essais](Validation/M207/README.md)
+
+**English.** Use the M206 prerequisites and BIOS files below. Each invocation prepares the public core, builds Atlas and tests both systems in a new temporary directory. Replace the BIOS path above. Allow several hours for exhaustive tests. The exhaustive run includes survey. With GNU xargs, set `ATLAS_JOBS` to 1–12 to run independent diagnostics in parallel (default 1). Each writes a separate log.
+
 Sur Debian 13 x86-64, fournir uniquement **aes.zip et neogeo.zip** provenant d’une source autorisée. Garder les deux archives hors du dépôt. Le banc fonctionne en ligne de commande, sans écran, sans manette et sans installation de RetroArch ou d’IR68.
 
 Installer les outils une fois avec les droits d’administration.
