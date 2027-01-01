@@ -13,7 +13,7 @@
       "levels/features/HighGrass.java"
     ],
     "targets": [
-      "nature207.inc", "sewers207.inc", "integration207.inc", "video.inc",
+      "rooms207.inc", "nature207.inc", "sewers207.inc", "eau.inc", "integration207.inc", "video.inc",
       "herbe.inc", "lieux.inc", "world.inc", "save.inc", "compact203.py", "lire_carte.py"
     ],
     "tests": [],

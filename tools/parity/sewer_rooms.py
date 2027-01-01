@@ -2,8 +2,10 @@
 import argparse
 import hashlib
 from pathlib import Path
+import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import network
 
 DIGEST = "e80e9d16975dd2ba5f227cbfaed885604ac34817b869356fc579f50bc8d0db73"

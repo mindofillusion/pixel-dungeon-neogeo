@@ -9,11 +9,49 @@ import sys
 HERE = Path(__file__).resolve().parent
 
 
+# Entries use the same taps as the player guide. Check visible tiles both
+# before the save and on a fresh machine, without writing to emulated RAM.
+VISITS = {
+    "bridge": (1865, 744, [8]*5 + [1]*3 + [4]*2 + [1, 1, 8], {6541: 7, 18: 14}),
+    "stripes": (1050, 906, [8]*7, {6541: 15, 26: 12}),
+}
+
+
+def visit(name, returning):
+    seed, target, keys, expected = VISITS[name]
+    if returning:
+        restart(name)
+    else:
+        start207()
+        for key in keys:
+            tap(key)
+        settle()
+    assert NATURE and ram()[169] == 12 and state()[8] == seed
+    assert state()[1] == target and sewer_marks()[target] == 14
+    visible = C.string_at(w + 0x3400, 1024)
+    tiles = []
+    for x in range(21):
+        for y in range(13):
+            pos = (word(0x2B4) + y)*32 + word(0x2B2) + x
+            if visible[pos]:
+                tiles.append(word(0x4000 + 4*(13*x + y)))
+    counts = {tile: tiles.count(tile) for tile in expected}
+    assert counts == expected, (counts, expected)
+    if not returning:
+        snap(name)
+        compare()
+        writecard(name)
+    print("PASS", name, "resume" if returning else "play", seed, target, counts, sha)
+
+
 def on_console(rom_is_new, phase):
     # Reuse the controller driver without executing its scenario dispatcher.
     routes = (HERE / "route207.py").read_text().split('if "attract" in sys.argv:')[0]
     exec(routes, globals())
     assert (NATURE or cart[44:77].startswith(b"PD M207 SEWERS")) == rom_is_new
+    if phase.removesuffix("-resume") in VISITS:
+        visit(phase.removesuffix("-resume"), phase.endswith("-resume"))
+        return
     if phase == "reject":
         start207()
         old = signature()
@@ -102,6 +140,8 @@ def compare(bench, bios, old, new, out):
         cases = {"forward": (("create", False), ("load", True), ("return", False))}
         if new.read_bytes()[44:77].startswith(b"PD M207 NATURE"):
             cases["fresh"] = (("create", True), ("reject", False), ("resume", True))
+            for name in VISITS:
+                cases[name] = ((name, True), (name + "-resume", True))
         else:
             cases["back"] = (("create", True), ("load", False), ("return", True))
         for label, phases in cases.items():
@@ -110,17 +150,18 @@ def compare(bench, bios, old, new, out):
             for f in "checks.py session.py probe.py reference.py compact203.py lire_carte.py bench.so".split():
                 shutil.copyfile(bench / f, folder / f)
             env = dict(os.environ, PD_BENCH=str(folder), PD_BIOS=str(bios.resolve()))
+            seed = VISITS[label][0] if label in VISITS else (308 if label == "fresh" else 177)
             for phase, sewers in phases:
                 shutil.copyfile(new if sewers else old, folder / "demo.neo")
                 with (folder / (phase + ".log")).open("xb") as log:
                     subprocess.run(
                         [sys.executable, "-IBu", str(Path(__file__).resolve()), system,
-                         "0", "boundary", "seed", "308" if label == "fresh" else "177", phase, str(int(sewers))],
+                         "0", "boundary", "seed", str(seed), phase, str(int(sewers))],
                         cwd=folder, env=env, stdout=log, stderr=subprocess.STDOUT,
                         timeout=90, check=True,
                     )
             print("PASS", folder.name, flush=True)
-    print("OK cross 4 cases 12 boots")
+    print("OK cross", 2*len(cases), "cases", 2*sum(map(len, cases.values())), "boots")
 
 
 if __name__ == "__main__":
