@@ -2,11 +2,21 @@
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
-## [Campagne M207 · Préversion jouable](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)
+## [M207 · Les égouts](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Sewers/Pixel-Dungeon-M207-Sewers.neo)
 
-La [nouvelle campagne](Campaign.md) intègre les plans de l’Atlas aux combats, aux quêtes et à la sauvegarde. Pars du premier étage, affronte les cinq gardiens, prends l’Amulette au 26ᵉ puis remonte à la surface. Les vingt étages générés comprennent le marché. Les arènes et le temple conservent leurs plans M206.
+**[Télécharger la nouvelle préversion](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Sewers/Pixel-Dungeon-M207-Sewers.neo)** · [Trois parcours illustrés](Sewers.md) · [Bilan des essais locaux](Validation/M207-Sewers/README.md)
 
-**[Télécharger la ROM M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · [Commandes et quatre graines à essayer](Campaign.md) · [Détails techniques](tools/parity/Campaign.md) · [Essais sous Geolith](Validation/M207-Campaign/README.md)
+La campagne de 26 étages se poursuit avec de nouvelles salles dans les quatre premiers niveaux. Pour un essai rapide sous Geolith, choisis le guerrier en mode normal et saisis **01050** avec **D + haut** au titre. Commence la partie et donne sept impulsions vers la droite. Essaie aussi **01865** pour le pont et **00308** pour les écoulements animés.
+
+![Un pont dans les égouts](Validation/M207-Sewers/aes/bridge.png) ![Hautes herbes en bandes](Validation/M207-Sewers/aes/stripes.png)
+
+**Sauvegarde ta carte à part.** Les deux ROM de campagne partagent le même emplacement. Mets de côté ta partie 6/7 avant de créer une partie 6/8. La campagne précédente ne pourra pas lire cette dernière. Sans carte, tu disposes toujours des deux points de reprise en RAM.
+
+## [M207-Campaign · Préversion précédente](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)
+
+La [première campagne M207](Campaign.md) intègre les plans de l’Atlas aux combats, aux quêtes et à la sauvegarde. Pars du premier étage, affronte les cinq gardiens, prends l’Amulette au 26ᵉ puis remonte à la surface. Les vingt étages générés comprennent le marché. Les arènes et le temple conservent leurs plans M206.
+
+**[Télécharger M207-Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · [Commandes et quatre graines à essayer](Campaign.md) · [Détails techniques](tools/parity/Campaign.md) · [Essais sous Geolith](Validation/M207-Campaign/README.md)
 
 ![Choix du héros en M207](Validation/M207-Campaign/aes/aes-depart.png) ![Utiliser le feu liquide](Validation/M207-Campaign/aes/aes-fire.png)
 

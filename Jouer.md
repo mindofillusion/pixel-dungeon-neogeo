@@ -2,6 +2,8 @@
 
 [Accueil](README.md) · **Français** · [English player guide](Playing.md) · [Cartes de test](Cartes/README.md)
 
+**[M207-Sewers · Nouvelle préversion](Sewers.md)** · Pour les ponts, les bandes d’herbe, les écoulements et la sauvegarde 6/8, commence par le guide des égouts. Les commandes de campagne ci-dessous restent les mêmes. Copie ta carte avant de changer de ROM.
+
 ## [Démarrer une partie M207](Campaign.md)
 
 Utilise le [guide M207](Campaign.md) pour les nouveaux plans, la fouille, les clés, le feu liquide et les gouffres. Le stick et les boutons de base restent les mêmes. Les parcours pas à pas, les coordonnées et les conseils propres aux salles ci-dessous concernent la campagne M206 et les anciennes sauvegardes.

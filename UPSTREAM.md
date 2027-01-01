@@ -2,6 +2,12 @@
 
 [Accueil](README.md) · [English workflow](#english-workflow) · [Banc de test](GEOLITH.md)
 
+## M207-Sewers
+
+Pour une nouvelle archive, examine le groupe **M207 Sewers** de [la table de correspondance](tools/upstream-map.json). Vérifie les conditions et l’ordre des appels à `StandardPainter`, la gestion des bordures de `Patch`, les codes de terrain et la chronologie de `SewerLevel.decorate`. Compare les deux [projections](tools/parity/SewerCampaign.md) avant de toucher aux empreintes. Un nouveau tirage peut déplacer une plante ou modifier la case que désigne une sauvegarde. Conserve les témoins 6/7 et 6/8.
+
+For new sources, start with the **M207 Sewers** mapping. Review painter dispatch, patch borders, terrain IDs and decoration order. Compare both Java projections and the Geolith witnesses before accepting new digests. Keep the 6/7 and 6/8 save fixtures.
+
 ## Campagne M207 · Campaign
 
 Pour une nouvelle archive, examine le groupe **M207 Campaign** dans [la table de correspondance](tools/upstream-map.json). Une modification de `RegularLevel`, des peintres de salles, des clés, des chutes ou des effets de feu peut changer l’ordre des tirages ou l’interprétation des deux bits par seuil. Conserve les témoins 6/7 avant de modifier cette convention. Si une graine change de sens, garde le générateur du format existant pour les reprises ou introduis une migration testée.

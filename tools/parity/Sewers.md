@@ -2,6 +2,8 @@
 
 [Feuille de route](../../ROADMAP.md) · [Campagne publiée](Campaign.md) · [Sauvegarde](../../Storage.md) · [English summary](#english-summary)
 
+**Suite de l’étude / Follow-up** · [M207-Sewers](SewerCampaign.md) intègre les nappes, la décoration, les bandes et les ponts sur l’eau. Les constats ci-dessous décrivent M207-Campaign. The analysis below predates the new playable preview.
+
 **Analyse du code, après la publication de [M207-Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Campaign).** L’[analyse des huit familles de pièges](Traps.md) complète cette étude. Les décisions proposées ici ne changent ni la ROM ni les cartes. Le périmètre couvre les étages 1 à 4, avant Goo. Les chiffres de stockage sont des calculs de capacité. Aucune fréquence de salle décorée ne se déduit des [mesures de géométrie](../../Validation/M207-Campaign/README.md).
 
 ## Pourquoi deux plans identiques peuvent donner des parties différentes

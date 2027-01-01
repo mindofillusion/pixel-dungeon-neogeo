@@ -2,6 +2,19 @@
 
 [Accueil](README.md) · [English instructions](#english-instructions) · [Script](rebuild-public.sh) · [Empreintes des ROM](Validation/M206/ROM-SHA256.txt)
 
+## M207-Sewers · Égouts / Sewers
+
+Installe les mêmes dépendances que pour la campagne ci-dessous. L’option `--nature` vérifie la première campagne puis construit [M207-Sewers](Sewers.md). Garde `--matrix` en deuxième position pour obtenir aussi le diagnostic. Le dernier chemin `ROM` désigne la cartouche jouable.
+
+Use the campaign prerequisites below. Without `--nature` the build still targets M207-Campaign. The commands below reproduce [M207-Sewers](Sewers.en.md), with an optional diagnostic ROM. The previous and new campaign builds have separate checksums.
+
+```bash
+bash rebuild-campaign.sh --nature
+bash rebuild-campaign.sh --nature --matrix
+```
+
+[SHA-256](Validation/M207-Sewers/ROM-SHA256.txt) · [Diagnostic](Validation/M207-Sewers/matrix.sha256) · [Tests](GEOLITH.md)
+
 ## VASM 2.0f · Archive de compilation / Build dependency
 
 Les trois scripts de reconstruction utilisent [l’archive Linux x86-64 de VASM 2.0f](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/vasmm68k_mot_linux.tar.gz), conservée sans modification avec son fichier `LICENSE` dans les fichiers de la préversion M207. Il s’agit d’un outil tiers de Volker Barthelmann et Frank Wille. Le lien courant de l’éditeur a changé de version pendant les essais du 1ᵉʳ janvier 2027. La nouvelle archive a été refusée avant extraction. Les trois scripts conservent le contrôle de l’empreinte historique.

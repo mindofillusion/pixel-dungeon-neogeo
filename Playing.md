@@ -2,6 +2,8 @@
 
 [Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M206](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M206)
 
+**[M207-Sewers · New preview](Sewers.en.md)** · Start with the sewers guide for bridges, striped rooms, animated drains and 6/8 saves. The campaign controls below still apply. Back up your card before switching ROMs.
+
 ## [Start an M207 run](Campaign.en.md)
 
 See the [M207 guide](Campaign.en.md) for new layouts, searching, iron keys, liquid flame and chasms. Basic controls carry over. The fixed routes, coordinates and room-specific advice below apply to M206 and classic saves.

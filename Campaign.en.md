@@ -2,6 +2,8 @@
 
 [Home](README.en.md) · [Français](Campaign.md) · [General controls](Playing.md) · [Geolith results](Validation/M207-Campaign/README.md)
 
+**[M207-Sewers · New preview](Sewers.en.md)** · Start with the sewers guide for bridges, striped rooms, animated drains and 6/8 saves. The campaign controls below still apply. Back up your card before switching ROMs.
+
 **[Download Pixel-Dungeon-M207-Campaign.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · Development preview for AES and MVS free play. Supply your own BIOS to Geolith. Look for **M207** on the title screen. The separate [Atlas cartridge](Atlas.en.md) lets you explore without combat.
 
 **Back up your memory card first.** M207 uses the same slot as M206. Saving a fresh run may replace your old one. To try the game without touching your card, remove it and use the two RAM slots.

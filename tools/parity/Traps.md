@@ -59,6 +59,8 @@ Avant de choisir une compression, observer le nombre maximal de foyers actifs, l
 
 ### Piste de travail en RAM 68000
 
+**Attention, proposition antérieure à M207-Sewers.** Les adresses du tableau sont désormais en partie occupées par le [plan graphique et les masques](SewerCampaign.md). Ne pas installer les grilles de feu sur ces adresses. The proposed fire buffers below overlap live sewer graphics in M207-Sewers.
+
 Dans cette archive, les appels d’amorçage trouvés pour `Fire` utilisent 1 pour la baguette, 2 pour le piège, la potion, la plante et Yog, 4 pour la fléchette et la brûlure. La propagation réinitialise à 4 et l’amorçage sur un foyer actif n’additionne pas les valeurs. Il est donc possible d’étudier deux grilles de demi-octets. Ce raisonnement ne vaut pas pour les gaz. Le reprendre si une mise à jour introduit un autre producteur de feu.
 
 Les [adresses de campagne](../../Sources/anchors207.inc) et le [diagnostic](../../Sources/matrix207.inc) laissent un intervalle de 2 032 octets entre la fin de `fuel207` et le compteur de diagnostic. Le tableau propose un usage de cet intervalle. **Il ne s’agit pas d’une allocation validée.** Il reste à examiner les accès indirects, la pile, les interruptions et les autres variantes de ROM.

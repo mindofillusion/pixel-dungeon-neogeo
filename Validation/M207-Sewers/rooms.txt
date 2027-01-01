@@ -1,0 +1,28 @@
+seeds 65536 floors 262144
+ordinary 1460537 first 0 1
+graveyard 25851 first 2 1
+burned 44291 first 1 3
+striped 54127 first 1 2
+study 6426 first 7 3
+bridge 13595 first 1 4
+fissure 13549 first 2 1
+tile 0 125674
+tile 1 13891086
+tile 2 2103090
+tile 9 153584
+tile 11 6426
+tile 14 670703
+tile 15 2612387
+tile 19 152745
+tile 20 153908
+tile 23 154241
+tile 41 110105
+tile 63 7910369
+tombs 73928
+peak high_grass 217 seed 16147
+peak fire 36 seed 43893
+peak hidden_fire 28 seed 16081
+peak books 56 seed 28989
+peak tombs 15 seed 5920
+peak bits 235 seed 47003
+PASS 262144 Java sewer floors e80e9d16975dd2ba5f227cbfaed885604ac34817b869356fc579f50bc8d0db73

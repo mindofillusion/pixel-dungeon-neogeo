@@ -2,11 +2,21 @@
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
-## [M207 campaign · Playable preview](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)
+## [M207 · The sewers](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Sewers/Pixel-Dungeon-M207-Sewers.neo)
 
-The [new campaign](Campaign.en.md) integrates Atlas maps with combat, quests and saving. Start on floor one, defeat all five guardians, retrieve the Amulet on floor 26 and return to the surface. The twenty generated maps include the market. The arenas and temple retain their M206 layouts.
+**[Download the new preview](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Sewers/Pixel-Dungeon-M207-Sewers.neo)** · [Three illustrated routes](Sewers.en.md) · [Local test results](Validation/M207-Sewers/README.md)
 
-**[Download the M207 ROM](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · [Controls and four seeds to try](Campaign.en.md) · [Technical notes](tools/parity/Campaign.md) · [Geolith tests](Validation/M207-Campaign/README.md)
+Play all 26 floors with new rooms on floors one through four. For a quick look in Geolith, hold **D** at the title to switch to English. Choose the Warrior on normal difficulty, use **D + up** to enter **01050**, start a new run and tap right seven times. Try **01865** for a bridge or **00308** for animated drains.
+
+![A sewer bridge](Validation/M207-Sewers/aes/bridge.png) ![Strips of tall grass](Validation/M207-Sewers/aes/stripes.png)
+
+**Back up your memory card.** Both campaign ROMs use the same slot. Keep your 6/7 run safe before starting a 6/8 game. The older ROM cannot load that new save. Two RAM checkpoints remain available without a card.
+
+## [M207-Campaign · Previous preview](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)
+
+The [first M207 campaign](Campaign.en.md) integrates Atlas maps with combat, quests and saving. Start on floor one, defeat all five guardians, retrieve the Amulet on floor 26 and return to the surface. The twenty generated maps include the market. The arenas and temple retain their M206 layouts.
+
+**[Download M207-Campaign](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · [Controls and four seeds to try](Campaign.en.md) · [Technical notes](tools/parity/Campaign.md) · [Geolith tests](Validation/M207-Campaign/README.md)
 
 ![Selecting a hero](Validation/M207-Campaign/aes/aes-depart.png) ![Using liquid flame](Validation/M207-Campaign/aes/aes-fire.png)
 

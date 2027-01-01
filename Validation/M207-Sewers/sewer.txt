@@ -1,0 +1,36 @@
+ROM 09e9a81b10b4dfb44bd685d8fdd11409a2b55a269547bfdc5349fbce07827db1
+PASS aes-sewer1 5 5147 8.05
+PASS aes-sewer2 5 7304 11.57
+PASS aes-sewer7 5 6261 9.26
+PASS aes-sewer11 5 5837 8.96
+PASS aes-sewer18 5 4790 7.16
+PASS aes-sewer65 5 4994 8.26
+PASS aes-sewer148 5 6295 9.86
+PASS aes-sewer177 5 5130 8.51
+PASS aes-sewer308 5 5796 8.56
+PASS aes-sewer596 5 4229 6.25
+PASS aes-sewer16081 5 4897 7.35
+PASS aes-sewer5920 5 6834 10.01
+PASS aes-sewer16147 5 5628 8.41
+PASS aes-sewer28989 5 6621 9.81
+PASS aes-sewer43893 5 4952 7.15
+PASS aes-sewer47003 5 5940 8.71
+PASS aes-sewer65535 5 5715 9.06
+PASS mvs-sewer1 5 6517 9.81
+PASS mvs-sewer2 5 8674 14.67
+PASS mvs-sewer7 5 7631 11.77
+PASS mvs-sewer11 5 7207 10.86
+PASS mvs-sewer18 5 6160 9.51
+PASS mvs-sewer65 5 6364 9.76
+PASS mvs-sewer148 5 7665 11.72
+PASS mvs-sewer177 5 6500 9.61
+PASS mvs-sewer308 5 7166 10.76
+PASS mvs-sewer596 5 5599 8.46
+PASS mvs-sewer5920 5 8204 12.42
+PASS mvs-sewer16081 5 6267 9.66
+PASS mvs-sewer16147 5 6998 10.36
+PASS mvs-sewer28989 5 7991 12.32
+PASS mvs-sewer43893 5 6322 8.96
+PASS mvs-sewer47003 5 7310 10.91
+PASS mvs-sewer65535 5 7085 10.76
+OK sewer 34 cases 170 boots

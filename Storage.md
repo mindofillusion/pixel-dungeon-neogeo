@@ -2,13 +2,23 @@
 
 [Français](#sauvegarde) · [English](#compatibility) · [Codec 68000](Sources/compact203.inc) · [Python](Sources/compact203.py)
 
-## Campagne M207 · PD68 6/7
+## Campagne M207 · PD68 6/7 et 6/8
 
-**Conserve une copie de ta carte avant de démarrer.** M207 reprend le même identifiant de jeu et le même emplacement de carte. Une sauvegarde M5 ou 6/6 chargée garde son ancien générateur et son encodage. Une partie neuve M207 porte la valeur 11 à l’octet 169 et la paire 6/7 aux octets 24 à 27 sur carte, point manuel et point automatique. Les ROM précédentes refusent ce format.
+**Copie ta carte avant de changer de ROM.** Le même identifiant de jeu et le même emplacement servent aux deux versions. Les octets 24–27 contiennent la version sur carte, point manuel et point automatique. L’octet 169 sélectionne le plan. Les anciennes parties conservent leur générateur et leur encodage.
 
-**Back up your card first.** The game ID and card slot are shared. M5 and 6/6 saves retain their old layout and encoding when loaded. New M207 runs use layout 11 at byte 169 and version pair 6/7 at bytes 24–27 on disk and in both RAM slots. Older ROMs cannot read those runs.
+**Back up your memory card before switching ROMs.** Both releases use the same game ID and slot. Bytes 24–27 hold the saved version on card and in both RAM slots. Byte 169 selects the generator. Loading preserves the original map and save format.
 
-| Octets inclus / Inclusive offsets | PD68 6/7 | Taille / Size |
+| Partie / Run | Plan / Layout | M207-Campaign | M207-Sewers |
+|---|---|---|---|
+| M5 et 6/6 classiques / Classic | < 11 | Reprise / Load | Reprise / Load |
+| PD68 6/7 | 11 | Nouvelle partie et reprise / Start and load | Reprise / Load |
+| PD68 6/8 | 12 | Refus / Rejected | Nouvelle partie et reprise / Start and load |
+
+Le plan 12 régénère les nappes, les bandes et les ponts à partir de la graine. Aucune tuile de décor supplémentaire n’est enregistrée. Le code de la version change pour empêcher une reprise du plan 12 avec l’ancienne distribution d’eau et d’herbe. Les 14 octets de réserve restent nuls. La [compression des seuils](tools/parity/DoorStorage.md) reste une étude.
+
+Layout 12 regenerates water, grass, stripes and bridges from the seed. No extra decoration data is stored. The version prevents loading layout 12 with the previous water and grass distribution. The 14 reserved bytes stay zero. Door compression is still experimental.
+
+| Octets inclus / Inclusive offsets | PD68 6/7 et 6/8 | Taille / Size |
 |---|---|---:|
 | 0–279 | En-tête et campagne / Header and common state | 280 |
 | 280–643 | 26 fiches compactes / 26 packed records | 364 |

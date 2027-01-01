@@ -15,6 +15,7 @@ La référence est l’archive originale de Watabou à la révision [ca458a2](ht
 | M204 · Temps | [Ordonnancement](Sources/clock204.inc) par demi-tour pour les déplacements du crabe et de la chauve-souris et les attaques du moine. Échéance sauvegardée par emplacement. | Généraliser à tous les coûts, aux effets, aux égalités de temps et aux durées fractionnaires. Les objets n’ont pas encore tous une identité propre. |
 | M205 · Combat | [Contact](Sources/contact205.inc) avec jet opposé, esquive, absorption totale possible, [historique](Sources/history205.inc) des pertes. | Revoir en bloc les dégâts bruts, la progression, les points de vie, les objets, les projectiles et les gardiens. |
 | M206 · Terrain | [Piège à poison](Sources/pieges.inc) à durée variable, dégâts dégressifs, interaction eau et brûlure, retour visuel en deux langues. | Résistances, immunités et effets sur tous les acteurs, huit types de pièges, diffusion du feu et des gaz, faim et repos. |
+| M207 · [Égouts](tools/parity/SewerCampaign.md) | Plans de campagne, nappes lissées, bandes d’herbe, ponts sur l’eau, murs et sols décorés, écoulements, reprise 6/8 | Coupe individuelle, vision, feu, ambiances, objets, salles à gouffre et ordre des tirages |
 
 ## Où modifier une règle
 
@@ -53,6 +54,8 @@ La lecture du code de Watabou a permis de préciser trois écarts. Ces études n
 - [Capacité des sauvegardes](tools/parity/DoorStorage.md). Le format 6/7 garde 14 octets réservés. Une compression des portes pourrait porter la marge à 57 octets si la borne issue de l’Atlas se confirme en campagne.
 
 ## English summary
+
+[M207-Sewers](Sewers.en.md) integrates smoothed water and grass, striped rooms, water bridges and sewer decoration. Grass cutting still affects groups. The [technical note](tools/parity/SewerCampaign.md) distinguishes Java experiments from the playable subset.
 
 **M206 is a development preview.** The 26-floor campaign is playable. The first five fidelity milestones are in progress. Start a fresh run for M6 rules. Loading an M5 card keeps its old rules and its on-disk version. Keep a backup before saving since both formats use the same game identifier. M201 cannot read M6.
 

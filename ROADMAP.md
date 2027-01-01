@@ -4,7 +4,16 @@
 
 ## M202 à M212 · Fidélité à Watabou
 
-**Prochaine étape M207.** L’[analyse des salles standard des égouts](tools/parity/Sewers.md) détaille les six variantes de Watabou et les 14 octets réservés dans la sauvegarde. Commencer par les murs et les dalles décorés à collision inchangée. Comparer ensuite les étapes de peinture et mesurer le cumul des cases modifiables sur les quatre étages d’une même graine. Traiter ensuite les salles spéciales, les variantes de boutique et les chutes. Vérifier la compatibilité des cartes 6/7 avant de changer la numérotation des seuils. Les 1 703 936 couples graine et étage par BIOS mesurent la génération initiale. La reprise reste vérifiée sur des parcours ciblés.
+**M207-Sewers · [Essayer la nouvelle campagne](Sewers.md).** Les quatre premiers étages utilisent les nappes d’eau et d’herbe, les dalles décorées, les écoulements animés et deux variantes de salle standard. Le plan 12 est enregistré en 6/8. Les parties 6/7 conservent le plan 11. Voir [les écarts mesurés](tools/parity/SewerCampaign.md) et [les contrôles locaux](Validation/M207-Sewers/README.md).
+
+**Prochaines étapes, dans cet ordre**
+
+1. Valider les plafonds de stockage sur les cartes de campagne avant de passer de la coupe par zone à la coupe par case. Préserver la numérotation des seuils. Tester les retours, la visibilité, les graines, le butin et les effets de feu. Conserver les lecteurs 6/7 et 6/8.
+2. Relier les salles brûlées à la simulation des [plaques et des flammes](tools/parity/Traps.md). Accorder les états du terrain, les effets sur le héros et le signal visuel. Ajouter ensuite cimetières et cabinets avec leur butin persistant.
+3. Étendre les chutes aux ponts sur gouffre et aux fissures avec une destination vérifiée. Reprendre les ambiances d’étage et l’ordre des tirages avant les salles spéciales, les boutiques et les quêtes.
+4. Qualifier la préversion sur SER5 dès la reprise des essais sur cette machine. Garder la validation sur Neo Geo physique séparée.
+
+**English.** [The playable sewers](Sewers.en.md) introduce layout 12. Next come per-cell grass persistence, fire and trap effects, rooms with loot, fall destinations, level feelings and special rooms. The [local tests](Validation/M207-Sewers/README.md) cover sampled card loads and separate generation checks.
 
 La [campagne M207](Campaign.md) reprend les cinq premiers jalons de [M206](Fidelity.md) et intègre le générateur. La fidélité de la génération reste en cours. Les numéros indiquent les sujets en cours. Les critères ci-dessous guident la suite. Les anciens jalons et leurs bilans restent consultables plus bas.
 
@@ -15,7 +24,7 @@ La [campagne M207](Campaign.md) reprend les cinq premiers jalons de [M206](Fidel
 | M204 · Temps | Demi-tours de trois espèces, deux flux de combat, reprise sur 1 000 attentes | Coûts de toutes les actions, arbitrage des égalités, reprise en plein combat mixte |
 | M205 · Combat | Précision, esquive, protection au contact et six pertes consultables | Tir, dégâts bruts, progression, équipement et gardiens à rapprocher ensemble |
 | M206 · Survie | Poison par profondeur, brûlure simultanée et rinçage | [Huit familles de pièges](tools/parity/Traps.md), résistance, feu, gaz, eau, vol et repos |
-| M207 · Génération | [Campagne](Campaign.md) sur 26 étages. Vingt plans générés, portes, chutes, objets, reprise 6/7 et [mesures](Validation/M207-Campaign/README.md) | Reprendre les peintres de salles, l’ordre des tirages, les conditions des quêtes, les arènes et le temple. Étendre les reprises à des états de jeu plus variés |
+| M207 · Génération | [Campagne](Campaign.md) sur 26 étages. Vingt plans générés, portes, chutes, objets, reprise 6/7, [égouts 6/8](Sewers.md) et [mesures](Validation/M207-Campaign/README.md) | Reprendre les peintres de salles, l’ordre des tirages, les conditions des quêtes, les arènes et le temple. Étendre les reprises à des états de jeu plus variés |
 | M208 · Créatures | À venir | Tables pondérées, sommeil, fuite, réapparition et saturation des emplacements |
 | M209 · Objets et héros | À venir | Objets distincts, sac plein, identification, dépôt, achats, ventes, classes et voies |
 | M210 · Quêtes et arènes | À venir | Variantes des PNJ, reprise à chaque phase des gardiens et solutions de repli |

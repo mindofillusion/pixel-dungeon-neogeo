@@ -2,6 +2,35 @@
 
 [English instructions](#english-instructions) · [SER5 · M207](Validation/M207-Campaign/README.md) · [SER5 · M206](Validation/M206/README.md) · [Accueil](README.md)
 
+## M207-Sewers · Tests locaux / Local tests
+
+Reprends les prérequis de campagne ci-dessous. Ajoute **`--nature` avant le dossier BIOS** pour sélectionner les égouts. Le banc contrôle la ROM reconstruite, les cartes entre versions, les écoulements, le pont et les bandes d’herbe puis la suite demandée. Utilise un disque avec plusieurs Go disponibles pour les séries longues. Chaque commande crée un nouveau dossier temporaire annoncé par `Validation`.
+
+Use the campaign dependencies below. **Put `--nature` before the BIOS path**. Every mode rebuilds both playable cartridges, checks save compatibility, animation and two rooms, then runs the selected routes and generation checks. Keep several GB free for longer runs. Each run prints a new temporary directory.
+
+```bash
+bash test-campaign.sh --nature /path/to/bios --quick
+CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --sewer
+CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --sample
+CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --survey
+CAMPAIGN_JOBS=2 bash test-campaign.sh --nature /path/to/bios --boundary
+CAMPAIGN_JOBS=4 bash test-campaign.sh --nature /path/to/bios --exhaustive
+```
+
+| Mode | Parcours à la manette / Controller routes | Graines de diagnostic par BIOS / Diagnostic seeds per BIOS |
+|---|---|---:|
+| `--quick` | 10 contrôles courts / Short checks | 16 |
+| `--sewer` | 17 graines × 2 BIOS, 4 reprises par parcours / Four cold loads per route | 64 |
+| `--sample` | 1 024 graines espacées × 2 BIOS, 4 reprises chacune / Stratified sample with four cold loads | 1 024 |
+| `--full` | 28 parcours dont les quatre classes / Includes all four classes | 256 |
+| `--survey` | 92 parcours dont 64 campagnes supplémentaires / Adds 64 campaigns | 1 024 |
+| `--boundary` | 16 parcours au 29ᵉ seuil / Door 29 and cold loads | 16 |
+| `--exhaustive` | Même sélection que `--full` / Same routes as full | 65 536 |
+
+Les graines de diagnostic sont consécutives à partir de zéro. Les parcours utilisent leur propre sélection. Le mode exhaustif mesure la génération, les reprises sont échantillonnées. Les [comparaisons Java facultatives](tools/parity/SewerCampaign.md) demandent les sources originales et un JDK.
+
+Diagnostic seeds start at zero and run consecutively. Controller routes have separate seed sets. Exhaustive coverage applies to generation. Cold loads use samples. [Additional Java checks](tools/parity/SewerCampaign.md) require the original sources and a JDK. [Résultats / Results](Validation/M207-Sewers/README.md)
+
 ## Campagne M207 · Campaign
 
 Installe les dépendances du banc public M206 ci-dessous et **python3-pil**. Le dossier BIOS doit contenir `aes.zip` et `neogeo.zip`. Les scripts isolent chaque partie dans un dossier temporaire. Tes cartes existantes restent hors du banc.

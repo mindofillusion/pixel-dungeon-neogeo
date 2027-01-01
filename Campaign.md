@@ -2,6 +2,8 @@
 
 [Accueil](README.md) · [English](Campaign.en.md) · [Commandes générales](Jouer.md) · [Résultats Geolith](Validation/M207-Campaign/README.md)
 
+**[M207-Sewers · Nouvelle préversion](Sewers.md)** · Pour les ponts, les bandes d’herbe, les écoulements et la sauvegarde 6/8, commence par le guide des égouts. Les commandes de campagne ci-dessous restent les mêmes. Copie ta carte avant de changer de ROM.
+
 **[Télécharger Pixel-Dungeon-M207-Campaign.neo](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/download/M207-Campaign/Pixel-Dungeon-M207-Campaign.neo)** · Préversion de développement, jeu libre sur AES et MVS. Fournis ton BIOS à Geolith. Le titre doit indiquer **M207**. L'[Atlas](Atlas.md) reste une cartouche séparée pour explorer les plans sans combat.
 
 **Copie ta carte mémoire avant l'essai.** La cartouche utilise le même emplacement que M206. Sauvegarder une nouvelle partie peut remplacer l'ancienne. Pour essayer sans risque pour ta carte, retire-la et utilise les deux points de reprise en RAM.
