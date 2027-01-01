@@ -16,6 +16,12 @@ spawn62:
  beq.s .north
  move.w #805,d2
 .north:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ move.w garden207,d2
+.classic207:
+ endif
  lea terrain,a0
  adda.w d2,a0
  btst d0,garden62

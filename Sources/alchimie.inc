@@ -57,8 +57,13 @@ init28:
  addq.w #3,d0
  cmp.w depth,d0
  bne.s .end
+ ifd CAMPAIGN207
+ move.w brew207,d0
+ lea terrain,a0
+ else
  move.w entrance,d0
  lea terrain+32,a0
+ endif
  move.b #32,(a0,d0.w)
 .end:
  rts

@@ -1,4 +1,4 @@
-"""Lecture seule des cartes Geolith PD68 M5/M6 et des images brutes."""
+"""Lecture seule des cartes Geolith PD68 M5/M6 et campagne M207 et des images brutes."""
 import compact203
 import argparse
 from pathlib import Path
@@ -42,6 +42,7 @@ def extraire(image):
 
 
 EN_ERRORS = {
+    "campagne M207 invalide": "invalid M207 campaign",
     "carte non formatée ou taille incorrecte": "unformatted card or invalid size",
     "tables d’allocation différentes": "allocation tables differ",
     "somme de contrôle des tables incorrecte": "invalid allocation table checksum",
@@ -65,11 +66,20 @@ def lecture(image, english=False):
         image = extraire(image)
     elif len(image) != 832:
         raise ValueError("taille attendue de 2 048 ou 832 octets")
-    if image[:32] not in (compact203.M5, compact203.M6, compact203.ACTIVE):
+    if image[:32] not in (compact203.M5, compact203.M6, compact203.CAMPAIGN, compact203.ACTIVE):
         raise ValueError("entrée incompatible avec PD68 M5/M6")
     if zlib.crc32(image[:56] + image[60:]) != int.from_bytes(image[56:60], "big"):
         raise ValueError("CRC incorrect")
-    if image[:32] == compact203.M6:
+    suffix = ""
+    if image[:32] == compact203.CAMPAIGN:
+        try:
+            image, _, slow = compact203.unpack_campaign(image)
+        except ValueError as exc:
+            raise ValueError("campagne M207 invalide") from exc
+        suffix = f" · M207 · slow {slow}" if english else f" · M207 · lenteur {slow}"
+    elif image[:32] == compact203.M5 and image[169] == 11:
+        raise ValueError("campagne M207 invalide")
+    elif image[:32] == compact203.M6:
         try:
             image = compact203.unpack(image)
         except ValueError as exc:
@@ -115,12 +125,12 @@ def lecture(image, english=False):
         extra = (" · engravings " + ", ".join(effets)) if effets else ""
         return (f"{hero} · {mode} · seed {mot(34):05d} · floor {image[60]} · "
                 f"{mot(72)} turns · {mot(64)} HP · {mot(66)} gold · {mot(68)} potions · {amulet} · "
-                f"{choix[0]} · {choix[1]}{extra}")
+                f"{choix[0]} · {choix[1]}{extra}{suffix}")
     extra = (" · gravures " + ", ".join(effets)) if effets else ""
     mode = "défi" if mot(38) else "normal"
     but = "avec amulette" if mot(40) else "sans amulette"
     return (f"{HEROS[mot(36)]} · {mode} · graine {mot(34):05d} · étage {image[60]} · "
-            f"{mot(72)} tours · {mot(64)} PV · {mot(66)} or · {mot(68)} potions · {but} · {choix[0]} · {choix[1]}{extra}")
+            f"{mot(72)} tours · {mot(64)} PV · {mot(66)} or · {mot(68)} potions · {but} · {choix[0]} · {choix[1]}{extra}{suffix}")
 
 
 def main():

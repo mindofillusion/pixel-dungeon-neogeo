@@ -132,6 +132,9 @@ french205:
  dc.b "SUCCUBE   " ; 25
  dc.b "MIMIQUE   " ; 26
  dc.b "RAT FETIDE" ; 27
+ ifd CAMPAIGN207
+ dc.b "CHUTE     " ; 28
+ endif
 english205:
  dc.b "FL DAMAGE     HP"
  dc.b "POISON    " ; 0
@@ -162,3 +165,6 @@ english205:
  dc.b "SUCCUBUS  " ; 25
  dc.b "MIMIC     " ; 26
  dc.b "FETID RAT " ; 27
+ ifd CAMPAIGN207
+ dc.b "FALL      " ; 28
+ endif

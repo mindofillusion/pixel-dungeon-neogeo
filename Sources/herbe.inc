@@ -82,6 +82,41 @@ restore26:
  rts
 
 cut26:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ moveq #0,d0
+ move.w d4,d0
+ divu.w #3,d0
+ move.w d0,d1
+ swap d0
+ mulu.w #10,d0
+ mulu.w #320,d1
+ lea terrain,a0
+ adda.w d0,a0
+ adda.w d1,a0
+ moveq #9,d2
+ cmpi.w #20,d0
+ blo.s .height
+ moveq #11,d2
+.height:
+ moveq #9,d3
+ cmpi.w #640,d1
+ blo.s .line
+ moveq #11,d3
+.line:
+ move.w d2,d1
+.cell:
+ cmpi.b #2,(a0,d1.w)
+ bne.s .skip
+ move.b #1,(a0,d1.w)
+.skip:
+ dbra d1,.cell
+ lea 32(a0),a0
+ dbra d3,.line
+ rts
+.classic207:
+ endif
  move.w d4,d0
  add.w d0,d0
  lea centres(pc),a0
@@ -115,8 +150,20 @@ harvest26:
  move.w d0,d4
  and.l #31,d4
  divu.w #10,d4
+ ifd CAMPAIGN207
+ cmpi.w #3,d4
+ blo.s .y
+ moveq #2,d4
+.y:
+ endif
  lsr.w #5,d0
  divu.w #10,d0
+ ifd CAMPAIGN207
+ cmpi.w #3,d0
+ blo.s .group
+ moveq #2,d0
+.group:
+ endif
  mulu.w #3,d0
  add.w d0,d4
  bsr index26

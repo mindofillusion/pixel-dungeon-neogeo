@@ -25,10 +25,16 @@ spawn46:
  bne.s .end
  cmpi.b #15,forge46
  bhi.s .end
- move.b #38,terrain+824
+ put207 #38,npcB207,824
  tst.b forge46
  beq.s .end
  lea ore46(pc),a0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ lea orePlace207,a0
+.classic207:
+ endif
  lea terrain,a1
  moveq #1,d1
 .loop:
@@ -57,6 +63,12 @@ talk46:
 
 mine46:
  lea ore46(pc),a0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ lea orePlace207,a0
+.classic207:
+ endif
  moveq #1,d1
  move.w player,d2
  move.w #334,d0
@@ -81,7 +93,7 @@ reward46:
  sub.w #24,d0
  bset d0,forge46
  clr.w S+116
- move.b #1,terrain+824
+ put207 #1,npcB207,824
  add.w #337,d0
  bra.w spend21
 

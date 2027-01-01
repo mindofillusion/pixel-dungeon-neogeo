@@ -100,10 +100,9 @@ traps4:
  beq.s .end
  bsr record4
  lea 5(a0),a1
- move.w entrance,d1
- addq.w #1,d1
+ plateA207 d1
  bsr.s .one
- move.w #494,d1
+ plateB207 move,d1
 .one:
  moveq #0,d0
  move.b (a1)+,d0
@@ -128,6 +127,15 @@ chapterturn:
  bsr recharge8
  move.w event4,d7
  clr.w event4
+ ifd CAMPAIGN207
+ tst.w slow207
+ beq.s .normal207
+ subq.w #1,slow207
+ cmpi.w #8,d7
+ bne.s .normal207
+ addq.w #1,extra9
+.normal207:
+ endif
  cmpi.w #7,d7
  beq.s .swing31
  cmpi.w #2,d7
@@ -211,8 +219,7 @@ chapterturn:
  ble.w revive
  lea 5(a0),a1
  lea terrain,a2
- move.w entrance,d1
- addq.w #1,d1
+ plateA207 d1
  cmpi.w #1,d7
  bne.s .first
  moveq #66,d0
@@ -220,7 +227,7 @@ chapterturn:
 .first:
  bsr.s .checktrap
  addq.l #1,a1
- move.w #494,d1
+ plateB207 move,d1
  bsr.s .checktrap
  tst.w hp
  ble.w revive

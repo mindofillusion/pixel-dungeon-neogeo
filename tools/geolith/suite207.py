@@ -1,0 +1,106 @@
+"""Campaign M207 controller routes. One independent Geolith process per boot."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+FILES = "attract184.py checks.py session.py probe.py reference.py compact203.py lire_carte.py bench.so 05-Goo.mcr".split()
+DRIVER = Path(__file__).with_name("route207.py").resolve()
+
+
+def scenarios(mode):
+    for system in ("aes", "mvs"):
+        pins = "" if system == "aes" else "ram"
+        yield system, "legacy", ["0 old"]
+        yield system, "storage", [f"0 {pins} storage"]
+        yield system, "previous", ["0 previous write", "0 previous"]
+        yield system, "pit", [f"0 {pins} fall 18"]
+        yield system, "access", [f"0 {pins} access seed 11"]
+        if mode == "quick":
+            continue
+        yield system, "attract", [f"0 {pins} attract"]
+        yield system, "books", [f"0 {pins} access seed 17"]
+        yield system, "fallback", [f"1 {pins} fall 65"]
+        yield system, "landing", ["0 cards fall 18", "0 restart fall"]
+        yield system, "other", ["2 ram storage" if not pins else "2 storage"]
+        for hero, seed in enumerate((1, 2, 0, 65535)):
+            args = [f"{hero} {'cards' if hero == 0 else 'ram'} seed {seed}"]
+            if hero == 0:
+                args += [
+                    "0 restart " + label for label in "begin 1 5 11 19 24 25 amulet".split()
+                ]
+            yield system, "class" + str(hero), args
+        if mode == "survey":
+            for seed in range(3, 35):
+                yield system, f"seed{seed}", [f"{seed%4} ram seed {seed}"]
+
+
+def run(bench, bios, rom, out, mode="full", jobs=1):
+    if not __debug__ or not 1 <= jobs <= 12:
+        raise ValueError("Check Python optimization and job count")
+    out.mkdir()
+    print("ROM", hashlib.sha256(rom.read_bytes()).hexdigest(), flush=True)
+
+    def visit(case):
+        system, label, commands = case
+        folder = (out / (system + "-" + label)).resolve()
+        folder.mkdir()
+        for f in FILES:
+            shutil.copyfile(bench / f, folder / f)
+        env = dict(os.environ, PD_BENCH=str(folder), PD_BIOS=str(bios.resolve()))
+        start = time.monotonic()
+        frames = 0
+        for num, cmd in enumerate(commands):
+            source = bench / "Pixel-Dungeon-M206.neo" if "write" in cmd else rom
+            shutil.copyfile(source, folder / "demo.neo")
+            log = folder / f"{num}.log"
+            with log.open("xb") as file:
+                proc = subprocess.run(
+                    [sys.executable, "-IBu", str(DRIVER), system, *cmd.split()],
+                    env=env,
+                    cwd=folder,
+                    stdout=file,
+                    stderr=subprocess.STDOUT,
+                    timeout=1200,
+                )
+            last = log.read_text().splitlines()[-1]
+            if (
+                proc.returncode
+                or not last.startswith("PASS ")
+                or last.split()[-1] != hashlib.sha256(source.read_bytes()).hexdigest()
+            ):
+                print("FAIL", folder.name, num, last, flush=True)
+                return 0
+            frames += int(last.split()[-2])
+        for f in FILES + ["demo.neo"]:
+            (folder / f).unlink()
+        print(
+            "PASS",
+            folder.name,
+            len(commands),
+            frames,
+            round(time.monotonic() - start, 2),
+            flush=True,
+        )
+        return len(commands)
+
+    with ThreadPoolExecutor(jobs) as pool:
+        results = list(pool.map(visit, scenarios(mode)))
+    if not all(results):
+        raise SystemExit(f"{results.count(0)} failed")
+    print("OK", mode, len(results), "cases", sum(results), "boots", flush=True)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ("bench", "bios", "rom", "out"):
+        cli.add_argument(name, type=Path)
+    cli.add_argument("--jobs", type=int, default=1)
+    cli.add_argument("--mode", choices=("quick", "full", "survey"), default="full")
+    run(**vars(cli.parse_args()))

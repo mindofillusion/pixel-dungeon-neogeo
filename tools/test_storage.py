@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Sources"))
 from compact203 import ACTIVE, M5, M6, OLD, checked, checksum, pack, pack_floor, unpack, unpack_floor
+from compact203 import CAMPAIGN, pack_campaign, unpack_campaign
 from lire_carte import extraire, lecture
 
 
@@ -20,6 +21,35 @@ def payload(records):
 
 
 class StorageTests(unittest.TestCase):
+    def test_campaign(self):
+        data = bytearray(payload([bytes(20)] * 26))
+        data[169] = 11
+        data[60] = 1
+        data[56:60] = checksum(data)
+        with self.assertRaises(ValueError):
+            pack(data)
+        doors = bytes(range(140))
+        for slow in range(11):
+            packed = pack_campaign(data, doors, slow)
+            self.assertEqual(len(packed), 832)
+            self.assertEqual(packed[:32], CAMPAIGN)
+            self.assertEqual(unpack_campaign(packed), (data, doors, slow))
+            self.assertIn("M207", lecture(packed))
+            self.assertIn(f"slow {slow}", lecture(packed, True))
+        for offset, value in [(27, 6), (169, 10), (785, 11), (786, 1), (799, 1)]:
+            bad = bytearray(packed)
+            bad[offset] = value
+            bad[56:60] = checksum(bad)
+            with self.assertRaises(ValueError):
+                unpack_campaign(bad)
+            with self.assertRaises(ValueError):
+                lecture(bad)
+        for offset in range(644, 786):
+            bad = bytearray(packed)
+            bad[offset] ^= 128
+            with self.assertRaises(ValueError):
+                unpack_campaign(bad)
+
     def test_domain(self):
         for pos in range(1024):
             for hp in range(256):

@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+umask 077
+if [[ $# -lt 1 || $# -gt 2 || ! -d $1 ]]; then
+    echo "Usage: bash test-campaign.sh BIOS_DIRECTORY [--quick|--full|--survey|--exhaustive]" >&2
+    exit 2
+fi
+root=$(cd "$(dirname "$0")" && pwd)
+bios=$(realpath "$1")
+level=${2:---full}
+case "$level" in
+    --quick) mode=quick; count=16 ;;
+    --full) mode=full; count=256 ;;
+    --survey) mode=survey; count=1024 ;;
+    --exhaustive) mode=full; count=4096 ;;
+    *) echo "Unexpected mode: $level" >&2; exit 2 ;;
+esac
+jobs=${CAMPAIGN_JOBS:-1}
+if ! [[ "$jobs" =~ ^([1-9]|1[0-2])$ ]]; then
+    echo "Expected CAMPAIGN_JOBS in 1..12" >&2
+    exit 2
+fi
+out=$(mktemp -d "${TMPDIR:-/tmp}/play207.XXXXXXXX")
+out=$(realpath "$out")
+echo "Validation: $out"
+export TMPDIR="$out"
+bash "$root/test-geolith.sh" --prepare | tee "$out/prepare.log"
+P=$(sed -n 's/^Bench: //p' "$out/prepare.log")
+test -f "$P/input/bench.so"
+M206_ROMS="$P/input" bash "$root/rebuild-campaign.sh" --matrix | tee "$out/build.log"
+B=$(sed -n 's/^Campaign: //p' "$out/build.log")
+python3 -IBu "$root/tools/geolith/suite207.py" "$P/input" "$bios" \
+    "$B/Pixel-Dungeon-M207-Campaign.neo" "$out/routes" --mode "$mode" --jobs "$jobs" | tee "$out/routes.log"
+
+matrix() {
+    set -euo pipefail
+    local base=$1 rom="$B/matrix.neo" sys
+    if (( base )); then
+        rom="$B/matrix-$base.neo"
+        python3 -B "$root/tools/campaign207.py" "$B/vasmm68k_mot" "$B/base.neo" "$rom" --matrix --base "$base"
+    fi
+    for sys in aes mvs; do
+        python3 -IBu "$root/tools/geolith/matrix207.py" "$sys" "$rom" "$bios" "$P/input/bench.so" \
+            --base "$base" --count "$count" >"$out/$sys-$base.log"
+        tail -2 "$out/$sys-$base.log"
+    done
+    cmp <(awk '/^aes / {print $2,$3,$NF}' "$out/aes-$base.log") \
+        <(awk '/^mvs / {print $2,$3,$NF}' "$out/mvs-$base.log")
+}
+if [[ $level == --exhaustive ]]; then
+    export -f matrix
+    export root bios out P B count
+    seq 0 4096 61440 | xargs -P "$jobs" -n1 bash -c 'matrix "$1"' _
+else
+    matrix 0
+fi
+echo "OK $level"

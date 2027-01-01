@@ -232,6 +232,42 @@ prepare:
  move.w #$8e00,d1
  bra.w .put5
 .regular201:
+ ifd CAMPAIGN207
+ cmpi.w #36,d0
+ bne.s .solid207
+ tst.w liveMap207
+ beq.s .regular207
+ lea fuel207,a6
+ cmpi.b #2,(a6,d5.w)
+ bne.s .regular207
+ move.w #6520,d0
+ bra.s .palette207
+.solid207:
+ cmpi.w #12,d0
+ bne.s .regular207
+ tst.w liveMap207
+ beq.s .regular207
+ lea holes207,a6
+ move.w region5,d0
+ tst.b (a6,d5.w)
+ beq.s .barrier207
+ addq.w #5,d0
+ bra.s .key207
+.barrier207:
+ lea fuel207,a6
+ tst.b (a6,d5.w)
+ beq.s .key207
+ addi.w #10,d0
+ cmpi.b #11,(a6,d5.w)
+ bne.s .key207
+ addq.w #5,d0
+.key207:
+ addi.w #6500,d0
+.palette207:
+ move.w #$8f00,d1
+ bra.w .put5
+.regular207:
+ endif
  tst.w mode
  bne.s .plot79
  cmpi.w #36,S+116
@@ -983,6 +1019,18 @@ status:
  bsr hint24
  bsr help114
  bsr hint25
+ ifd CAMPAIGN207
+ tst.w jump207
+ beq.s .play207
+ move.w #631,d0
+ cmpi.w #2,jump207
+ bne.s .question207
+ move.w #636,d0
+.question207:
+ lea panel+240,a1
+ jsr line7.l
+.play207:
+ endif
  bsr hint128
  bsr waterhint115
  bsr overlay27

@@ -81,6 +81,17 @@ manage:
  beq.w deposit
  btst #0,d7
  beq.w .load
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ ; A menu can open immediately after a one-cell camera scroll.
+ ; Include the final viewport before sealing the 832 bytes.
+ move.w d7,-(sp)
+ bsr sight
+ jsr remember207.l
+ move.w (sp)+,d7
+.classic207:
+ endif
  bsr archive
  lea campaign,a0
  bsr crc3
@@ -286,7 +297,11 @@ manage:
  cmpi.b #7,61(a0)
  blo.w invalid
 .no35:
+ ifd CAMPAIGN207
+ cmpi.b #11,169(a0)
+ else
  cmpi.b #10,169(a0)
+ endif
  bhi.w invalid
  cmpi.b #7,168(a0)
  bhi.w invalid
@@ -328,8 +343,14 @@ manage:
  bne.w invalid
  bsr consistency6
  bne.w invalid
+ ifd CAMPAIGN207
+ jsr clear205.l
+ jsr accept207.l
+ lea campaign,a1
+ else
  jsr clear205.l
  lea campaign,a1
+ endif
  bsr copy3
  move.w job,S+120
  move.w hard,S+122

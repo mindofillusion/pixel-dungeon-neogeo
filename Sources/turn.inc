@@ -1,5 +1,10 @@
 ; Lancer de rayons entiers, les murs extérieurs arrêtent chaque rayon.
 sight:
+ ifd CAMPAIGN207
+ movem.l d0-d3/a0-a2,-(sp)
+ jsr occupy207.l
+ movem.l (sp)+,d0-d3/a0-a2
+ endif
  lea vision,a0
  move.w #255,d0
 .zero:
@@ -22,6 +27,13 @@ sight:
  beq.s .block
  cmp.b #5,d1
  beq.s .block
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .visible207
+ cmp.b #12,d1
+ beq.s .block
+.visible207:
+ endif
  dbra d7,.point
  bra.s .ray
 .block:
@@ -315,7 +327,14 @@ canwalk:
  cmp.b #4,d0
  beq.s .no
  cmp.b #5,d0
+ ifd CAMPAIGN207
+ bne.s .past207
+ tst.w liveMap207
  beq.s .no
+.past207:
+ else
+ beq.s .no
+ endif
  cmp.b #12,d0
  beq.s .no
  cmp.w entrance,d2
@@ -378,6 +397,9 @@ update:
  beq.s .still
  clr.w action
  bsr actions9
+ ifd CAMPAIGN207
+ jsr occupy207.l
+ endif
 .still:
  cmpi.w #4,mode
  beq.s .menu

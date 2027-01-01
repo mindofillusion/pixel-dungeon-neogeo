@@ -51,6 +51,12 @@ init25:
  rts
 
 near25:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic
+ jmp closeWall207.l
+.classic:
+ endif
  move.w wall25,d0
  beq.s .far
  bsr dist12
@@ -68,18 +74,36 @@ search25:
  bsr near25
  bne.s .end
  bsr open25
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .normal207
+ movem.l d0-d7/a0-a6,-(sp)
+ bsr route5
+ movem.l (sp)+,d0-d7/a0-a6
+.normal207:
+ endif
  move.w d7,-(sp)
  bsr sight
  move.w (sp)+,d7
  move.w #233,d0
  cmpi.b #9,layout34
  blo.s .tell103
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ bne.s .tell103
+ endif
  move.w direction107,d0
 .tell103:
  bra.w notice4
 .end:
  rts
 open25:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic
+ jmp reveal207.l
+.classic:
+ endif
  move.w edge25,d0
  move.w flags,d1
  bset d0,d1

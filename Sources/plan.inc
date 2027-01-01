@@ -4,8 +4,18 @@ found45 equ $1004da
 spots45: dc.w 185,805,164,824,528,527,431,153,837,142,452,472,782
 discover45:
  lea spots45(pc),a0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .static207
+ ; Twelve relocated objects from npcA207 through wellPlace207.
+ lea npcA207,a0
+.static207:
+ endif
  lea vision,a1
  moveq #12,d2
+ ifd CAMPAIGN207
+ sub.w liveMap207,d2
+ endif
  move.w found45,d0
 .loop:
  move.w (a0)+,d1
@@ -41,6 +51,13 @@ chest106:
  move.w chests+2,d1
  cmpi.w #14,d2
  beq.s .end
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ moveq #0,d1
+ rts
+.classic207:
+ endif
  lea centers106(pc),a0
  moveq #3,d3
 .find:
@@ -81,10 +98,9 @@ markers106:
 marks114:
  lea terrain,a0
  lea mapbuf,a1
- move.w entrance,d0
- addq.w #1,d0
+ plateA207 d0
  bsr.s .one
- move.w #494,d0
+ plateB207 move,d0
 .one:
  cmpi.b #25,(a0,d0.w)
  bne.s .end
@@ -105,10 +121,20 @@ markers45:
  bsr marks114
  bsr markers106
  lea spots45(pc),a0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .static207
+ ; Twelve relocated objects from npcA207 through wellPlace207.
+ lea npcA207,a0
+.static207:
+ endif
  lea terrain,a1
  lea mapbuf,a2
  move.w found45,d5
  moveq #12,d4
+ ifd CAMPAIGN207
+ sub.w liveMap207,d4
+ endif
 .loop:
  move.w (a0)+,d0
  btst d4,d5

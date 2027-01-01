@@ -16,11 +16,10 @@ plate201:
  cmpi.w #16,d0
  bne.s .end
 .floor:
- move.w entrance,d2
- addq.w #1,d2
+ plateA207 d2
  cmp.w d5,d2
  beq.s .first
- cmpi.w #494,d5
+ plateB207 cmp,d5
  bne.s .end
  moveq #6,d3
  bra.s .lookup

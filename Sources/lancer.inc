@@ -157,7 +157,7 @@ clear112:
  lea terrain,a0
  move.b #1,(a0,d1.w)
  jsr record4.l
- cmpi.w #494,d1
+ plateB207 cmp,d1
  bne.s .first
  move.b #2,6(a0)
  rts

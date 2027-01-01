@@ -5,6 +5,7 @@ import zlib
 SIZE = 832
 M5 = b"PIXEL DUNGEON M5    PD68\0\5\0\5IR68"
 M6 = b"PIXEL DUNGEON M6    PD68\0\6\0\6IR68"
+CAMPAIGN = b"PIXEL DUNGEON M6    PD68\0\6\0\7IR68"
 ACTIVE = b"PIXEL DUNGEON M6    PD68\0\6\0\5IR68"
 OLD = struct.Struct(">HHBBBB4H4B")
 NEW = struct.Struct(">6B4H")
@@ -44,7 +45,7 @@ def unpack_floor(data):
                     phase, *(x % 1024 for x in mobs), *health)
 
 
-def pack(data):
+def _pack(data):
     checked(data)
     if data[:32] != ACTIVE:
         raise ValueError("expected expanded M6")
@@ -57,7 +58,7 @@ def pack(data):
     return bytes(out)
 
 
-def unpack(data):
+def _unpack(data):
     checked(data)
     if data[:32] != M6 or any(data[644:800]):
         raise ValueError("invalid M6 header or nonzero reserved bytes")
@@ -67,3 +68,39 @@ def unpack(data):
         out[280+i*20:300+i*20] = unpack_floor(data[280+i*14:294+i*14])
     out[56:60] = checksum(out)
     return bytes(out)
+
+
+def pack(data):
+    if checked(data)[169] == 11:
+        raise ValueError("use pack_campaign with the door and fall state")
+    return _pack(data)
+
+
+def unpack(data):
+    if checked(data)[169] == 11:
+        raise ValueError("use unpack_campaign for layout 11")
+    return _unpack(data)
+
+
+def pack_campaign(data, doors, slow):
+    """The expanded 832-byte block alone cannot describe this layout."""
+    if checked(data)[169] != 11 or len(doors) != 140 or not 0 <= slow <= 10:
+        raise ValueError("campaign fields")
+    out = bytearray(_pack(data))
+    out[:32] = CAMPAIGN
+    out[644:784] = doors
+    out[784:786] = slow.to_bytes(2, "big")
+    out[56:60] = checksum(out)
+    return bytes(out)
+
+
+def unpack_campaign(data):
+    checked(data)
+    slow = int.from_bytes(data[784:786], "big")
+    if data[:32] != CAMPAIGN or data[169] != 11 or slow > 10 or any(data[786:800]):
+        raise ValueError("campaign header, duration or padding")
+    block = bytearray(data)
+    block[:32] = M6
+    block[644:800] = bytes(156)
+    block[56:60] = checksum(block)
+    return _unpack(block), bytes(data[644:784]), slow

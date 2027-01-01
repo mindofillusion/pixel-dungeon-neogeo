@@ -1,8 +1,14 @@
  ; SPDX-License-Identifier: GPL-3.0-or-later
  ; Diagnostic only. One deterministic partition per game step.
+ ifd CAMPAIGN207
+ ; Keep $107000..$1070ff for combat scheduling and damage history.
+serial equ $107100
+result equ $107110
+ else
  org $80000
 serial equ $107000
 result equ $107010
+ endif
 todo equ $107b00
 random207 macro
  mulu.w #25173,d6

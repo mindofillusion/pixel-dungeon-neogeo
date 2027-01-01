@@ -1,3 +1,4 @@
+    include "anchors207.inc"
     org $30000
 ; Source, amount before deduction. Keep the original SUB flags.
 record205 macro
@@ -14,6 +15,9 @@ target32 equ $100464
     bra.w step
     bra.w finish7
 launch:
+    ifd CAMPAIGN207
+    clr.w liveMap207
+    endif
     lea $20000.l,a0
     lea $400000.l,a1
     move.w #4095,d0
@@ -45,11 +49,17 @@ launch:
     endc
     rts
 step:
+    ifd MATRIX207
+    jmp matrix207.l
+    endif
     addq.w #1,$10028c
     bsr publish
     bsr input7
     bsr restpad14
     jsr prepare205.l
+    ifd CAMPAIGN207
+    jsr tryDoor207.l
+    endif
     ; M96. Hors menu, le compteur du maintien de B sert de tampon.
     ; Aucun autre bouton n'est rejoué. Une commande différente annule B.
     tst.w mode
@@ -143,3 +153,13 @@ crctab: incbin "crc.bin"
 duelstart:
     incbin "finale.ref"
     endc
+
+    ifd CAMPAIGN207
+    even
+    dc.b "END207"
+    org $80000
+    include "integration207.inc"
+    ifd MATRIX207
+    include "matrix207.inc"
+    endif
+    endif

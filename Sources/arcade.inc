@@ -348,6 +348,12 @@ erase7:
  rts
 
 finish7:
+ ifd MATRIX207
+ rts
+ endif
+ ifd CAMPAIGN207
+ jsr finishDoor207.l
+ endif
  move.w request,d0
  beq.s .normal
  move.w #34,trans7

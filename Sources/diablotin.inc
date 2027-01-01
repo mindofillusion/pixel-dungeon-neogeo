@@ -58,7 +58,7 @@ spawn55:
  bne.s .end
  tst.b imp55
  bmi.s .end
- move.b #40,terrain+164
+ put207 #40,npcA207,164
 .end:
  rts
 
@@ -126,7 +126,7 @@ ticket55:
 
 reward56:
  bset #7,imp55
- move.b #1,terrain+164
+ put207 #1,npcA207,164
  move.w #359,d0
  cmpi.w #30,S+116
  bne.s .sell

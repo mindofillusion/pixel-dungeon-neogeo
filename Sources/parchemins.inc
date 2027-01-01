@@ -179,6 +179,13 @@ map143:
  cmpi.w #26,depth
  beq.s .end
  move.w d4,-(sp)
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ jsr revealAll207.l
+ bra.s .traps
+.classic207:
+ endif
  tst.w wall25
  beq.s .traps
  bsr open25

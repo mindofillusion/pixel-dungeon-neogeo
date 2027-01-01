@@ -5,13 +5,13 @@ spawn35:
  bne.s .end
  cmpi.b #3,craft35
  bhs.s .end
- move.b #33,terrain+164
+ put207 #33,npcA207,164
  cmpi.b #2,craft35
  beq.s .end
  move.w seed,d0
  and.w #1,d0
  add.w #34,d0
- move.b d0,terrain+527
+ put207 d0,wand207,527
 .end:
  rts
 
@@ -31,7 +31,7 @@ talk35:
 
 pick35:
  move.b #2,craft35
- move.b #1,terrain+527
+ put207 #1,wand207,527
  move.w #302,d0
  bra.w spend21
 
@@ -40,7 +40,7 @@ reward35:
  clr.w S+116
  sub.w #19,d0
  move.b d0,craft35
- move.b #1,terrain+164
+ put207 #1,npcA207,164
  add.w #303,d0
  bra.w spend21
 

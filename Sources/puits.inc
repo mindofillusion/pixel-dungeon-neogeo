@@ -32,6 +32,14 @@ well20:
  add.w region5,d0
  and.w #3,d0
  add.w d0,d0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ lea terrain,a0
+ adda.w wellPlace207,a0
+ bra.s .placed207
+.classic207:
+ endif
  lea wells20(pc),a0
  move.w (a0,d0.w),d1
  lea terrain,a0
@@ -40,6 +48,9 @@ well20:
  move.b #9,-32(a0)
  move.b #9,-1(a0)
  move.b #1,(a0)
+ ifd CAMPAIGN207
+.placed207:
+ endif
  move.w region5,d0
  btst d0,dry20
  bne.s .end

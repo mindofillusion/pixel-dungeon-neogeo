@@ -52,6 +52,9 @@ pack203:
 .zero:
  clr.l (a2)+
  dbra d0,.zero
+ ifd CAMPAIGN207
+ jsr encode207.l
+ endif
  move.l a0,-(sp)
  jsr crc3.l
  movea.l (sp)+,a0
@@ -62,6 +65,10 @@ pack203:
 ; CRC du fichier déjà vérifié. Décompresser uniquement dans stage.
 ; Les validateurs de jeu contrôlent ensuite les mêmes champs qu'en M5.
 unpack203:
+ ifd CAMPAIGN207
+ jsr decode207.l
+ bne.w .bad
+ endif
  cmpi.l #$00050005,24(a0)
  beq.w .ok
  cmpi.l #$00060006,24(a0)

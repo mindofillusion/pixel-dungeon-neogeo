@@ -1,5 +1,39 @@
 [
   {
+    "area": "M207 Campaign",
+    "paths": [
+      "Dungeon.java",
+      "levels/",
+      "actors/hero/Hero.java",
+      "actors/buffs/Cripple.java",
+      "items/keys/IronKey.java",
+      "items/potions/PotionOfLiquidFlame.java",
+      "actors/blobs/Fire.java"
+    ],
+    "targets": [
+      "integration207.inc",
+      "anchors207.inc",
+      "matrix207.inc",
+      "world.inc",
+      "chapter.inc",
+      "compact203.inc",
+      "save.inc",
+      "plan.inc",
+      "video.inc"
+    ],
+    "tests": [],
+    "files": [
+      "tools/campaign207.py",
+      "tools/geolith/route207.py",
+      "tools/geolith/suite207.py",
+      "tools/geolith/matrix207.py"
+    ],
+    "checks": [
+      "test-campaign.sh",
+      "verify-atlas-reference.sh"
+    ]
+  },
+  {
     "area": "M207 Atlas",
     "paths": [
       "Dungeon.java",

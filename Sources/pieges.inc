@@ -25,7 +25,7 @@ kind19:
  move.w seed,d0
  add.w depth,d0
  subq.w #2,d0
- cmpi.w #494,d1
+ plateB207 cmp,d1
  bne.s .first
  addq.w #1,d0
 .first:
@@ -125,15 +125,14 @@ help114:
  cmpi.w #5100,idle7
  bhs.s .end
  lea terrain,a0
- move.w entrance,d1
- addq.w #1,d1
+ plateA207 d1
  cmpi.b #25,(a0,d1.w)
  bne.s .other
  move.w player,d2
  bsr reach114
  bls.s .show
 .other:
- move.w #494,d1
+ plateB207 move,d1
  cmpi.b #25,(a0,d1.w)
  bne.s .end
  move.w player,d2

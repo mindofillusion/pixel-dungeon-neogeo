@@ -43,37 +43,63 @@ spawn40:
  move.w d1,d0
  mulu.w #5,d0
  addq.w #4,d0
+ ifd CAMPAIGN207
+ cmp.w depth,d0
+ bne.w .end
+ else
  cmp.w depth,d0
  bne.s .end
- move.b #11,terrain+431
+ endif
+ put207 #11,lock207,431
  btst d1,locks40
  bne.s .end
- move.b #37,terrain+431
+ put207 #37,lock207,431
  btst d1,iron40
  bne.s .end
  move.w seed,d0
  btst d1,d0
  bne.s .south
- move.b #36,terrain+153
+ put207 #36,ironN207,153
  rts
 .south:
- move.b #36,terrain+837
+ put207 #36,ironS207,837
 .end:
  rts
 
 grab40:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ jsr pickup207.l
+ tst.w d0
+ bne.w spend21
+.classic207:
+ endif
  move.w region5,d1
  bset d1,iron40
  lea terrain,a0
  move.w player,d0
  move.b #1,(a0,d0.w)
  move.w #323,d0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .message
+ move.w #626,d0
+.message:
+ endif
  bra.w spend21
 unlock40:
  clr.w S+118
  move.w region5,d1
  btst d1,iron40
  bne.s .open
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .hint
+ move.w #627,d0
+ bra.w say21
+.hint:
+ endif
  move.w #324,d0
  move.w seed,d2
  btst d1,d2
@@ -96,7 +122,7 @@ wear41:
  clr.w S+116
  move.w region5,d1
  bset d1,locks40
- move.b #11,terrain+431
+ put207 #11,lock207,431
  add.w #15,money
  add.w #329,d0
  bra.w spend21

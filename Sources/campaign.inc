@@ -84,9 +84,14 @@ extras5:
  bne.s .done
 .place:
  bsr known10
+ ifd CAMPAIGN207
+ move.w store207,d0
+ lea terrain,a0
+ else
  move.w entrance,d0
  subq.w #1,d0
  lea terrain,a0
+ endif
  move.b #27,(a0,d0.w)
  moveq #72,d0
 .label:
@@ -287,6 +292,10 @@ route5:
  rts
 
 peaceful5:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ bne.w search25
+ endif
  rts
 bosslabel5:
  tst.w english170

@@ -47,6 +47,12 @@ spawn63:
  bne.s .north
  move.w #805,d2
 .north:
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .classic207
+ move.w book207,d2
+.classic207:
+ endif
  lea terrain,a0
  move.b #42,(a0,d2.w)
 .end:

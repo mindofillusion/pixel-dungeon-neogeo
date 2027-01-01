@@ -40,18 +40,18 @@ validate21:
 ghost21:
  cmpi.w #2,depth
  bne.s .end
- move.b #1,terrain+824
+ put207 #1,npcB207,824
  cmpi.b #5,quest21
  beq.s .present
  cmpi.b #3,quest21
  bhs.s .end
 .present:
- move.b #3,terrain+824
+ put207 #3,npcB207,824
  cmpi.b #1,quest21
  bne.s .end
  btst #0,seed+1
  beq.s .end
- move.b #30,terrain+528
+ put207 #30,rose207,528
 .end:
  rts
 
@@ -82,6 +82,12 @@ talk21:
  cmpi.b #2,quest21
  beq.s .reward
  move.w #204,d0
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ beq.s .hint207
+ move.w #628,d0
+.hint207:
+ endif
  bra.w say21
 .rats:
  cmpi.w #15,dead
@@ -94,7 +100,7 @@ talk21:
 
 pick21:
  move.b #2,quest21
- move.b #1,terrain+528
+ put207 #1,rose207,528
  move.w #207,d0
  bra.w spend21
 reward21:
@@ -119,7 +125,7 @@ reward21:
  addq.w #3,d1
 .store:
  move.b d1,quest21
- move.b #1,terrain+824
+ put207 #1,npcB207,824
  add.w #165,d0
 spend21:
  clr.w S+118

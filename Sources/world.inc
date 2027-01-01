@@ -59,6 +59,9 @@ record4:
  adda.w d0,a0
  rts
 archive:
+ ifd CAMPAIGN207
+ jsr retain207.l
+ endif
  jsr purge51.l
  jsr clear49.l
  bsr record4
@@ -132,7 +135,17 @@ generate:
  move.w S+122,hard
  bsr bonus5
  move.b #1,campaign+61
+ ifd CAMPAIGN207
+ ; The four prerecorded control scripts were authored for layout 10.
  move.b #10,layout34
+ tst.w demo7
+ bne.s .scripted207
+ move.b #11,layout34
+.scripted207:
+ jsr reset207.l
+ else
+ move.b #10,layout34
+ endif
  ; RegularLevel.nTraps: no new traps at depth one. Reuse the two spent
  ; flags so pre-M201 saves keep their original unresolved pressure plates.
  move.b #2,campaign+285
@@ -151,6 +164,9 @@ generate:
  clr.l (a0)+
  dbra d0,.forget
 .resume:
+ ifd CAMPAIGN207
+ jsr fixed207.l
+ endif
  bsr biome5
  move.w depth,d0
  move.b d0,campaign+60
@@ -189,6 +205,17 @@ generate:
 .empty:
  clr.l (a0)+
  dbra d0,.empty
+ ifd CAMPAIGN207
+ cmpi.b #11,layout34
+ bne.s .old
+ tst.w boss5
+ bne.s .old
+ cmpi.w #26,depth
+ beq.s .old
+ jsr floor207.l
+ bra.w .hp
+.old:
+ endif
  lea centres(pc),a4
  moveq #8,d7
 .rooms:
@@ -475,6 +502,9 @@ generate:
  move.w campaign+70,player
  move.w player,oldpos
 .done:
+ ifd CAMPAIGN207
+ jsr anchors207.l
+ endif
  bsr extras5
  bsr traps4
  bsr well20
@@ -484,9 +514,16 @@ generate:
  clr.l cause201
  clr.l fire201
  clr.w flight32
+ ifd CAMPAIGN207
+ tst.w liveMap207
+ bne.s .skip25
+ endif
  bsr init25
  jsr decorate34.l
  jsr feeling61.l
+ ifd CAMPAIGN207
+.skip25:
+ endif
  jsr spawn62.l
  jsr spawn63.l
  jsr spawn64.l
@@ -497,6 +534,12 @@ generate:
  jsr spawn46.l
  jsr spawn55.l
  bsr route5
+ ifd CAMPAIGN207
+ tst.w fall207
+ beq.s .nofall
+ jsr land207.l
+.nofall:
+ endif
  clr.w request
  move.w #1,dirty
  move.b d0,$300001
