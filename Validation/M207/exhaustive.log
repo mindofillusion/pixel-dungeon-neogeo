@@ -1,0 +1,40 @@
+Pixel-Dungeon-M206.neo: OK
+Pixel-Dungeon-M206-Finale.neo: OK
+Pixel-Dungeon-M206-Arcade.neo: OK
+M207 Atlas 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f 26652 bytes of lab code and panels
+Pixel-Dungeon-M207-Atlas.neo: OK
+network.neo: OK
+roles.neo: OK
+sample.neo: OK
+maps.neo: OK
+policy.neo: OK
+gates.neo: OK
+OK aes 18 seeds 14289 steps 1219 doors 168807 frames 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+OK mvs 18 seeds 14289 steps 1219 doors 168812 frames 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+OK aes survey 80 floors 21601 43042 2088 8 475720 frames roles [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+OK mvs survey 80 floors 21601 43042 2088 8 475725 frames roles [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] 06eb0a26d18e339db2dbf23a98aebe6944cdf65f1ad5ec2f120a5333aeb2191f
+Starting aes maps
+Starting mvs maps
+Starting aes policy
+Starting mvs policy
+Starting aes roles
+Starting mvs roles
+Starting aes network
+Starting mvs network
+OK aes 131072 networks 243568 frames
+Starting aes sample
+OK mvs 131072 networks 243842 frames
+Starting mvs sample
+OK aes 0 2048 40960 floors 197404 frames
+Starting aes gates
+OK mvs 0 2048 40960 floors 197678 frames
+Starting mvs gates
+OK aes 0 2048 40960 floors 187149 frames
+OK mvs 0 2048 40960 floors 187423 frames
+OK aes 0 65536 1310720 floors 5564294 frames
+OK aes 0 65536 1310720 floors 5975732 frames
+OK mvs 0 65536 1310720 floors 5564568 frames
+OK aes 0 65536 1310720 floors 6303095 frames
+OK mvs 0 65536 1310720 floors 5976006 frames
+OK mvs 0 65536 1310720 floors 6303369 frames
+M207 Atlas OK --exhaustive

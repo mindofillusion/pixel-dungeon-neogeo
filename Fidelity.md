@@ -1,4 +1,4 @@
-# M202 à M206 · Rapprochement de Pixel Dungeon
+# M202 à M207 · Rapprochement de Pixel Dungeon
 
 [Accueil](README.md) · [English summary](#english-summary) · [Plan de travail](ROADMAP.md) · [Contrats Java](tools/parity/README.md) · [Validation](Validation/M206/README.md)
 
@@ -34,7 +34,9 @@ La référence est l’archive originale de Watabou à la révision [ca458a2](ht
 
 ## M207 en laboratoire
 
-Le [banc de découpage des salles](tools/parity/Rooms.md) couvre 131 072 états initiaux du 68000. L’analyse des conditions d’entrée et de sortie a identifié des plans à rejeter même si le graphe est connexe. Les décisions de connexion, les salles spéciales et la reprise de ces plans restent à intégrer.
+L’[Atlas M207](Atlas.md) permet de parcourir les 20 plans ordinaires d’une graine. Le [premier prototype](tools/parity/Rooms.md) reste reproductible. La suite s’appuie sur les classes utilitaires de Watabou pour choisir les deux chemins, les boutiques et les salles spéciales. Une cartouche distincte contrôle les portes verrouillées ou cachées et les points de chute. Les [mesures](Validation/M207/README.md) séparent les essais de géométrie des parcours à la manette.
+
+La campagne continue d’utiliser ses plans précédents. Avant de basculer le générateur, il faudra stabiliser l’ordre des tirages avec les peintres de salles, décider de la reprise des anciennes graines, borner les modifications persistantes et rejouer les parcours avec les obstacles et les acteurs.
 
 ## Prochaine mise à jour de Watabou
 
@@ -49,3 +51,5 @@ Conserver l’ancienne référence et faire valider les nouvelles signatures ava
 The port now tracks half-turn movement for crabs and bats and half-turn attacks for monks. Normal melee uses opposed accuracy rolls and a separate damage stream. A defensive roll can fully absorb a hit. For ordinary incoming melee the armor cap is `tier × (2 + upgrade)`. Cloth, leather, mail and plate use tiers 1, 2, 3 and 5. Bosses, ranged combat, base damage, equipment progression, hunger and some class effects still differ from Watabou. The six-entry HP loss log is session-only. Poison duration and damage now depend on depth and remaining time. Fire and poison are logged separately.
 
 The [comparison bench](tools/parity/README.md) covers individual rules with controlled inputs. It does not simulate the entire Android application. Changes to the [upstream archive](UPSTREAM.md) must be reviewed before updating the independently pinned Java fixture. The next steps are a more general scheduler, object identities, terrain effects and constrained procedural generation. See [save compatibility](Storage.md), [controls](Playing.md) and [validation](Validation/M206/README.md).
+
+The separate [M207 Atlas](Atlas.en.md) covers 20 walkable layouts per seed. The campaign still uses its previous generator. [Diagnostics](tools/parity/Network.md) also measure access policies and persistence costs on otherwise empty floors.

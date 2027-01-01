@@ -1,0 +1,9 @@
+Runs with floor 1 in both directions 16 ['chargeur aes', 'english179 aes', 'royaume aes 0', 'royaume mvs 1', 'royaume aes 2', 'royaume mvs 3 arcade ram', 'expedition aes detours film48', 'expedition mvs detours maille', 'checks aes', 'checks mvs', 'borne mvs arcade ram', 'balance aes 2 1 0', 'balance mvs 3 2 0', 'balance aes 4 3 0', 'balance mvs 1 0 1 careful', 'balance aes 36402 0 1 careful']
+c943efe41bc691924d30d9d3d1ba83aaafa3799c310fa13ad768b5746c544eb7 bilan.txt
+c811ceca3ab3094363a387eb7d3b5e152785e0dd549ddde5d6265918c0fde9ee Runs.tsv
+5272ce5a44d5cc7063ddef4627f72b7181338697cb7a1041d24d2f089bfa16f9 captures.sha256
+1884 PNG
+M206 OK: 311 scenarios, 16 routes, 1884 PNG
+Thu Dec 31 23:12:21 UTC 2026
+Thu Dec 31 23:43:49 UTC 2026
+0

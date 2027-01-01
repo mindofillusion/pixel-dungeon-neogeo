@@ -2,6 +2,8 @@
 
 [Français](Jouer.md) · **English** · [Project home](README.en.md) · [Download M206](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M206)
 
+These controls apply to the campaign. For the exploration cartridge see the [M207 Atlas guide](Atlas.en.md).
+
 Your goal is to descend 26 floors, defeat five guardians, take the Amulet and return to the sewer entrance. **Hold D alone for half a second on the title screen to switch to English.** Some screenshots show the French interface. **PV** means HP, **sac** means bag, **étage** means floor and **graine** means seed. Arrows below are stick directions. Read a sequence like **B ← A** as three separate inputs.
 
 **M206 development preview** · Start a new game to try M6 rules. Loading an M5 card keeps its rules. M201 cannot read M6. Keep a backup before changing ROMs.

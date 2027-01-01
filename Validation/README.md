@@ -2,6 +2,8 @@
 
 [Préversion M206 / Development preview](M206/README.md) · [Version candidate M201 / Release candidate](M201/README.md)
 
+[Atlas M207 · Cartouche d’exploration et diagnostics / Exploration cartridge and diagnostics](M207/README.md)
+
 ## M200 · Archives
 
 [Rejouer les 281 tests](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md) · [Run all tests](https://github.com/mindofillusion/pixel-dungeon-neogeo/blob/ff73b0c53583022f345529a99050a2f646ee583d/GEOLITH.md#english-instructions) · [Banc public sur SER5 / Public bench results](Geolith-public.md)

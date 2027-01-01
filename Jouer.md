@@ -2,6 +2,8 @@
 
 [Accueil](README.md) · **Français** · [English player guide](Playing.md) · [Cartes de test](Cartes/README.md)
 
+Ces commandes concernent la campagne. Pour la cartouche d’exploration, voir le [guide de l’Atlas M207](Atlas.md).
+
 Descends les 26 étages, combats les cinq gardiens, prends l’Amulette et remonte jusqu’à l’escalier des égouts. Cherche les coffres avant de descendre.
 
 **Préversion M206** · Pour essayer les nouvelles règles, démarre une partie. Une carte M5 conserve les règles M5. La M201 ne lit pas M6. Garde une copie de ta carte avant de changer de ROM.

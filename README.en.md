@@ -2,6 +2,8 @@
 
 [Français](README.md) · **English** · [Illustrated player guide](Playing.md)
 
+**New · [M207 Atlas](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Pick a seed and walk the layouts of 20 floors. This experimental ROM is separate from the M206 campaign. [Controls and sample seeds](Atlas.en.md) · [Results](Validation/M207/README.md)
+
 [Build without a private SDK](BUILD.md#english-instructions) · [M200 reproduction report](Validation/Reconstruction-M200.md#english-overview) · [Run all 311 tests with your BIOS files](GEOLITH.md#english-instructions)
 
 [M206 validation](Validation/M206/README.md) · [Tracking Watabou updates](UPSTREAM.md#english-workflow)

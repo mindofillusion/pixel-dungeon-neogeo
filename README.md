@@ -2,6 +2,8 @@
 
 **Français** · [English README](README.en.md) · [Guide en français](Jouer.md) · [English player guide](Playing.md)
 
+**Nouveau · [Atlas M207](https://github.com/mindofillusion/pixel-dungeon-neogeo/releases/tag/M207-Atlas)** — Explore à la manette les plans de 20 étages pour une graine de ton choix. Cette ROM expérimentale est séparée de la campagne M206. [Commandes et graines à essayer](Atlas.md) · [Mesures](Validation/M207/README.md)
+
 [Compiler sous Debian 13 sans kit privé](BUILD.md) · [Historique M200](Validation/Reconstruction-M200.md) · [Rejouer les 311 tests avec ses BIOS](GEOLITH.md)
 
 [Validation M206](Validation/M206/README.md) · [Suivre les mises à jour de Watabou](UPSTREAM.md)

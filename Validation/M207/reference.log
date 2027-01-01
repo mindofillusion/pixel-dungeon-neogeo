@@ -1,0 +1,15 @@
+Ran 9 tests in 0.106s
+OK
+Ran 5 tests in 0.853s
+OK
+1593 Watabou vectors reproduced
+Ran 4 tests in 0.000s
+OK
+Ran 7 tests in 0.008s
+OK
+Java 131072 partitions 38192136 bytes 416e1e3f9a94d76f523faa9ae19e6a17e48e42fd074f95fdc0caa4b117d54ab8
+Java 131072 networks 26341384 bytes ae6bf6a52becf8757adffd2786fbd2e8598cb36e66e702205e53034113beac6f
+Java 0 65536 cd02ab2326026834ccacb7e36ddffaf0388a677b08c2713a96adb20b8e0f4294
+Java 0 65536 a1c12496b8c66d36d63970d41e11316249a4f76859214d8fa42e5c9ee7e6d2df
+Java 0 65536 1a3e6e6253d6ff82353640d35be0648fc85e029ec3b402235aa3e373896e3575
+M207 Java and host checks OK
