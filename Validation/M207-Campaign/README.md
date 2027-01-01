@@ -28,6 +28,14 @@ Les huit plans à 29 seuils sont vérifiés séparément. La sauvegarde intervie
 | 23 | 13550, 44078, 44752, 49847 |
 | 24 | 04249, 09344, 38583 |
 
+## SER5 · Grilles de diagnostic
+
+Les **32 lots** exécutés sous Geolith sur le SER5 entre 10 h 05 et 13 h 28 UTC le 1ᵉʳ janvier 2027 correspondent à la matrice locale. Le premier passage répartit les seize plages de graines entre AES et MVS. Le second inverse les BIOS. La [trace SER5](ser5-progress.tsv) donne les deux compteurs d’images et la durée cumulée de chaque lot à chaque palier de 64 graines. L’empreinte commune figure après comparaison des deux colonnes de contrôle. Les temps sont mesurés avec deux processus concurrents.
+
+Après le contrôle visuel, le dernier chiffre du titre a été corrigé dans la ROM jouable. Cette retouche concerne uniquement la banque graphique. Les diagnostics ne montrent pas le titre et conservent leurs empreintes. Les traversées de développement interrompues pour actualiser la ROM ne sont pas incluses dans les bilans.
+
+All 32 SER5 diagnostic batches matched the independent local runs, including the 1,024 cumulative AES/MVS terrain hashes. The title-only update affects the playable cartridge. Diagnostic images remained byte-identical. Superseded partial runs are excluded.
+
 ## Matrice et référence Java
 
 [Empreintes et compteurs](matrix.txt) · [Comparaison des traces](reference.txt) · [Empreintes des 16 cartouches de diagnostic](shards.sha256)
@@ -48,6 +56,25 @@ La projection Java et les grilles de campagne normalisées concordent sur **1 31
 | Arrivées dans une fosse | 89 624 |
 | Arrivées de repli | 7 401 |
 
+## SER5 · Campagne jouable
+
+| Série sur la ROM finale | Réussis | Démarrages | Retours avec l’Amulette | Durée |
+|---|---:|---:|---:|---:|
+| [Étendue](ser5-survey.txt) | 92/92 | 112 | 72 | 46 min 06 s |
+| [Reprise sur la 29ᵉ porte](ser5-boundary.txt) | 16/16 | 32 | 16 | 10 min 07 s |
+
+Sur le SER5, deux processus Geolith ont travaillé en parallèle du début de la série étendue à 13 h 28 min 27 s UTC jusqu’à la fin des reprises à 14 h 24 min 40 s UTC. Les lignes `PASS` donnent le nom du cas, le nombre de démarrages, le nombre total d’images et la durée en secondes. Après tri par nom, les 108 cas concordent avec les journaux locaux pour les démarrages et les images. Les durées varient selon la machine.
+
+On SER5, the final playable cartridge passed all 92 survey cases and all 16 cold reload cases at the 29th door. The 144 boots included 88 successful returns with the Amulet. Each case matched its local counterpart in boot count and frame count.
+
+## Captures SER5
+
+[13 captures AES](aes) · [SHA-256 des images](ser5-aes.sha256)
+
+Les images proviennent des scénarios de la ROM jouable finale. Le guerrier de graine 1 donne le titre, les sorties et les combats. La graine 11 montre les obstacles, la graine 18 le gouffre et la fosse. Les treize PNG sont identiques aux captures locales. Pour contrôler leurs empreintes depuis ce dossier, utiliser `(cd aes && sha256sum -c ../ser5-aes.sha256)`.
+
+![Sortie de l'étage 2](aes/aes-exit2.png) ![Après le lancer de feu liquide](aes/aes-openTrue.png) ![Combat contre Yog](aes/aes-charge25.png)
+
 ## Construction et compatibilité
 
 [Contrôles locaux](local-checks.txt) · [Titres](titles.txt) · [Référence M206 sur SER5](m206-ser5.txt)
@@ -55,6 +82,8 @@ La projection Java et les grilles de campagne normalisées concordent sur **1 31
 - Deux clones locaux propres des dépôts publics du jeu et d’IR68, paquets Debian 13, VASM vérifié. Les trois ROM M206 reconstruites ont leurs empreintes publiées. À partir de cette base, la cartouche M207 et le diagnostic de graine initiale zéro sont identiques octet par octet aux fichiers du banc.
 - Les [311 cas M206](../M206/README.md) sont rejoués séparément sur SER5 et en local. Les empreintes des trois bilans concordent. Les 1 884 captures et 16 routes de ce contrôle appartiennent à M206.
 - L’Atlas séparé passe son essai court local. Les six tests du codec et neuf tests du suivi de source passent. Pour les quatre classes et les deux langues sur les deux BIOS, seule la zone 5 × 7 du dernier chiffre diffère des écrans de sélection M206.
+
+**Dépendance de compilation.** L’URL courante de VASM a changé de contenu pendant la validation. Le contrôle a refusé la nouvelle archive. Les [scripts](../../BUILD.md) utilisent désormais une copie intégrale de VASM 2.0f de même empreinte que celle du banc. Le contrôle local après cette modification reproduit les trois ROM M206, la campagne, l’Atlas et ses six diagnostics. Les 92 scénarios étendus et les 16 cas limites repassent avec les mêmes nombres de démarrages et d’images.
 
 ## Limites
 
