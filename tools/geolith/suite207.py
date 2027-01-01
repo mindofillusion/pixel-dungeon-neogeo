@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from threading import Lock
 
 FILES = "attract184.py checks.py session.py probe.py reference.py compact203.py lire_carte.py bench.so 05-Goo.mcr".split()
 DRIVER = Path(__file__).with_name("route207.py").resolve()
@@ -110,6 +111,14 @@ def run(bench, bios, rom, out, mode="full", jobs=1):
     out.mkdir()
     print("ROM", hashlib.sha256(rom.read_bytes()).hexdigest(), flush=True)
 
+    # Unbuffered print may issue a write for each field. Serialize the
+    # whole line so concurrent BIOS jobs cannot corrupt the test report.
+    report_lock = Lock()
+
+    def report(*fields):
+        with report_lock:
+            print(*fields, flush=True)
+
     def visit(case):
         system, label, commands = case
         folder = (out / (system + "-" + label)).resolve()
@@ -140,18 +149,17 @@ def run(bench, bios, rom, out, mode="full", jobs=1):
                 or not last.startswith("PASS ")
                 or last.split()[-1] != hashlib.sha256(source.read_bytes()).hexdigest()
             ):
-                print("FAIL", folder.name, num, last, flush=True)
+                report("FAIL", folder.name, num, last)
                 return 0
             frames += int(last.split()[-2])
         for f in FILES + ["demo.neo"]:
             (folder / f).unlink()
-        print(
+        report(
             "PASS",
             folder.name,
             len(commands),
             frames,
             round(time.monotonic() - start, 2),
-            flush=True,
         )
         return len(commands)
 
